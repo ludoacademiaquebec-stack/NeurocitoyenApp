@@ -69,7 +69,10 @@ class _IAGuideGlobalState extends State<IAGuideGlobal> {
               try { mod = await Supabase.instance.client.from('cursus_modules').select('ia_prompt_systeme, titre, ia_contenu_reference').eq('numero', num).order('ordre').limit(1).maybeSingle(); } catch (_) {}
             }
           }
-          systemPrompt = ((mod?['ia_prompt_systeme'] ?? mod?['titre'] ?? '') as String);
+          final titreMod = (mod?['titre'] ?? '') as String;
+          final contenuMod = (mod?['ia_contenu_reference'] ?? '') as String;
+          final promptBase = (mod?['ia_prompt_systeme'] ?? '') as String;
+          systemPrompt = promptBase + "\n\n--- MODULE ACTUEL ---\nTitre: " + titreMod + "\nContenu du module a enseigner:\n" + contenuMod + "\n--- FIN MODULE ---\nReponds UNIQUEMENT en lien avec ce module ci-dessus. Ne donne jamais une reponse generique.";
         } catch (_) {}
       }
       if (systemPrompt.isEmpty) systemPrompt = 'Tu es le Prof de ce module de la Ligue Panafricaine de la Neurocitoyennete. Reponds en lien avec le module et la question.';
