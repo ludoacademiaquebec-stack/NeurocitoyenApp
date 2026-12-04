@@ -39,7 +39,7 @@ class _ModulesScreenState extends State<ModulesScreen> {
               leading: CircleAvatar(backgroundColor: valide? Colors.green: bloque? Colors.white10: const Color(0xFFE0A82E), child: Text(m.numero.toString(), style: TextStyle(color: valide||bloque? Colors.white: Colors.black, fontWeight: FontWeight.bold))),
               title: Text(m.titre, style: TextStyle(color: bloque? Colors.white24: Colors.white, fontWeight: FontWeight.bold, fontSize:13)),
               subtitle: Text(m.objectif + (bloque? ' (Bloque - valide Module ' + (m.numero-1).toString() + ')' : ''), style: const TextStyle(color: Colors.white54, fontSize:11)),
-              trailing: valide? const Icon(Icons.check_circle, color: Colors.green): bloque? const Icon(Icons.lock, color: Colors.white24): ElevatedButton(onPressed: ()=>context.go('/module/' + m.numero.toString()), style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFE0A82E), foregroundColor: Colors.black), child: const Text('Commencer', style: TextStyle(fontSize:10))),
+              trailing: valide? const Icon(Icons.check_circle, color: Colors.green): bloque? const Icon(Icons.lock, color: Colors.white24): ElevatedButton(onPressed: ()=>context.go('/universite') // vers Le Mur Invisible, entree Supabase, style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFE0A82E), foregroundColor: Colors.black), child: const Text('Commencer', style: TextStyle(fontSize:10))),
             ),
           );
         },
