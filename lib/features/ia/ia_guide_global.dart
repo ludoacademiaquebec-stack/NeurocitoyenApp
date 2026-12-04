@@ -18,8 +18,8 @@ enum _Kind { user, ai, error }
 class _Msg { final _Kind kind; final String text; const _Msg(this.kind, this.text); }
 
 class IAGuideGlobal extends StatefulWidget {
-  const IAGuideGlobal({super.key, this.iaType='GUIDE', this.moduleId, this.title='Guide IA', this.subtitle='Cité des Neurocitoyens'});
-  final String iaType; final String? moduleId; final String title; final String subtitle;
+  const IAGuideGlobal({super.key, this.iaType='GUIDE', this.moduleId, this.cursusId, this.title='Guide IA', this.subtitle='Cité des Neurocitoyens'});
+  final String iaType; final String? moduleId; final String? cursusId; final String title; final String subtitle;
   @override
   State<IAGuideGlobal> createState()=> _IAGuideGlobalState();
 }
@@ -66,7 +66,7 @@ class _IAGuideGlobalState extends State<IAGuideGlobal> {
           if (mod == null) {
             final num = int.tryParse(widget.moduleId ?? '');
             if (num != null) {
-              try { mod = await Supabase.instance.client.from('cursus_modules').select('ia_prompt_systeme, titre, ia_contenu_reference, contenu_texte, cursus_id').eq('numero', num).eq('cursus_id', '4d56a344-56a5-49d7-a519-efd993db72d6').order('ordre').limit(1).maybeSingle(); } catch (_) {}
+              try { mod = await Supabase.instance.client.from('cursus_modules').select('ia_prompt_systeme, titre, ia_contenu_reference, contenu_texte, cursus_id').eq('numero', num).order('ordre').limit(1).maybeSingle(); } catch (_) {}
             }
           }
           final titreMod = (mod?['titre'] ?? '') as String;
