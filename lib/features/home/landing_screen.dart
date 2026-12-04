@@ -834,8 +834,13 @@ class _EconomieSection extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const _Kicker('ÉCONOMIE SOCIALE ET CIRCULAIRE', color: _C.or),
             const SizedBox(height: 14),
-            const _H2('La coopérative : l’entreprise collective de la Cité.',
+            const _H2('AFRIKA COOP : l’entreprise collective de la Cité.',
                 color: Colors.white),
+            const SizedBox(height: 10),
+            const Text(
+              'C’est la coopérative de base de la Ligue.',
+              style: TextStyle(color: _C.or, fontSize: 19, fontWeight: FontWeight.w700, height: 1.4),
+            ),
             const SizedBox(height: 16),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 780),
