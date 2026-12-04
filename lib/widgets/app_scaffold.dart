@@ -31,7 +31,6 @@ class _AppScaffoldState extends State<AppScaffold> {
           _item(context, Icons.home, 'Accueil', '/'),
           _item(context, Icons.map, L10n.t('carte'), '/carte'),
           _item(context, Icons.dashboard, L10n.t('dashboard'), '/dashboard'),
-          _item(context, Icons.school, L10n.t('modules'), '/modules'),
           _item(context, Icons.cast_for_education, L10n.t('universite'), '/universite'),
           _item(context, Icons.forum, L10n.t('forum'), '/forum'),
           _item(context, Icons.account_balance, L10n.t('banque'), '/banque'),
@@ -68,7 +67,6 @@ class _AppScaffoldState extends State<AppScaffold> {
         unselectedItemColor: Colors.white54,
         type: BottomNavigationBarType.fixed,
         onTap: (i){
-          var routes=['/','/carte','/dashboard','/modules','/profil'];
           context.go(routes[i]);
         },
         items: const [

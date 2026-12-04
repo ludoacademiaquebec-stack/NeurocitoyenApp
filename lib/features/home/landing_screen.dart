@@ -114,7 +114,6 @@ class _LandingScreenState extends State<LandingScreen> {
           _drawerItem(context, Icons.home, 'Accueil', '/'),
           _drawerItem(context, Icons.map, 'Cités', '/carte'),
           _drawerItem(context, Icons.school, 'Université', '/universite'),
-          _drawerItem(context, Icons.view_module, 'Modules', '/modules'),
           _drawerItem(context, Icons.forum, 'Forum', '/forum'),
           _drawerItem(context, Icons.description, 'Charte', '/charte'),
           _drawerItem(context, Icons.attach_money, 'Modèle économique', '/modele-eco'),
@@ -225,7 +224,6 @@ class _LandingScreenState extends State<LandingScreen> {
             type: BottomNavigationBarType.fixed,
             currentIndex: 0,
             onTap: (i) => context
-                .go(['/', '/carte', '/dashboard', '/modules', '/profil'][i]),
             items: const [
               BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'),
               BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Cités'),

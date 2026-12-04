@@ -15,7 +15,7 @@ class ResponsiveScaffold extends StatelessWidget {
         child: Container(height: 70 + MediaQuery.of(context).padding.bottom, padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
           decoration: const BoxDecoration(color: Color(0xFF0E3A3D), border: Border(top: BorderSide(color: Colors.white12))),
           child: BottomNavigationBar(backgroundColor: Colors.transparent, elevation: 0, selectedItemColor: const Color(0xFFE0A82E), unselectedItemColor: Colors.white54, selectedFontSize: 10, unselectedFontSize: 9, iconSize: 22, type: BottomNavigationBarType.fixed,
-            onTap: (i) => context.go(['/', '/carte', '/dashboard', '/modules', '/profil'][i]),
+            onTap: (i) => context.go(['/', '/carte', '/dashboard', '/profil'][i]),
             items: const [BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'), BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Cités'), BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: 'Board'), BottomNavigationBarItem(icon: Icon(Icons.school), label: 'Modules'), BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil')],
           ),
         ),
