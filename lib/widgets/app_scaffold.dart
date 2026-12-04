@@ -72,8 +72,7 @@ class _AppScaffoldState extends State<AppScaffold> {
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'),
           BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Cites'),
-          BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: 'Board'),
-          BottomNavigationBarItem(icon: Icon(Icons.school), label: 'Modules'),
+          BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: 'Board')
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil'),
         ],
       ),
