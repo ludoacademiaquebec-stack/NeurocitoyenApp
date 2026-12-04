@@ -62,15 +62,16 @@ class _IAGuideGlobalState extends State<IAGuideGlobal> {
         try {
           // moduleId dans l'URL = numero (1,2,3...) pas l'uuid id. On essaie id d'abord, puis numero.
           var mod;
-          try { mod = await Supabase.instance.client.from('cursus_modules').select('ia_prompt_systeme, titre, ia_contenu_reference').eq('id', widget.moduleId!).maybeSingle(); } catch (_) {}
+          try { mod = await Supabase.instance.client.from('cursus_modules').select('ia_prompt_systeme, titre, ia_contenu_reference, contenu_texte, cursus_id').eq('id', widget.moduleId!).maybeSingle(); } catch (_) {}
           if (mod == null) {
             final num = int.tryParse(widget.moduleId ?? '');
             if (num != null) {
-              try { mod = await Supabase.instance.client.from('cursus_modules').select('ia_prompt_systeme, titre, ia_contenu_reference').eq('numero', num).neq('ia_contenu_reference', '').order('ordre').limit(1).maybeSingle(); } catch (_) {}
+              try { mod = await Supabase.instance.client.from('cursus_modules').select('ia_prompt_systeme, titre, ia_contenu_reference, contenu_texte, cursus_id').eq('numero', num).order('ordre').limit(1).maybeSingle(); } catch (_) {}
             }
           }
           final titreMod = (mod?['titre'] ?? '') as String;
-          final contenuMod = (mod?['ia_contenu_reference'] ?? '') as String;
+          var contenuMod = (mod?['ia_contenu_reference'] ?? '') as String;
+          if (contenuMod.trim().isEmpty) contenuMod = (mod?['contenu_texte'] ?? '') as String;
           final promptBase = (mod?['ia_prompt_systeme'] ?? '') as String;
           systemPrompt = promptBase + "\n\n--- MODULE ACTUEL ---\nTitre: " + titreMod + "\nContenu du module a enseigner:\n" + contenuMod + "\n--- FIN MODULE ---\nReponds UNIQUEMENT en lien avec ce module ci-dessus. Ne donne jamais une reponse generique.";
         } catch (_) {}
