@@ -24,9 +24,19 @@ class AiService {
     }
   }
 
+
+  static String _contenuModule(Map<String, dynamic> module) {
+    final ref = (module['ia_contenu_reference']?.toString() ?? '').trim();
+    if (ref.isNotEmpty) return ref;
+    final texte = (module['contenu_texte']?.toString() ?? '').trim();
+    if (texte.isNotEmpty) return texte;
+    final gen = (module['ia_contenu_genere']?.toString() ?? '').trim();
+    return gen;
+  }
+
   static Future<String> genererContenuModule({required Map<String, dynamic> module, required Map<String, dynamic>? apprenant}) async {
     final systemPrompt = module['ia_prompt_systeme']?.toString()?? 'Tu es Coach Baobab, coach neurocitoyen bienveillant, chaleureux, africain. Max 600 mots.';
-    final contenuRef = module['ia_contenu_reference']?.toString()?? '';
+    final contenuRef = _contenuModule(module);
     final titre = module['titre']?? '';
     final sousTitre = module['sous_titre']?? '';
     final prenom = apprenant?['prenoms']?? apprenant?['pseudo']?? 'ami';
@@ -47,7 +57,7 @@ Présente le module en 3-4 paragraphes clairs, exemples africains concrets, term
     final userPrompt = '''
 Génère un quiz de $nbQuestions questions sur "${module['titre']}".
 
-Contenu: ${module['ia_contenu_reference']?? ''}
+Contenu: ${_contenuModule(module)}
 Objectifs: ${_formaterObjectifs(module['ia_objectifs'])}
 
 Format JSON STRICT uniquement:
@@ -101,10 +111,10 @@ Format JSON STRICT uniquement:
   }
 
   static Future<String> repondreQuestion({required Map<String, dynamic> module, required String questionApprenant, required List<Map<String, String>> historique, Map<String, dynamic>? apprenant}) async {
-    final systemPrompt=module['ia_prompt_systeme']?.toString()??'Tu es Coach Baobab, coach neurocitoyen bienveillant.';
+    final systemPrompt=(module['ia_prompt_systeme']?.toString()??'Tu es Coach Baobab, coach neurocitoyen bienveillant.') + '\n\nMODULE ACTUEL: ${module['titre']} - CONTENU A UTILISER: ${_contenuModule(module)}';
     final buf=StringBuffer();
     buf.writeln('MODULE: ${module['titre']}');
-    buf.writeln('REF: ${module['ia_contenu_reference']??"—"}');
+    buf.writeln('REF: ${_contenuModule(module)}');
     buf.writeln('APPRENANT: ${apprenant?['prenoms']??"ami"}');
     for(final m in historique){ buf.writeln('${m['role']}: ${m['contenu']}'); }
     buf.writeln('NOUVELLE QUESTION: $questionApprenant');
