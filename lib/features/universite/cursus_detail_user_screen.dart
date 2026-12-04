@@ -85,7 +85,13 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
       }
 
       setState(() {
-        _modules = List<Map<String, dynamic>>.from(modules);
+        final sorted = List<Map<String, dynamic>>.from(modules);
+        sorted.sort((a, b) {
+          final ao = (a['ordre'] as num?)?.toInt() ?? (a['numero'] as num?)?.toInt() ?? 0;
+          final bo = (b['ordre'] as num?)?.toInt() ?? (b['numero'] as num?)?.toInt() ?? 0;
+          return ao.compareTo(bo);
+        });
+        _modules = sorted;
         _progress = progress;
         _loading = false;
       });
