@@ -88,7 +88,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
     setState(() => _loading = true);
     try {
       final prefs = await SharedPreferences.getInstance();
-      _userId = prefs.getString('user_id');
+      _userId = Supabase.instance.client.auth.currentUser?.id ?? prefs.getString('user_id');
 
       final ressources = await _db
           .from('cursus_ressources')

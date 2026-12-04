@@ -57,7 +57,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
     setState(() => _loading = true);
     try {
       final prefs = await SharedPreferences.getInstance();
-      _userId = prefs.getString('user_id');
+      _userId = Supabase.instance.client.auth.currentUser?.id ?? prefs.getString('user_id');
 
       final modules = await _db
           .from('cursus_modules')
@@ -159,7 +159,6 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                   const SizedBox(height: 20),
                   _progressionCard(),
                   const SizedBox(height: 20),
-                  Text('BUILD 30a7ecd - ordre: ' + _modules.map((m) => (m['ordre'] ?? m['numero']).toString()).join(','), style: const TextStyle(color: Colors.yellow, fontSize: 11)),
                   _sectionTitle('📚 MODULES DU CURSUS'),
                   const SizedBox(height: 10),
                   ..._modules.asMap().entries.map((entry) {
