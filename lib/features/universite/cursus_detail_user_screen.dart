@@ -159,6 +159,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                   const SizedBox(height: 20),
                   _progressionCard(),
                   const SizedBox(height: 20),
+                  Text('BUILD 30a7ecd - ordre: ' + _modules.map((m) => (m['ordre'] ?? m['numero']).toString()).join(','), style: const TextStyle(color: Colors.yellow, fontSize: 11)),
                   _sectionTitle('📚 MODULES DU CURSUS'),
                   const SizedBox(height: 10),
                   ..._modules.asMap().entries.map((entry) {
