@@ -18,7 +18,7 @@ enum _Kind { user, ai, error }
 class _Msg { final _Kind kind; final String text; const _Msg(this.kind, this.text); }
 
 class IAGuideGlobal extends StatefulWidget {
-  const IAGuideGlobal({super.key, this.iaType='GUIDE', this.moduleId, this.title='Guide IA', this.subtitle='République des Neurocitoyens'});
+  const IAGuideGlobal({super.key, this.iaType='GUIDE', this.moduleId, this.title='Guide IA', this.subtitle='Cité des Neurocitoyens'});
   final String iaType; final String? moduleId; final String title; final String subtitle;
   @override
   State<IAGuideGlobal> createState()=> _IAGuideGlobalState();
@@ -57,11 +57,19 @@ class _IAGuideGlobalState extends State<IAGuideGlobal> {
     setState((){ if(retry && _msgs.isNotEmpty && _msgs.last.kind==_Kind.error) _msgs.removeLast(); else _msgs.add(_Msg(_Kind.user,t)); _loading=true; });
     _last=t; if(!retry) _ctrl.clear(); _toEnd();
     try{
-      final res=await Supabase.instance.client.functions.invoke('ia-chat', body:{'message':t,'ia_type':widget.iaType,'prompt':t, if(widget.moduleId!=null) 'module_id':widget.moduleId});
+      String systemPrompt = '';
+      if (widget.moduleId != null) {
+        try {
+          final mod = await Supabase.instance.client.from('cursus_modules').select('prompt_prof, prompt, titre').eq('id', widget.moduleId!).maybeSingle();
+          systemPrompt = ((mod?['prompt_prof'] ?? mod?['prompt'] ?? mod?['titre'] ?? '') as String);
+        } catch (_) {}
+      }
+      if (systemPrompt.isEmpty) systemPrompt = 'Tu es le Prof de ce module de la Ligue Panafricaine de la Neurocitoyennete. Reponds en lien avec le module et la question.';
+      final res=await Supabase.instance.client.functions.invoke('ia-chat', body:{'message':t, 'question':t, 'mode':'apprenant', 'ia_type':widget.iaType, 'prompt':systemPrompt, if(widget.moduleId!=null) 'module_id':widget.moduleId});
       String ans=''; if(res.data is Map) ans=(res.data['response']??res.data['reponse']??'').toString();
-      if(ans.trim().isEmpty) ans="Je n'ai pas pu répondre. Reformule?";
+      if(ans.trim().isEmpty) ans="Je n'ai pas pu repondre. Reformule?";
       setState(()=>_msgs.add(_Msg(_Kind.ai,ans)));
-    }catch(e){ setState(()=>_msgs.add(_Msg(_Kind.error,'Connexion impossible. Réessaie.'))); }
+    }catch(e){ setState(()=>_msgs.add(_Msg(_Kind.error,'Connexion impossible. Reessaie.'))); }
     finally{ setState(()=>_loading=false); _toEnd(); }
   }
 
