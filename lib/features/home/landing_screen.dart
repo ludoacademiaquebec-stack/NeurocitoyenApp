@@ -223,14 +223,13 @@ class _LandingScreenState extends State<LandingScreen> {
             unselectedFontSize: 12,
             type: BottomNavigationBarType.fixed,
             currentIndex: 0,
-            onTap: (i) => context
+            onTap: (i) => context.go(['/', '/carte', '/dashboard', '/profil'][i]),
             items: const [
               BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'),
               BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Cités'),
               BottomNavigationBarItem(
                   icon: Icon(Icons.dashboard), label: 'Board'),
-              BottomNavigationBarItem(
-                  icon: Icon(Icons.school), label: 'Modules'),
+
               BottomNavigationBarItem(
                   icon: Icon(Icons.person), label: 'Profil'),
             ],
@@ -869,7 +868,7 @@ class _EconomieSection extends StatelessWidget {
               _EcoTile(
                 title: 'Autonomie',
                 text: 'Des neurocitoyens acteurs de leur autonomie, y compris financière.',
-              ),
+              )
             ], gap: 14),
             const SizedBox(height: 44),
             const _Chain(),
@@ -990,7 +989,7 @@ class _StatsBand extends StatelessWidget {
               _Stat(value: kNiveaux, label: 'Niveaux'),
               _Stat(value: kPoles, label: 'Pôles'),
               _Stat(value: kGrades, label: 'Grades'),
-              _Stat(text: kCoopVersion, label: 'Modèle coopératif'),
+              _Stat(text: kCoopVersion, label: 'Modèle coopératif')
             ],
           ),
         ),

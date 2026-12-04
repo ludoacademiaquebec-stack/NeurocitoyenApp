@@ -525,6 +525,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 icon: Icons.library_books,
                 title: 'Mon Parcours',
                 subtitle: 'Historique et progression',
+                route: '/universite',
               ),
               if (_isSuperAdmin)
                 _navCard(
