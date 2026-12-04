@@ -60,8 +60,8 @@ class _IAGuideGlobalState extends State<IAGuideGlobal> {
       String systemPrompt = '';
       if (widget.moduleId != null) {
         try {
-          final mod = await Supabase.instance.client.from('cursus_modules').select('prompt_prof, prompt, titre').eq('id', widget.moduleId!).maybeSingle();
-          systemPrompt = ((mod?['prompt_prof'] ?? mod?['prompt'] ?? mod?['titre'] ?? '') as String);
+          final mod = await Supabase.instance.client.from('cursus_modules').select('ia_prompt_systeme, titre, ia_contenu_reference').eq('id', widget.moduleId!).maybeSingle();
+          systemPrompt = ((mod?['ia_prompt_systeme'] ?? mod?['titre'] ?? '') as String);
         } catch (_) {}
       }
       if (systemPrompt.isEmpty) systemPrompt = 'Tu es le Prof de ce module de la Ligue Panafricaine de la Neurocitoyennete. Reponds en lien avec le module et la question.';
