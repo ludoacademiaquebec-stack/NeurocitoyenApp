@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/ligue_data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../widgets/app_scaffold.dart';
+import '../../core/ai_service.dart';
 
 class IAEnseignantScreen extends StatefulWidget {
   final int moduleId;
@@ -57,17 +58,35 @@ class _IAEnseignantScreenState extends State<IAEnseignantScreen> {
     }
   }
 
-  void _handleUser(String text){
+  void _handleUser(String text) async {
     if(text.trim().isEmpty) return;
-    setState((){
-      chat.add({'role':'user','text':text});
-      if(text.toLowerCase().contains('je ne sais pas') || text.toLowerCase().contains('aide')){
-        chat.add({'role':'ia','text':'Pas de souci, je t aide.\n\n' + module.lecons[leconIndex].contenuIA + '\n\nAlors, que repondrais-tu a : ' + module.lecons[leconIndex].questionsIA[questionIndex] + ' ? Pose aussi ta question !'});
-      } else {
-        chat.add({'role':'ia','text':'Merci : "' + text + '"\n\nTres bonne reflexion ! Fais lien avec ton vecu Agora.\n\nQuestion avant continuer ? Sinon dis continue.'});
-      }
-    });
+    final question = text.trim();
     ctrl.clear();
+    setState((){
+      chat.add({'role':'user','text':question});
+      chat.add({'role':'ia','text':'Coach Baobab ecrit...'});
+    });
+    try {
+      final lecon = module.lecons[leconIndex];
+      final moduleMap = <String, dynamic>{
+        'titre': module.titre,
+        'sous_titre': module.objectif,
+        'ia_prompt_systeme': 'Tu es Coach Baobab, coach neurocitoyen bienveillant, chaleureux, africain. Tu enseignes le module ' + module.titre + '. Lecon en cours : ' + lecon.titre + '. Contenu a utiliser : ' + lecon.contenuIA + '. Question en cours : ' + lecon.questionsIA[questionIndex] + '. Reponds UNIQUEMENT en lien avec ce module et cette lecon. Max 300 mots.',
+        'ia_contenu_reference': lecon.contenuIA,
+        'contenu_texte': lecon.contenuIA,
+      };
+      final historique = chat.where((m) => m['role'] != 'ia' || m['text'] != 'Coach Baobab ecrit...').map((m) => {'role': m['role'] == 'user' ? 'user' : 'assistant', 'contenu': m['text'] ?? ''}).toList();
+      final reponse = await AiService.repondreQuestion(module: moduleMap, questionApprenant: question, historique: historique);
+      setState((){
+        chat.removeWhere((m) => m['text'] == 'Coach Baobab ecrit...');
+        chat.add({'role':'ia','text': reponse});
+      });
+    } catch (_) {
+      setState((){
+        chat.removeWhere((m) => m['text'] == 'Coach Baobab ecrit...');
+        chat.add({'role':'ia','text':'Merci : "' + question + '"\n\n' + module.lecons[leconIndex].contenuIA + '\n\nQue repondrais-tu a : ' + module.lecons[leconIndex].questionsIA[questionIndex] + ' ?'});
+      });
+    }
   }
 
   void _repondreQCM(int choix){
