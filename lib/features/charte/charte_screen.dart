@@ -136,7 +136,7 @@ class _CharteScreenState extends State<CharteScreen> {
           Text('Charte fondamentale',
               style: _serif(28, color: Colors.black, weight: FontWeight.w900)),
           const SizedBox(height: 4),
-          const Text('de la Ligue Panafricaine des Neurocitoyens',
+          const Text('de la Ligue Panafricaine de la Neurocitoyenneté',
               style: TextStyle(color: Colors.black87, fontSize: 14, height: 1.4)),
           const SizedBox(height: 12),
           Container(

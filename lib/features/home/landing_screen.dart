@@ -106,7 +106,7 @@ class _LandingScreenState extends State<LandingScreen> {
               children: const [
                 Text('🧠', style: TextStyle(fontSize: 32)),
                 SizedBox(height: 8),
-                Text('Ligue Panafricaine des Neurocitoyens',
+                Text('Ligue Panafricaine de la Neurocitoyenneté',
                     style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
               ],
             ),
@@ -422,7 +422,7 @@ class _Hero extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1100),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const _Kicker('LIGUE PANAFRICAINE DES NEUROCITOYENS', color: _C.or),
+                const _Kicker('LIGUE PANAFRICAINE DE LA NEUROCITOYENNETÉ', color: _C.or),
                 const SizedBox(height: 24),
                 Text.rich(
                   TextSpan(
@@ -775,7 +775,7 @@ class _DemarcheSection extends StatelessWidget {
             number: '03',
             title: 'Entreprendre ensemble',
             text: 'Traduire ces acquis en actions collectives au service de la '
-                'communauté, par l’économie sociale et circulaire.',
+                'communauté, par l’économie sociale et solidaire.',
           ),
         ]),
       ]),
@@ -811,7 +811,7 @@ class _StepCard extends StatelessWidget {
 }
 
 // =============================================================================
-// 5. ÉCONOMIE SOCIALE ET CIRCULAIRE
+// 5. ÉCONOMIE SOCIALE ET SOLIDAIRE
 // =============================================================================
 class _EconomieSection extends StatelessWidget {
   const _EconomieSection();
@@ -832,7 +832,7 @@ class _EconomieSection extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1100),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const _Kicker('ÉCONOMIE SOCIALE ET CIRCULAIRE', color: _C.or),
+            const _Kicker('ÉCONOMIE SOCIALE ET SOLIDAIRE', color: _C.or),
             const SizedBox(height: 14),
             const _H2('AFRIKA COOP : l’entreprise collective de la Cité.',
                 color: Colors.white),
@@ -846,7 +846,7 @@ class _EconomieSection extends StatelessWidget {
               constraints: const BoxConstraints(maxWidth: 780),
               child: Text(
                 'Changer les mentalités ne suffit pas : il faut des structures qui transforment '
-                'les conditions de vie. La Ligue place l’économie sociale et circulaire au cœur '
+                'les conditions de vie. La Ligue place l’économie sociale et solidaire au cœur '
                 'de son action. Les coopératives, entreprises détenues et pilotées collectivement '
                 'par leurs membres, portent le leadership économique local, créent de l’emploi et '
                 'font circuler la richesse au sein de la communauté.',
@@ -1074,7 +1074,7 @@ class _Footer extends StatelessWidget {
       color: _C.nuit,
       padding: const EdgeInsets.fromLTRB(20, 32, 20, 32),
       child: Column(children: [
-        Text('Ligue Panafricaine des Neurocitoyens',
+        Text('Ligue Panafricaine de la Neurocitoyenneté',
             textAlign: TextAlign.center, style: _serif(16)),
         const SizedBox(height: 8),
         const Text('CONSCIENCE · INTÉGRITÉ · AUTONOMIE',

@@ -264,7 +264,7 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
               style: _serif(24, color: Colors.black, weight: FontWeight.w900)),
           const SizedBox(height: 4),
           const Text(
-            'Bienvenue sur le panneau de contrôle de la Ligue Panafricaine des Neurocitoyens.',
+            'Bienvenue sur le panneau de contrôle de la Ligue Panafricaine de la Neurocitoyenneté.',
             style: TextStyle(
                 color: Colors.black87, fontSize: 12, height: 1.4),
           ),

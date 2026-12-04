@@ -9,7 +9,7 @@ class HomeScreen extends StatelessWidget{
         Container(width:160,height:160,decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Color(0xFFE0A82E), width:3), color: Color(0xFF0A102E)), child: const Icon(Icons.public, size:90, color: Color(0xFFE0A82E))),
         const SizedBox(height:20),
         const Text('LIGUE PANAFRICAINE', style: TextStyle(color: Color(0xFFE0A82E), letterSpacing:4, fontSize:12, fontWeight: FontWeight.bold)),
-        const Text('DES NEUROCITOYENS', style: TextStyle(color: Colors.white, fontSize:32, fontWeight: FontWeight.w900)),
+        const Text('DE LA NEUROCITOYENNETÉ', style: TextStyle(color: Colors.white, fontSize:32, fontWeight: FontWeight.w900)),
         const SizedBox(height:12),
         const Text('55 Cités • 9 Pôles • 1 Membre = 1 Voix', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70)),
         const SizedBox(height:28),

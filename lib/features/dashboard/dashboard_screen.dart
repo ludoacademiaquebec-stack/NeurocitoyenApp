@@ -634,7 +634,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       color: _C.nuit2,
       padding: const EdgeInsets.symmetric(vertical: 24),
       child: const Text(
-        'Ligue Panafricaine des Neurocitoyens · Conscience · Intégrité · Autonomie',
+        'Ligue Panafricaine de la Neurocitoyenneté · Conscience · Intégrité · Autonomie',
         textAlign: TextAlign.center,
         style: TextStyle(color: Colors.white54, fontSize: 11),
       ),
