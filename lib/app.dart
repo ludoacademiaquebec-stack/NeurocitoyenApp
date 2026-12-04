@@ -78,7 +78,6 @@ final router = GoRouter(
  GoRoute(path: '/login', builder: (c,s)=> const LoginUserScreen()),
  GoRoute(path: '/connexion-citoyen', builder: (c,s){ final red = s.uri.queryParameters['redirect']; return InscriptionScreen(paysId: 'BJ'); }),
     GoRoute(path: '/admin-super', builder: (c,s)=> const AdminSuperScreen()),
-    GoRoute(path: '/modules', builder: (c,s)=> const ModulesScreen()),
     GoRoute(path: '/module/:id', builder: (c,s) => const UniversiteScreen()), // ANCIENNE ENTREE EN DUR SUPPRIMEE -> vers Le Mur Invisible
     GoRoute(path: '/dashboard', builder: (c,s)=> const DashboardScreen()),
     GoRoute(path: '/mon-cheminement', builder: (c,s)=> const MonCheminementScreen()),
