@@ -66,7 +66,7 @@ class _IAGuideGlobalState extends State<IAGuideGlobal> {
           if (mod == null) {
             final num = int.tryParse(widget.moduleId ?? '');
             if (num != null) {
-              try { mod = await Supabase.instance.client.from('cursus_modules').select('ia_prompt_systeme, titre, ia_contenu_reference').eq('numero', num).order('ordre').limit(1).maybeSingle(); } catch (_) {}
+              try { mod = await Supabase.instance.client.from('cursus_modules').select('ia_prompt_systeme, titre, ia_contenu_reference').eq('numero', num).neq('ia_contenu_reference', '').order('ordre').limit(1).maybeSingle(); } catch (_) {}
             }
           }
           final titreMod = (mod?['titre'] ?? '') as String;
