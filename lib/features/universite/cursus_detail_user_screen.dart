@@ -64,7 +64,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
           .select()
           .eq('cursus_id', _cursus['id'])
           .eq('actif', true)
-          .order('numero');
+          .order('ordre', ascending: true);
 
       // Charger la progression utilisateur
       Map<String, Map<String, dynamic>> progress = {};
