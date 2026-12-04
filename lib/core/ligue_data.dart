@@ -153,26 +153,80 @@ class LigueData {
   static const List<ModuleFormation> modules = [
     ModuleFormation(
       numero: 1,
-      titre: 'Module 1 - Conscience & Identite Panafricaine',
-      objectif: 'Comprendre histoire, Charte Kouroukan Fouga, 7 principes',
+      titre: 'Module 1 - Se voir autrement',
+      objectif: 'Eveil critique : identifier croyances limitantes, heritages mentaux, plasticite cerebrale',
       lecons: [
-        Lecon(titre: 'Charte Kouroukan Fouga', contenuIA: 'L Empire du Mali, 1236, Mande, charte orale 44 articles. Valeurs : dignite, solidarite. Questionne utilisateur.', questionsIA: ['Que sais-tu de la Charte de Kouroukan Fouga ?', 'Pourquoi charte orale plus forte qu ecrite ?']),
-        Lecon(titre: '7 principes fondateurs', contenuIA: 'Federation, Charte, Subsidiarite, Consensus, Rotation, Redevabilite, Inclusion. Explique chaque.', questionsIA: ['Quel principe te parle le plus ?', 'Subsidiarite dans ton quartier ?']),
-        Lecon(titre: 'Republique vs Cite', contenuIA: 'Republique = Etat central. Cite = communaute autonome federee. Ligue = federation Cites.', questionsIA: ['Difference Republique et Cite ?']),
-        Lecon(titre: '6 niveaux', contenuIA: 'Ligue Mansa, Region Ola, Cite Mwalimu, Nome Nomarque, Deme Demarque, Agora Agoranome.', questionsIA: ['A quel niveau veux-tu agir ?']),
+        Lecon(titre: 'Croyances limitantes', contenuIA: 'Identifier ses croyances limitantes, celles qui empechent d agir. Regarder en face les croyances, reflexes et heritages qui limitent ton potentiel. Questionne utilisateur.', questionsIA: ['Quelle croyance t empeche d agir ?', 'D ou vient cette croyance ?']),
+        Lecon(titre: 'Heritages mentaux', contenuIA: 'Comprendre les heritages mentaux : colonialisme, fatalisme, peur. Prendre conscience des murs invisibles.', questionsIA: ['Quel heritage mental te pese le plus ?', 'Fatalisme ou peur, lequel te bloque ?']),
+        Lecon(titre: 'Plasticite cerebrale', contenuIA: 'Decouvrir la plasticite cerebrale : le cerveau peut se reprogrammer. Ici, rien ne change est un mensonge.', questionsIA: ['Qu est-ce que la plasticite cerebrale change pour toi ?', 'Quel premier pas de liberation mentale ?']),
+        Lecon(titre: 'Liberation mentale', contenuIA: 'S engager dans une premiere demarche de liberation mentale. Prendre conscience que ici, rien ne change est un mensonge.', questionsIA: ['Quel est ton premier pas de liberation ?']),
       ],
       qcm: [
-        {'q': 'Charte Kouroukan Fouga vient de quel empire ?', 'options': ['Ghana', 'Mali', 'Songhai'], 'bonne': 1},
-        {'q': 'Combien principes fondateurs ?', 'options': ['5', '7', '10'], 'bonne': 1},
-        {'q': 'Qui preside Ligue ?', 'options': ['Mwalimu', 'Mansa', 'Nomarque'], 'bonne': 1},
-        {'q': 'Agora frequence ?', 'options': ['Hebdo', 'Mensuelle', 'Annuelle'], 'bonne': 1},
-        {'q': 'Tirage au sort ?', 'options': ['Isegoria', 'Kleroterion', 'Euthyna'], 'bonne': 1},
+        {'q': 'Que veut dire Se voir autrement ?', 'options': ['Changer de coiffure', 'Regarder en face ses croyances limitantes', 'Dem enager'], 'bonne': 1},
+        {'q': 'La plasticite cerebrale veut dire ?', 'options': ['Le cerveau ne change jamais', 'Le cerveau peut se reprogrammer', 'Le cerveau est fixe'], 'bonne': 1},
+        {'q': 'Ici, rien ne change est ?', 'options': ['Une verite', 'Un mensonge', 'Une loi'], 'bonne': 1},
+        {'q': 'Quel heritage mental est cite ?', 'options': ['Fatalisme', 'Chance', 'Meteo'], 'bonne': 0},
+        {'q': 'Premier module = ?', 'options': ['Passer a l action', 'Se voir autrement', 'Entrainer les autres'], 'bonne': 1},
       ],
     ),
-    ModuleFormation(numero: 2, titre: 'Module 2 - Competence Citoyenne & Droit', objectif: 'Maitriser organes', lecons: [Lecon(titre: '8 organes', contenuIA: 'Forum, Synedrion, Boule, College Epimeletes, Areopage, Heliee, Logistes, Proxenes, Didascales. Details.', questionsIA: ['Cite organe tribunal ?'])], qcm: [{'q':'Forum = ?', 'options':['Executif','Assemblee pleniere','Tresorier'],'bonne':1}]),
-    ModuleFormation(numero: 3, titre: 'Module 3 - Engagement Communautaire', objectif: 'Agir Agora', lecons: [Lecon(titre: 'Animer Agora', contenuIA: 'Methode Agoranome, quetes, cartographie besoins.', questionsIA: ['As-tu anime reunion ?'])], qcm: [{'q':'Agoranome comment ?', 'options':['Elu','Tirage au sort','Nomme'],'bonne':1}]),
-    ModuleFormation(numero: 4, titre: 'Module 4 - Leadership & Ethique', objectif: 'Devenir Cadre', lecons: [Lecon(titre: 'Grades', contenuIA: 'Parcours 1 a 7, rotation, redevabilite, ethique.', questionsIA: ['Quel grade vises-tu ?'])], qcm: [{'q':'Grade 1 ?', 'options':['Aspirant','Mwalimu','Epimelete'],'bonne':0}]),
-    ModuleFormation(numero: 5, titre: 'Module 5 - Impact & Certification', objectif: 'Certification', lecons: [Lecon(titre: 'Certification', contenuIA: 'Epreuves, projet communautaire, Didascale, Bouleute.', questionsIA: ['Pret pour projet ?'])], qcm: [{'q':'Apres 5 modules ?', 'options':['Aspirant','Neurocitoyen certifie','Mansa'],'bonne':1}]),
+    ModuleFormation(
+      numero: 2,
+      titre: 'Module 2 - Briser ce qui bloque',
+      objectif: 'Deconstruction : schemas toxiques, soumission, fatalisme, peur',
+      lecons: [
+        Lecon(titre: 'Schemas toxiques', contenuIA: 'Identifier les schemas mentaux toxiques herites. On ne reapprend pas les murs : on les brise.', questionsIA: ['Quel schema toxique veux-tu briser ?', 'D ou vient ce schema ?']),
+        Lecon(titre: 'Reflexes de soumission', contenuIA: 'Deconstruire les reflexes de soumission. Liberer sa parole et sa pensee.', questionsIA: ['Quand te tais-tu par soumission ?', 'Que dirais-tu si tu etais libre ?']),
+        Lecon(titre: 'Sortir du fatalisme', contenuIA: 'Sortir du fatalisme et de la peur. Commencer a penser par soi-meme.', questionsIA: ['Quelle peur te bloque encore ?', 'Que penserais-tu par toi-meme ?']),
+      ],
+      qcm: [
+        {'q': 'Briser ce qui bloque, c est ?', 'options': ['Reapprendre les murs', 'Briser les murs', 'Ignorer les murs'], 'bonne': 1},
+        {'q': 'Que libere-t-on ?', 'options': ['Sa parole et sa pensee', 'Son telephone', 'Sa maison'], 'bonne': 0},
+        {'q': 'Penser par soi-meme, c est ?', 'options': ['Ob eir', 'Sortir du fatalisme', 'Se taire'], 'bonne': 1},
+      ],
+    ),
+    ModuleFormation(
+      numero: 3,
+      titre: 'Module 3 - Changer de reflexes',
+      objectif: 'Reprogrammation : nouveaux reflexes, cooperation, intelligence emotionnelle',
+      lecons: [
+        Lecon(titre: 'Nouveaux reflexes', contenuIA: 'Installer de nouveaux reflexes positifs. La reprogrammation neuro-semiotique aide a remplacer les vieux reflexes.', questionsIA: ['Quel nouveau reflexe veux-tu installer ?', 'Quel vieux reflexe remplaces-tu ?']),
+        Lecon(titre: 'Cooperation', contenuIA: 'Pratiquer la cooperation. Apprendre a cooperer, a faire confiance, a decider avec lucidite.', questionsIA: ['Avec qui veux-tu cooperer ?', 'Qu est-ce qui t empeche de faire confiance ?']),
+        Lecon(titre: 'Intelligence emotionnelle', contenuIA: 'Developper l intelligence emotionnelle. Decider avec lucidite. Faire confiance a nouveau.', questionsIA: ['Quelle emotion te guide le plus ?', 'Comment decides-tu avec lucidite ?']),
+      ],
+      qcm: [
+        {'q': 'Changer de reflexes, c est ?', 'options': ['Garder les vieux reflexes', 'Installer de nouveaux reflexes positifs', 'Ne rien changer'], 'bonne': 1},
+        {'q': 'On apprend a ?', 'options': ['Cooperer et faire confiance', 'Se mefier de tous', 'Decider seul'], 'bonne': 0},
+      ],
+    ),
+    ModuleFormation(
+      numero: 4,
+      titre: 'Module 4 - Passer a l action',
+      objectif: 'Emergence : projet communautaire concret, mobilisation, impact',
+      lecons: [
+        Lecon(titre: 'Projet concret', contenuIA: 'Concevoir un projet communautaire concret. Le citoyen regenere ne reste pas spectateur.', questionsIA: ['Quel projet concret veux-tu lancer ?', 'Pour qui est ce projet ?']),
+        Lecon(titre: 'Mobiliser', contenuIA: 'Mobiliser son entourage. Passer de l idee a l action.', questionsIA: ['Qui peux-tu mobiliser ?', 'Quel est ton premier pas concret ?']),
+        Lecon(titre: 'Obstacles et impact', contenuIA: 'Surmonter les premiers obstacles. Mesurer l impact.', questionsIA: ['Quel obstacle prevois-tu ?', 'Comment mesureras-tu ton impact ?']),
+      ],
+      qcm: [
+        {'q': 'Passer a l action, c est ?', 'options': ['Rester spectateur', 'Concevoir un projet concret', 'Attendre'], 'bonne': 1},
+        {'q': 'On mobilise ?', 'options': ['Personne', 'Son entourage', 'Ses ennemis'], 'bonne': 1},
+      ],
+    ),
+    ModuleFormation(
+      numero: 5,
+      titre: 'Module 5 - Entrainer les autres',
+      objectif: 'Resonance : accompagner, transmettre, devenir relais. Certificat.',
+      lecons: [
+        Lecon(titre: 'Accompagner', contenuIA: 'Accompagner un aspirant. La transformation devient collective quand tu deviens un relais.', questionsIA: ['Qui veux-tu accompagner ?', 'Qu as-tu a transmettre ?']),
+        Lecon(titre: 'Transmettre', contenuIA: 'Transmettre les valeurs neurocitoyennes. Structurer sa pratique de mentor.', questionsIA: ['Quelle valeur veux-tu transmettre ?', 'Comment structurer ton mentorat ?']),
+        Lecon(titre: 'Effet d entrainement', contenuIA: 'Devenir un relais de transformation. Creer un effet d entrainement. Certificat apres ce module.', questionsIA: ['Quel effet veux-tu creer ?', 'Pret pour le certificat ?']),
+      ],
+      qcm: [
+        {'q': 'Apres 5 modules ?', 'options': ['Aspirant', 'Neurocitoyen certifie', 'Mansa'], 'bonne': 1},
+        {'q': 'Entrainer les autres, c est ?', 'options': ['Garder pour soi', 'Accompagner un aspirant', 'Arreter'], 'bonne': 1},
+        {'q': 'Apres le certificat, on ouvre ?', 'options': ['Rien', 'AFRIKA COOP', 'Un autre module'], 'bonne': 1},
+      ],
+    ),
   ];
 
   static const List<FormationContinue> formationsContinues = [
