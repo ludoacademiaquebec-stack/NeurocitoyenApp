@@ -692,6 +692,15 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
         return;
       }
     }
+    // EEC : ouvrir le 1er cursus EEC - Creer sa cooperative
+    if (code == 'EEC') {
+      final liste = _cursus.where((c) => c['ecole_code'] == 'EEC').toList()
+        ..sort((a, b) => ((a['ordre'] as num?)?.toInt() ?? 0).compareTo((b['ordre'] as num?)?.toInt() ?? 0));
+      if (liste.isNotEmpty) {
+        _openCursus(liste.first);
+        return;
+      }
+    }
     // Pour les autres écoles, rien pour l'instant (à étendre)
   }
 
