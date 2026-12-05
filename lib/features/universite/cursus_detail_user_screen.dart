@@ -59,6 +59,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
     try {
       final prefs = await SharedPreferences.getInstance();
       _userId = Supabase.instance.client.auth.currentUser?.id ?? prefs.getString('user_id');
+      if (_userId == null) { await Future.delayed(const Duration(milliseconds: 800)); _userId = Supabase.instance.client.auth.currentUser?.id ?? prefs.getString('user_id'); }
 
       final modules = await _db
           .from('cursus_modules')
