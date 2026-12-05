@@ -15,7 +15,7 @@ class _VerifierScreenState extends State<VerifierScreen> {
   void initState() { super.initState(); _check(); }
   Future<void> _check() async {
     try {
-      final p = await Supabase.instance.client.from('profiles').select('id, nom, prenoms, mon_code_cooptation').eq('mon_code_cooptation', widget.code).maybeSingle();
+      final p = await Supabase.instance.client.from('users').select('id, nom, prenoms, mon_code_cooptation').eq('mon_code_cooptation', widget.code).maybeSingle();
       if (p != null) {
         final cert = await Supabase.instance.client.from('certificats').select('numero_certificat, date_emission, valide').eq('user_id', p['id'] ?? '').maybeSingle();
         setState(() { _etat = '✅ Certificat Authentique'; _detail = '${p['prenoms'] ?? ''} ${p['nom'] ?? ''}\nCode : ${widget.code}\n${cert != null ? 'N° ${cert['numero_certificat']} - ${cert['date_emission']}' : 'Certificat en cours de vérification'}'; });

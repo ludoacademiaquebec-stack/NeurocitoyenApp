@@ -31,7 +31,7 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
     try {
       final uid = Supabase.instance.client.auth.currentUser?.id ?? widget.certificat['user_id'];
       if (uid != null) {
-        final p = await Supabase.instance.client.from('profiles').select('nom, prenoms, mon_code_cooptation, code_parrain').eq('id', uid).maybeSingle();
+        final p = await Supabase.instance.client.from('users').select('nom, prenoms, mon_code_cooptation, code_parrain').eq('id', uid).maybeSingle();
         if (p != null) {
           _nom = '${p['prenoms'] ?? ''} ${p['nom'] ?? ''}'.trim();
           _code = (p['mon_code_cooptation'] ?? p['code_parrain'] ?? '').toString();
