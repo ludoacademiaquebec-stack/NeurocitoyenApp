@@ -4,6 +4,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class CertificatDetailScreen extends StatefulWidget {
@@ -27,15 +28,32 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
   @override
   void initState() { super.initState(); _photoUrl = widget.certificat['photo_url']; _loadProfil(); }
 
+  String _debug = '';
   Future<void> _loadProfil() async {
     try {
-      final uid = Supabase.instance.client.auth.currentUser?.id ?? widget.certificat['user_id'];
+      final prefs = await SharedPreferences.getInstance();
+      final uid = Supabase.instance.client.auth.currentUser?.id
+        ?? widget.certificat['user_id']
+        ?? prefs.getString('user_id');
+      final codePrefs = prefs.getString('code_parrain') ?? prefs.getString('mon_code_cooptation') ?? '';
+      Map<String, dynamic>? prof;
       if (uid != null) {
-        final p = await Supabase.instance.client.from('users').select('nom, prenoms, mon_code_cooptation, code_parrain').eq('id', uid).maybeSingle();
-        if (p != null) {
-          _nom = '${(p['nom'] ?? '').toString().toUpperCase()} ${p['prenoms'] ?? ''}'.trim();
-          _code = (p['mon_code_cooptation'] ?? p['code_parrain'] ?? '').toString();
-        }
+        prof = await Supabase.instance.client.from('users').select('nom, prenoms, mon_code_cooptation, code_parrain').eq('id', uid).maybeSingle();
+      }
+      if (prof == null && codePrefs.isNotEmpty) {
+        prof = await Supabase.instance.client.from('users').select('nom, prenoms, mon_code_cooptation, code_parrain').eq('mon_code_cooptation', codePrefs).maybeSingle();
+      }
+      if (prof != null) {
+        _nom = '${(prof['nom'] ?? '').toString().toUpperCase()} ${prof['prenoms'] ?? ''}'.trim();
+        _code = (prof['mon_code_cooptation'] ?? prof['code_parrain'] ?? codePrefs).toString();
+      } else {
+        _debug = 'uid=$uid codePrefs=$codePrefs prof=null';
+      }
+    } catch (e) {
+      _debug = 'ERREUR _loadProfil: $e';
+    }
+    if (mounted) setState(() => _loading = false);
+  }
       }
     } catch (_) {}
     if (mounted) setState(() => _loading = false);
