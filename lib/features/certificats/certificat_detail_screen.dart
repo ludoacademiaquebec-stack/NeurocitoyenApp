@@ -54,10 +54,6 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
     }
     if (mounted) setState(() => _loading = false);
   }
-      }
-    } catch (_) {}
-    if (mounted) setState(() => _loading = false);
-  }
 
   Future<void> _changerPhoto() async {
     final x = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 800);
@@ -140,6 +136,7 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
                     const SizedBox(height: 16),
                     const Text('Decerne a', style: TextStyle(color: Colors.white70, fontSize: 12)),
                     Text(_nom.isEmpty ? 'Neurocitoyen' : _nom, textAlign: TextAlign.center, style: const TextStyle(color: orClair, fontSize: 30, fontWeight: FontWeight.w900)),
+                    Text(_debug, style: const TextStyle(color: Colors.redAccent, fontSize: 10)),
                     const SizedBox(height: 8),
                     Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6), decoration: BoxDecoration(border: Border.all(color: or, width: 1.2), borderRadius: BorderRadius.circular(8)), child: Text('Code de parrainage : $_code', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12))),
                     const SizedBox(height: 14),
