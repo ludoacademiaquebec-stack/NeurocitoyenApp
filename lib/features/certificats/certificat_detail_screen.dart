@@ -44,7 +44,7 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
         prof = await Supabase.instance.client.from('users').select('nom, prenoms, mon_code_cooptation, code_parrain').eq('mon_code_cooptation', codePrefs).maybeSingle();
       }
       if (prof != null) {
-        _nom = '${(prof['nom'] ?? '').toString().toUpperCase()} ${prof['prenoms'] ?? ''}'.trim();
+        _nom = '${prof['prenoms'] ?? ''} ${(prof['nom'] ?? '').toString().toUpperCase()}'.trim();
         _code = (prof['mon_code_cooptation'] ?? prof['code_parrain'] ?? codePrefs).toString();
       } else {
         _debug = 'uid=$uid codePrefs=$codePrefs prof=null';
@@ -114,7 +114,7 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
       backgroundColor: nuit,
       appBar: AppBar(title: const Text('Mon Certificat'), backgroundColor: nuit),
       body: _loading ? const Center(child: CircularProgressIndicator(color: or)) : SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.symmetric(horizontal: MediaQuery.of(context).size.width > 1000 ? (MediaQuery.of(context).size.width - 900) / 2 : 16, vertical: 16),
         child: Column(
           children: [
             Container(
@@ -129,7 +129,7 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
                     const SizedBox(height: 8),
                     const Text('LIGUE PANAFRICAINE DE LA NEUROCITOYENNETE', textAlign: TextAlign.center, style: TextStyle(color: or, fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 1.2)),
                     const SizedBox(height: 6),
-                    const Text('Le cerveau est la premiere patrie.', style: TextStyle(color: Colors.white70, fontStyle: FontStyle.italic, fontSize: 12)),
+                    const Text('Liberer l esprit, batir le collectif, faire durer le commun.', style: TextStyle(color: Colors.white70, fontStyle: FontStyle.italic, fontSize: 12)),
                     const SizedBox(height: 16),
                     const Text('CERTIFICAT OFFICIEL', style: TextStyle(color: or, fontSize: 24, fontWeight: FontWeight.w900, letterSpacing: 2)),
                     const Text('Attestation accomplissement du Mur Invisible', style: TextStyle(color: Colors.white70, fontSize: 12)),
@@ -142,7 +142,7 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
                     const SizedBox(height: 14),
                     GestureDetector(onTap: _changerPhoto, child: Container(width: 110, height: 110, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: or, width: 2), image: _photoUrl != null ? DecorationImage(image: NetworkImage(_photoUrl!), fit: BoxFit.cover) : null), child: _photoUrl == null ? const Column(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(Icons.add_a_photo, color: Colors.white70), Text('Ajouter ma photo', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 10))]) : null)),
                     const SizedBox(height: 16),
-                    const Text('Au nom de la Ligue Panafricaine de la Neurocitoyennete, et sous le sceau de la Charte des 89 Articles, il est ici atteste que ce Neurocitoyen a franchi Le Mur Invisible - chemin de cinq modules qui transforme un individu en Neurocitoyen eclaire, souverain et responsable.', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5)),
+                    const Text('Au nom de la Ligue Panafricaine de la Neurocitoyennete, et sous le sceau de la Charte des 89 Articles, il est ici atteste que ce Neurocitoyen a franchi Le Mur Invisible - chemin de cinq modules qui transforme un individu en Neurocitoyen eclaire, souverain et responsable. Chaque neurocitoyen certifie libere un potentiel collectif.', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5)),
                     const SizedBox(height: 16),
                     const Text('LES CINQ SCEAUX VALIDES', style: TextStyle(color: or, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
                     const SizedBox(height: 8),
@@ -159,7 +159,7 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
                     const Text('LIGUE PANAFRICAINE DE LA NEUROCITOYENNETE', style: TextStyle(color: or, fontWeight: FontWeight.bold, fontSize: 11)),
                     const Text('Un esprit libre dans un corps digne, dans une cite juste.', style: TextStyle(color: Colors.white70, fontStyle: FontStyle.italic, fontSize: 11)),
                     Text('Verification : neurocitoyenapp.vercel.app/verifier/$_code', style: const TextStyle(color: Colors.white54, fontSize: 10)),
-                    const Text('Charte des 89 Articles - Modele Economique 295M - 3 Fonds Citoyens', style: TextStyle(color: Colors.white54, fontSize: 10)),
+                    const Text('Charte des 89 Articles - AFRIKA COOP - 3 Fonds Citoyens', style: TextStyle(color: Colors.white54, fontSize: 10)),
                   ],
                 ),
               ),
