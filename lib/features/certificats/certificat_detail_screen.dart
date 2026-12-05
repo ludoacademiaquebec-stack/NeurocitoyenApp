@@ -33,7 +33,7 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
       if (uid != null) {
         final p = await Supabase.instance.client.from('users').select('nom, prenoms, mon_code_cooptation, code_parrain').eq('id', uid).maybeSingle();
         if (p != null) {
-          _nom = '${p['prenoms'] ?? ''} ${p['nom'] ?? ''}'.trim();
+          _nom = '${(p['nom'] ?? '').toString().toUpperCase()} ${p['prenoms'] ?? ''}'.trim();
           _code = (p['mon_code_cooptation'] ?? p['code_parrain'] ?? '').toString();
         }
       }
