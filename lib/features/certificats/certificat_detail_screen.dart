@@ -18,7 +18,6 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
   String _nom = '';
   String _code = '';
   bool _loading = true;
-
   static const nuit = Color(0xFF0B2B2F);
   static const nuit2 = Color(0xFF0E3A3D);
   static const or = Color(0xFFE0A82E);
@@ -69,23 +68,22 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
           children: [
             pw.Text('CERTIFICAT OFFICIEL', style: pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFFE0A82E))),
             pw.SizedBox(height: 8),
-            pw.Text('Attestation d\'accomplissement du Mur Invisible', style: const pw.TextStyle(fontSize: 13, color: PdfColors.white)),
+            pw.Text('Attestation accomplissement du Mur Invisible', style: const pw.TextStyle(fontSize: 13, color: PdfColors.white)),
             pw.SizedBox(height: 16),
-            pw.Text('Décerné à', style: const pw.TextStyle(fontSize: 11, color: PdfColors.white)),
+            pw.Text('Decerne a', style: const pw.TextStyle(fontSize: 11, color: PdfColors.white)),
             pw.Text(_nom.isEmpty ? 'Neurocitoyen' : _nom, style: pw.TextStyle(fontSize: 28, fontWeight: pw.FontWeight.bold, color: const PdfColor.fromInt(0xFFE0A82E))),
             pw.SizedBox(height: 8),
             pw.Text('Code de parrainage : $_code', style: const pw.TextStyle(fontSize: 12, color: PdfColors.white)),
             pw.SizedBox(height: 12),
-            pw.Text('Grade : NEUROCITOYEN CERTIFIÉ - Agoranome, Délégué de Cité', style: const pw.TextStyle(fontSize: 12, color: PdfColors.white)),
+            pw.Text('Grade : NEUROCITOYEN CERTIFIE - Agoranome, Delegue de Cite', style: const pw.TextStyle(fontSize: 12, color: PdfColors.white)),
             pw.SizedBox(height: 12),
-            pw.Text('N° de certificat : $numero  |  Fait le $dateShort  |  Vérification : neurocitoyenapp.vercel.app/verifier/$_code', style: const pw.TextStyle(fontSize: 10, color: PdfColors.white)),
+            pw.Text('N $numero | Fait le $dateShort | Verification : neurocitoyenapp.vercel.app/verifier/$_code', style: const pw.TextStyle(fontSize: 10, color: PdfColors.white)),
           ],
         ),
       ),
     ));
     await Printing.sharePdf(bytes: await doc.save(), filename: '$numero.pdf');
   }
-
   @override
   Widget build(BuildContext context) {
     final numero = widget.certificat['numero_certificat'] ?? '';
@@ -94,9 +92,9 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
     const sceaux = [
       ['1', 'Se voir autrement', 'Lucide'],
       ['2', 'Briser ce qui bloque', 'Libre'],
-      ['3', 'Changer de réflexes', 'Souple'],
-      ['4', 'Passer à l\'action', 'Souverain'],
-      ['5', 'Entraîner les autres', 'Bienveillant'],
+      ['3', 'Changer de reflexes', 'Souple'],
+      ['4', 'Passer a l action', 'Souverain'],
+      ['5', 'Entrainer les autres', 'Bienveillant'],
     ];
     return Scaffold(
       backgroundColor: nuit,
@@ -115,39 +113,38 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
                   children: [
                     Image.asset('assets/logo_ligue.jpg', height: 70),
                     const SizedBox(height: 8),
-                    const Text('LIGUE PANAFRICAINE DE LA NEUROCITOYENNETÉ', textAlign: TextAlign.center, style: TextStyle(color: or, fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 1.2)),
+                    const Text('LIGUE PANAFRICAINE DE LA NEUROCITOYENNETE', textAlign: TextAlign.center, style: TextStyle(color: or, fontWeight: FontWeight.bold, fontSize: 11, letterSpacing: 1.2)),
                     const SizedBox(height: 6),
-                    const Text('« Le cerveau est la première patrie. »', style: TextStyle(color: Colors.white70, fontStyle: FontStyle.italic, fontSize: 12)),
-                    const Text('— Devise de la Ligue', style: TextStyle(color: Colors.white54, fontSize: 10)),
+                    const Text('Le cerveau est la premiere patrie.', style: TextStyle(color: Colors.white70, fontStyle: FontStyle.italic, fontSize: 12)),
                     const SizedBox(height: 16),
-                    const Text('CERTIFICAT OFFICIEL', style: TextStyle(color: or, fontFamily: 'Georgia', fontSize: 24, fontWeight: FontWeight.w900, letterSpacing: 2)),
-                    const Text('Attestation d\'accomplissement du Mur Invisible', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                    const Text('CERTIFICAT OFFICIEL', style: TextStyle(color: or, fontSize: 24, fontWeight: FontWeight.w900, letterSpacing: 2)),
+                    const Text('Attestation accomplissement du Mur Invisible', style: TextStyle(color: Colors.white70, fontSize: 12)),
                     const SizedBox(height: 16),
-                    const Text('Décerné à', style: TextStyle(color: Colors.white70, fontSize: 12)),
-                    Text(_nom.isEmpty ? 'Neurocitoyen' : _nom, textAlign: TextAlign.center, style: const TextStyle(color: orClair, fontFamily: 'Georgia', fontSize: 30, fontWeight: FontWeight.w900)),
+                    const Text('Decerne a', style: TextStyle(color: Colors.white70, fontSize: 12)),
+                    Text(_nom.isEmpty ? 'Neurocitoyen' : _nom, textAlign: TextAlign.center, style: const TextStyle(color: orClair, fontSize: 30, fontWeight: FontWeight.w900)),
                     const SizedBox(height: 8),
                     Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6), decoration: BoxDecoration(border: Border.all(color: or, width: 1.2), borderRadius: BorderRadius.circular(8)), child: Text('Code de parrainage : $_code', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12))),
                     const SizedBox(height: 14),
                     GestureDetector(onTap: _changerPhoto, child: Container(width: 110, height: 110, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: or, width: 2), image: _photoUrl != null ? DecorationImage(image: NetworkImage(_photoUrl!), fit: BoxFit.cover) : null), child: _photoUrl == null ? const Column(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(Icons.add_a_photo, color: Colors.white70), Text('Ajouter ma photo', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 10))]) : null)),
                     const SizedBox(height: 16),
-                    const Text('Au nom de la Ligue Panafricaine de la Neurocitoyenneté, et sous le sceau de la Charte des 89 Articles, il est ici attesté que ce Neurocitoyen a franchi Le Mur Invisible — ce chemin initiatique de cinq modules qui transforme un individu en Neurocitoyen éclairé, souverain et responsable.', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5)),
+                    const Text('Au nom de la Ligue Panafricaine de la Neurocitoyennete, et sous le sceau de la Charte des 89 Articles, il est ici atteste que ce Neurocitoyen a franchi Le Mur Invisible - chemin de cinq modules qui transforme un individu en Neurocitoyen eclaire, souverain et responsable.', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5)),
                     const SizedBox(height: 16),
-                    const Text('LES CINQ SCEAUX VALIDÉS', style: TextStyle(color: or, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
+                    const Text('LES CINQ SCEAUX VALIDES', style: TextStyle(color: or, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
                     const SizedBox(height: 8),
                     ...sceaux.map((s) => Padding(padding: const EdgeInsets.symmetric(vertical: 3), child: Row(children: [CircleAvatar(radius: 13, backgroundColor: or, child: Text(s[0], style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 11))), const SizedBox(width: 10), Expanded(child: Text(s[1], style: const TextStyle(color: Colors.white))), const Icon(Icons.check_circle, color: vert, size: 18), const SizedBox(width: 6), Text(s[2], style: const TextStyle(color: orClair, fontWeight: FontWeight.bold))]))),
                     const SizedBox(height: 16),
-                    Container(width: double.infinity, padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: Colors.white.withOpacity(0.06), border: Border.all(color: or), borderRadius: BorderRadius.circular(12)), child: const Column(children: [Text('🎖 NEUROCITOYEN CERTIFIÉ', style: TextStyle(color: or, fontWeight: FontWeight.w900, fontSize: 16)), Text('Agoranome · Délégué de Cité', style: TextStyle(color: Colors.white)), SizedBox(height: 4), Text('Droits acquis : éligibilité aux missions de la Ligue, accès à l\'Institut de la Neurocitoyenneté et à l\'École de l\'Entrepreneuriat Collectif pour AFRIKA COOP.', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 11))])),
+                    Container(width: double.infinity, padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: Colors.white.withOpacity(0.06), border: Border.all(color: or), borderRadius: BorderRadius.circular(12)), child: const Column(children: [Text('NEUROCITOYEN CERTIFIE', style: TextStyle(color: or, fontWeight: FontWeight.w900, fontSize: 16)), Text('Agoranome - Delegue de Cite', style: TextStyle(color: Colors.white)), SizedBox(height: 4), Text('Droits acquis : eligibilite aux missions de la Ligue, acces a l Institut de la Neurocitoyennete et a l Ecole de l Entrepreneuriat Collectif pour AFRIKA COOP.', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 11))])),
                     const SizedBox(height: 16),
-                    Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: Colors.white.withOpacity(0.05), borderRadius: BorderRadius.circular(12)), child: Text('Serment\n« Je, $_nom, déclare : que mon esprit est ma première frontière, et sa liberté mon premier devoir. Que je refuse la violence, la manipulation et la servitude sous toutes leurs formes. Que je m\'engage à transmettre ce que j\'ai reçu, à éclairer sans éblouir, à bâtir sans dominer. Que je porterai la Neurocitoyenneté comme une flamme — non pour éclairer ma seule route, mais pour éclairer celle des autres. »', style: const TextStyle(color: Colors.white70, fontStyle: FontStyle.italic, fontSize: 11, height: 1.5))),
+                    Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: Colors.white.withOpacity(0.05), borderRadius: BorderRadius.circular(12)), child: Text('Serment : Je declare que mon esprit est ma premiere frontiere, et sa liberte mon premier devoir. Je refuse la violence, la manipulation et la servitude. Je m engage a transmettre ce que j ai recu, a eclairer sans eblouir, a batir sans dominer.', style: const TextStyle(color: Colors.white70, fontStyle: FontStyle.italic, fontSize: 11, height: 1.5))),
                     const SizedBox(height: 16),
-                    Row(children: [Expanded(child: Column(children: [Text('Fait à ________, le $dateShort', style: const TextStyle(color: Colors.white70, fontSize: 11)), const SizedBox(height: 12), const Text('✍ Le Président de la Ligue', style: TextStyle(color: Colors.white, fontSize: 11)), const Text('_______________', style: TextStyle(color: or))])), Expanded(child: Column(children: [Text('N° : $numero', style: const TextStyle(color: Colors.white70, fontSize: 11)), const SizedBox(height: 12), const Text('✍ Le Didascale Formateur', style: TextStyle(color: Colors.white, fontSize: 11)), const Text('_______________', style: TextStyle(color: or))]))]),
+                    Row(children: [Expanded(child: Column(children: [Text('Fait a ________, le $dateShort', style: const TextStyle(color: Colors.white70, fontSize: 11)), const SizedBox(height: 12), const Text('Le President de la Ligue', style: TextStyle(color: Colors.white, fontSize: 11)), const Text('_______________', style: TextStyle(color: or))])), Expanded(child: Column(children: [Text('N : $numero', style: const TextStyle(color: Colors.white70, fontSize: 11)), const SizedBox(height: 12), const Text('Le Didascale Formateur', style: TextStyle(color: Colors.white, fontSize: 11)), const Text('_______________', style: TextStyle(color: or))]))]),
                     const SizedBox(height: 16),
                     if (_code.isNotEmpty) QrImageView(data: 'https://neurocitoyenapp.vercel.app/verifier/$_code', size: 120, backgroundColor: Colors.white),
                     const SizedBox(height: 8),
-                    const Text('LIGUE PANAFRICAINE DE LA NEUROCITOYENNETÉ', style: TextStyle(color: or, fontWeight: FontWeight.bold, fontSize: 11)),
-                    const Text('« Un esprit libre dans un corps digne, dans une cité juste. »', style: TextStyle(color: Colors.white70, fontStyle: FontStyle.italic, fontSize: 11)),
-                    Text('Vérification d\'authenticité : neurocitoyenapp.vercel.app/verifier/$_code', style: const TextStyle(color: Colors.white54, fontSize: 10)),
-                    const Text('Charte des 89 Articles · Modèle Économique 295M · 3 Fonds Citoyens', style: TextStyle(color: Colors.white54, fontSize: 10)),
+                    const Text('LIGUE PANAFRICAINE DE LA NEUROCITOYENNETE', style: TextStyle(color: or, fontWeight: FontWeight.bold, fontSize: 11)),
+                    const Text('Un esprit libre dans un corps digne, dans une cite juste.', style: TextStyle(color: Colors.white70, fontStyle: FontStyle.italic, fontSize: 11)),
+                    Text('Verification : neurocitoyenapp.vercel.app/verifier/$_code', style: const TextStyle(color: Colors.white54, fontSize: 10)),
+                    const Text('Charte des 89 Articles - Modele Economique 295M - 3 Fonds Citoyens', style: TextStyle(color: Colors.white54, fontSize: 10)),
                   ],
                 ),
               ),
@@ -155,7 +152,7 @@ class _CertificatDetailScreenState extends State<CertificatDetailScreen> {
             const SizedBox(height: 16),
             ElevatedButton.icon(onPressed: _changerPhoto, icon: const Icon(Icons.photo_camera), label: const Text('Ajouter / Changer ma photo')),
             const SizedBox(height: 8),
-            ElevatedButton.icon(onPressed: _telechargerPdf, icon: const Icon(Icons.picture_as_pdf), label: const Text('Télécharger / Imprimer PDF'), style: ElevatedButton.styleFrom(backgroundColor: or, foregroundColor: Colors.black)),
+            ElevatedButton.icon(onPressed: _telechargerPdf, icon: const Icon(Icons.picture_as_pdf), label: const Text('Telecharger / Imprimer PDF'), style: ElevatedButton.styleFrom(backgroundColor: or, foregroundColor: Colors.black)),
           ],
         ),
       ),
