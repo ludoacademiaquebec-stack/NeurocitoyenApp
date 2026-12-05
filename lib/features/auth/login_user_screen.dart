@@ -59,7 +59,7 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
         final u = await Supabase.instance.client.from('users').select('id, mon_code_cooptation').eq('email', email).maybeSingle();
         if (u != null) { await prefs.setString('user_id', u['id'].toString()); if (u['mon_code_cooptation'] != null) await prefs.setString('code_parrain', u['mon_code_cooptation'].toString()); }
       } catch (_) {}
-    } catch (e) { if (mounted == false) return; setState(() { _error = 'Connexion echouee'; _loading = false; }); return; }
+    } catch (e) { if (mounted == false) return; setState(() { _error = 'Connexion echouee: ' + e.toString(); _loading = false; }); return; }
     if (mounted == false) return;
     context.go('/dashboard');
   }
