@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _C {
   static const nuit = Color(0xFF0B2B2F);
@@ -48,15 +49,18 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
       return;
     }
 
-    // Pour l'instant, on simule une connexion
-    // TODO: brancher sur Supabase Auth
-    await Future.delayed(const Duration(milliseconds: 800));
-
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('user_email', email);
-    await prefs.setString('code_parrain', 'temp_${DateTime.now().millisecondsSinceEpoch}');
-
-    if (!mounted) return;
+    try {
+      final res = await Supabase.instance.client.auth.signInWithPassword(email: email, password: pwd);
+      final uid = res.user?.id ?? '';
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('user_email', email);
+      if (uid.isNotEmpty) await prefs.setString('user_id', uid);
+      try {
+        final u = await Supabase.instance.client.from('users').select('id, mon_code_cooptation').eq('email', email).maybeSingle();
+        if (u != null) { await prefs.setString('user_id', u['id'].toString()); if (u['mon_code_cooptation'] != null) await prefs.setString('code_parrain', u['mon_code_cooptation'].toString()); }
+      } catch (_) {}
+    } catch (e) { if (mounted == false) return; setState(() { _error = 'Connexion echouee'; _loading = false; }); return; }
+    if (mounted == false) return;
     context.go('/dashboard');
   }
 
