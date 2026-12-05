@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../widgets/app_scaffold.dart';
+import 'certificat_detail_screen.dart';
 
 class _C {
   static const nuit = Color(0xFF0B2B2F);
@@ -191,13 +192,13 @@ class _CertificatsScreenState extends State<CertificatsScreen> {
               const Spacer(),
               TextButton(
                 onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      backgroundColor: _C.nuit3,
-                      content: const Text('Téléchargement PDF à venir',
-                          style: TextStyle(color: _C.or)),
-                    ),
-                  );
+                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => CertificatDetailScreen(certificat: c)));
+                },
+                child: const Text('Voir', style: TextStyle(color: _C.or, fontSize: 11)),
+              ),
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => CertificatDetailScreen(certificat: c)));
                 },
                 child: const Text('Télécharger PDF',
                     style: TextStyle(color: _C.or, fontSize: 11)),
