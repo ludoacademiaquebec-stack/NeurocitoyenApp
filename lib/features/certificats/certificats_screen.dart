@@ -41,7 +41,7 @@ class _CertificatsScreenState extends State<CertificatsScreen> {
   Future<void> _load() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final userId = prefs.getString('user_id');
+      final userId = Supabase.instance.client.auth.currentUser?.id ?? prefs.getString('user_id');
       if (userId == null) {
         setState(() => _loading = false);
         return;
