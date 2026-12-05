@@ -9,7 +9,8 @@ import '../../widgets/app_scaffold.dart';
 
 class InscriptionScreen extends StatefulWidget {
   final String paysId;
-  const InscriptionScreen({super.key, required this.paysId});
+  final String? redirect;
+  const InscriptionScreen({super.key, required this.paysId, this.redirect});
 
   @override
   State<InscriptionScreen> createState() => _InscriptionScreenState();
@@ -203,7 +204,7 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
       await prefs.setString('code_parrain', codeCooptation);
       await prefs.setString('pays_id', cite.id);
 
-      if (mounted) context.go('/dashboard');
+      if (mounted) { var dest = widget.redirect ?? '/dashboard'; if (dest.contains('//')) dest = dest.replaceAll('//', '/'); context.go(dest); }
     } catch (e) {
       setState(() {
         _loading = false;

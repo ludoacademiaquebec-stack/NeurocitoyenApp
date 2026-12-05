@@ -72,7 +72,7 @@ final router = GoRouter(
   routes: [
     GoRoute(path: '/', builder: (c,s)=> const LandingScreen()),
     GoRoute(path: '/carte', builder: (c,s)=> const CarteAfriqueScreen()),
-    GoRoute(path: '/inscription', builder: (c,s){ final p = s.uri.queryParameters['pays'] ?? 'BJ'; return InscriptionScreen(paysId: p); }),
+    GoRoute(path: '/inscription', builder: (c,s){ final p = s.uri.queryParameters['pays'] ?? 'BJ'; final r = s.uri.queryParameters['redirect']; return InscriptionScreen(paysId: p, redirect: r); }),
     GoRoute(path: '/admin', builder: (c,s)=> const AdminScreen()),
     GoRoute(path: '/admin-login', builder: (c,s)=> const LoginAdminScreen()),
  GoRoute(path: '/connexion', builder: (c,s)=> const LoginUserScreen()),
