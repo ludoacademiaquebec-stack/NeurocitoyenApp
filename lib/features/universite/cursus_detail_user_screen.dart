@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -520,10 +521,25 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                   weight: FontWeight.w900)),
           const SizedBox(height: 6),
           Text(
-            'Tu as validé tous les modules du ${_cursus['nom']}.',
+            'Tu as validé les 5 premiers modules du Parcours Neurocitoyen.',
             textAlign: TextAlign.center,
             style: const TextStyle(
                 color: Colors.white70, fontSize: 13, height: 1.5),
+          ),
+          const SizedBox(height: 12),
+          const SizedBox(height: 16),
+          ElevatedButton.icon(
+            onPressed: () => _voirCertificat(),
+            icon: const Icon(Icons.workspace_premium, size: 18),
+            label: const Text('Voir mon certificat'),
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Color(0xFF0F4A2F)),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => GoRouter.of(context).go('/universite'),
+            icon: const Icon(Icons.groups, size: 18),
+            label: const Text('Continuer - Etapes 6 et 7 : Ecole de l\'Entrepreneuriat Collectif'),
+            style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white)),
           ),
           const SizedBox(height: 12),
           if (_cursus['certification_titre'] != null)
@@ -550,6 +566,40 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
   // ===========================================================================
   // DIALOG VERROUILLÉ
   // ===========================================================================
+  void _voirCertificat() {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _C.nuit2,
+        title: const Text('Certificat de Neurocitoyennete', textAlign: TextAlign.center),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.workspace_premium, color: Colors.amber, size: 64),
+            const SizedBox(height: 12),
+            const Text('Les 5 premiers modules du Parcours Neurocitoyen', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 12),
+            const Text('Prochaine etape :', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 12)),
+            const SizedBox(height: 4),
+            const Text('Etapes 6 et 7 - Ecole de l\'Entrepreneuriat Collectif (EEC)', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text('Derniere formation avant ouverture AFRIKA COOP', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 12)),
+            const SizedBox(height: 12),
+            Text('Valides le ${DateTime.now().day}/${DateTime.now().month}/${DateTime.now().year}', textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 12)),
+            const SizedBox(height: 4),
+            const Text('Ligue Panafricaine de la Neurocitoyennete', textAlign: TextAlign.center, style: TextStyle(color: Colors.white70, fontSize: 12)),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Fermer')),
+          ElevatedButton(
+            onPressed: () { Navigator.of(ctx).pop(); GoRouter.of(context).go('/universite'); },
+            child: const Text('Ouvrir Ecole Entrepreneuriat Collectif'),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showLockedDialog(int index) {
     final prevTitre = index > 0 ? _modules[index - 1]['titre'] : '';
 
