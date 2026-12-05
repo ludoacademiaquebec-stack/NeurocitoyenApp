@@ -7,9 +7,9 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS"
 };
 
-async function callLLM(system: string, userPrompt: string, temperature = 0.3): Promise<string> {
+async function callLLM(system: string, userPrompt: string, temperature = 0.3, maxTokens = 800, jsonMode = false): Promise<string> {
   const groqKey = Deno.env.get("GROQ_API_KEY")!;
-  const model = Deno.env.get("IA_MODEL") ?? "llama-3.3-70b-versatile";
+  const model = Deno.env.get("IA_MODEL") ?? "openai/gpt-oss-120b";
   const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Authorization": `Bearer ${groqKey}` },
@@ -20,7 +20,8 @@ async function callLLM(system: string, userPrompt: string, temperature = 0.3): P
         { role: "user", content: userPrompt }
       ],
       temperature,
-      max_tokens: 800
+      max_tokens: maxTokens,
+      ...(jsonMode ? { response_format: { type: 'json_object' } } : {})
     })
   });
   const data = await res.json();
@@ -111,16 +112,17 @@ serve(async (req)=>{
     // PRIORITÉ 2 : prompt Guide de la fonction (accueil)
     const incoming = (body.systemPrompt ?? body.system_prompt ?? "").toString().trim();
     let systemBase = incoming.length > 20 ? incoming : (SYSTEM_PROMPTS[body.ia_type] ?? SYSTEM_PROMPTS.GUIDE);
+    const userPrompt = (body.message ?? body.prompt ?? "").toString();
+    const isQuiz = (body.isQuiz === true || body.type === 'quiz' || userPrompt.toLowerCase().includes('json strict'));
     // PROMPT COURT (90% des appels) vs PROMPT LONG (creation uniquement)
     // mode='creation' -> prompt long complet (16 270 car.)
     // sinon -> prompt court (2 000 car.) pour economiser TPM
-    if (body.mode !== 'creation' && systemBase.length > 2000) {
+    if (body.mode !== 'creation' && !isQuiz && systemBase.length > 2000) {
       systemBase = systemBase.slice(0, 500) + "\n... [partie generique coupee] ...\n" + systemBase.slice(-1500);
     }
     const system = BASE_COMMUNE + `\n\n--- TON ROLE ---\n` + systemBase;
-    const userPrompt = (body.message ?? body.prompt ?? "").toString();
     const temperature = typeof body.temperature === "number" ? body.temperature : 0.3;
-    const reponse = await callLLM(system, `Question: ${userPrompt}`, temperature);
+    const reponse = await callLLM(system, `Question: ${userPrompt}`, temperature, isQuiz ? 2000 : 800, isQuiz);
     return new Response(JSON.stringify({reponse, response: reponse, ia_type: body.ia_type}), {headers:{...corsHeaders, "Content-Type":"application/json"}});
   }catch(e){
     console.error("LLM Error:", e);

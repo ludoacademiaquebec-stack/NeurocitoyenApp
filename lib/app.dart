@@ -27,6 +27,7 @@ import 'features/portefeuille/portefeuille_screen.dart';
 import 'features/agora/agora_screen.dart';
 import 'features/cooptation/cooptation_screen.dart';
 import 'features/certificats/certificats_screen.dart';
+import 'features/verifier/verifier_screen.dart';
 import 'features/centrale_achat/centrale_achat_screen.dart';
 import 'features/cheminement/mon_cheminement_screen.dart';
 
@@ -82,6 +83,7 @@ final router = GoRouter(
     GoRoute(path: '/dashboard', builder: (c,s)=> const DashboardScreen()),
     GoRoute(path: '/mon-cheminement', builder: (c,s)=> const MonCheminementScreen()),
     GoRoute(path: '/ia-guide', builder: (c,s)=> const IAGuideGlobal()),
+    GoRoute(path: '/verifier/:code', builder: (c,s)=> VerifierScreen(code: s.pathParameters['code'] ?? '')),
     GoRoute(path: '/universite', builder: (c,s)=> const UniversiteScreen()),
     GoRoute(path: '/charte', builder: (c,s)=> const CharteScreen()),
     GoRoute(path: '/modele-eco', builder: (c,s)=> const ModeleEcoScreen()),
