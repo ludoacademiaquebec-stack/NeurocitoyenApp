@@ -46,7 +46,7 @@ final router = GoRouter(
     const publicRoutes = [
       '/', '/carte', '/inscription', '/charte', '/modele-eco',
       '/institutions', '/ia-guide', '/poles', '/admin-login',
-      '/connexion', '/login', '/universite', '/sso'
+      '/connexion', '/login', '/sso'
     ];
     if (publicRoutes.contains(loc)) return null;
 
