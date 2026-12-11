@@ -40,6 +40,10 @@ class _SsoPageState extends State<SsoPage> {
         await p.setString('biic_ville', (profil['ville'] ?? '').toString());
         await p.setString('biic_role_code', (profil['role_code'] ?? '').toString());
         await p.setString('biic_user_id', (profil['user_id'] ?? '').toString());
+        await p.setString('biic_parrain_nom', (profil['parrain_nom'] ?? '').toString());
+        await p.setString('biic_parrain_code', (profil['parrain_code'] ?? '').toString());
+        await p.setString('biic_parrain_pays', (profil['parrain_pays'] ?? '').toString());
+        await p.setString('biic_parrain_role_code', (profil['parrain_role_code'] ?? '').toString());
         if (mounted) context.go('/universite');
         return;
       }
