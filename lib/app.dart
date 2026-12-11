@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'features/home/landing_screen.dart';
 import 'features/panafricain/carte_afrique_screen.dart';
 import 'features/auth/inscription_v2_screen.dart';
+import 'features/auth/sso_page.dart';
 import 'features/admin/admin_screen.dart';
 import 'features/admin/login_admin_screen.dart';
 import 'features/auth/login_user_screen.dart';
@@ -45,7 +46,7 @@ final router = GoRouter(
     const publicRoutes = [
       '/', '/carte', '/inscription', '/charte', '/modele-eco',
       '/institutions', '/ia-guide', '/poles', '/admin-login',
-      '/connexion', '/login', '/universite'
+      '/connexion', '/login', '/universite', '/sso'
     ];
     if (publicRoutes.contains(loc)) return null;
 
@@ -72,6 +73,7 @@ final router = GoRouter(
   routes: [
     GoRoute(path: '/', builder: (c,s)=> const LandingScreen()),
     GoRoute(path: '/carte', builder: (c,s)=> const CarteAfriqueScreen()),
+    GoRoute(path: '/sso', builder: (c,s){ final tok = s.uri.queryParameters['token'] ?? ''; return SsoPage(token: tok); }),
     GoRoute(path: '/inscription', builder: (c,s){ final p = s.uri.queryParameters['pays'] ?? 'BJ'; final r = s.uri.queryParameters['redirect']; return InscriptionScreen(paysId: p, redirect: r); }),
     GoRoute(path: '/admin', builder: (c,s)=> const AdminScreen()),
     GoRoute(path: '/admin-login', builder: (c,s)=> const LoginAdminScreen()),
@@ -79,7 +81,7 @@ final router = GoRouter(
  GoRoute(path: '/login', builder: (c,s)=> const LoginUserScreen()),
  GoRoute(path: '/connexion-citoyen', builder: (c,s){ final red = s.uri.queryParameters['redirect']; return InscriptionScreen(paysId: 'BJ'); }),
     GoRoute(path: '/admin-super', builder: (c,s)=> const AdminSuperScreen()),
-    GoRoute(path: '/module/:id', builder: (c,s) => const UniversiteScreen()), // ANCIENNE ENTREE EN DUR SUPPRIMEE -> vers Le Mur Invisible
+    GoRoute(path: '/module/:id', builder: (c,s) => const UniversiteScreen()),
     GoRoute(path: '/dashboard', builder: (c,s)=> const DashboardScreen()),
     GoRoute(path: '/mon-cheminement', builder: (c,s)=> const MonCheminementScreen()),
     GoRoute(path: '/ia-guide', builder: (c,s)=> const IAGuideGlobal()),
