@@ -1,5 +1,5 @@
 {
-  "buildCommand": "flutter build web --release --base-href /",
+  "buildCommand": "git clone https://github.com/flutter/flutter.git -b stable --depth 1 /tmp/flutter && export PATH=\"$PATH:/tmp/flutter/bin\" && flutter config --enable-web && flutter build web --release --base-href /",
   "outputDirectory": "build/web",
   "framework": null,
   "rewrites": [
