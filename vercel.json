@@ -1,8 +1,6 @@
 {
-  "version": 2,
-  "buildCommand": null,
+  "buildCommand": "flutter build web --release --base-href /",
   "outputDirectory": "build/web",
-  "installCommand": null,
   "framework": null,
   "rewrites": [
     { "source": "/((?!biic).*)", "destination": "/index.html" }
