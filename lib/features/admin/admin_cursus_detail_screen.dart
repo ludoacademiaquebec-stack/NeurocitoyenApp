@@ -44,6 +44,8 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
   List<Map<String, dynamic>> _evaluations = [];
   List<Map<String, dynamic>> _sessions = [];
   List<Map<String, dynamic>> _conditions = [];
+  List<Map<String, dynamic>> _seances = [];
+  List<Map<String, dynamic>> _inscriptions = [];
 
   SupabaseClient get _db => Supabase.instance.client;
 
@@ -93,6 +95,14 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
           .select()
           .eq('cursus_id', cid)
           .order('date_debut', ascending: false);
+      final seances = await _db
+          .from('cursus_session_seances')
+          .select()
+          .order('numero');
+      final inscriptions = await _db
+          .from('cursus_session_inscriptions')
+          .select()
+          .order('created_at');
       final conditions = await _db
           .from('cursus_conditions')
           .select()
@@ -105,6 +115,8 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
         _evaluations = List<Map<String, dynamic>>.from(evaluations);
         _sessions = List<Map<String, dynamic>>.from(sessions);
         _conditions = List<Map<String, dynamic>>.from(conditions);
+        _seances = List<Map<String, dynamic>>.from(seances);
+        _inscriptions = List<Map<String, dynamic>>.from(inscriptions);
         _loading = false;
       });
     } catch (e) {
@@ -728,6 +740,15 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
               const SizedBox(width: 6),
               _actionBtn(Icons.delete, 'Suppr.', _C.rouge,
                   () => _deleteSession(s)),
+              const SizedBox(width: 6),
+              _actionBtn(Icons.video_call, 'Séances', _C.teal,
+                  () => _voirSeances(s)),
+              const SizedBox(width: 6),
+              _actionBtn(
+                  Icons.people,
+                  'Inscrits (${_inscriptions.where((i) => i['session_id'] == s['id']).length})',
+                  _C.violet,
+                  () => _voirInscrits(s)),
             ],
           ),
         ],
@@ -1424,6 +1445,300 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
             ),
           ],
         ),
+      ),
+    );
+  }
+
+
+  // ===========================================================================
+  // SEANCES DE COHORTE (un module par seance, jour et heure libres)
+  // ===========================================================================
+  List<Map<String, dynamic>> _seancesDe(Map<String, dynamic> s) =>
+      _seances.where((x) => x['session_id'] == s['id']).toList()
+        ..sort((a, b) => (a['numero'] ?? 0).compareTo(b['numero'] ?? 0));
+
+  Future<void> _genererSeances(Map<String, dynamic> s) async {
+    try {
+      final existantes = _seancesDe(s).map((x) => x['module_id']).toSet();
+      final debut = DateTime.tryParse('${s['date_debut'] ?? ''}') ??
+          DateTime.now();
+      final aCreer = <Map<String, dynamic>>[];
+      for (final m in _modules) {
+        if (existantes.contains(m['id'])) continue;
+        final num = (m['numero'] ?? 1) as int;
+        aCreer.add({
+          'session_id': s['id'],
+          'module_id': m['id'],
+          'numero': num,
+          'date_seance':
+              debut.add(Duration(days: 7 * (num - 1))).toUtc().toIso8601String(),
+          'statut': 'planifie',
+        });
+      }
+      if (aCreer.isEmpty) {
+        _toast('Toutes les séances existent déjà');
+        return;
+      }
+      await _db.from('cursus_session_seances').insert(aCreer);
+      await _load();
+      _toast('${aCreer.length} séance(s) créée(s) ✅');
+    } catch (e) {
+      _toast('Erreur : $e', rouge: true);
+    }
+  }
+
+  String _fmtDate(dynamic v) {
+    final d = DateTime.tryParse('${v ?? ''}');
+    if (d == null) return 'date à fixer';
+    final l = d.toLocal();
+    String deux(int n) => n.toString().padLeft(2, '0');
+    return '${deux(l.day)}/${deux(l.month)}/${l.year} à ${deux(l.hour)}:${deux(l.minute)}';
+  }
+
+  void _voirSeances(Map<String, dynamic> s) {
+    final seances = _seancesDe(s);
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _C.nuit2,
+        title: Text('Séances · ${s['nom_cohorte']}',
+            style: _serif(16, color: Colors.white)),
+        content: SizedBox(
+          width: 550,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (seances.length < _modules.length) ...[
+                  _actionBtn(Icons.auto_awesome,
+                      'Générer les séances des ${_modules.length} modules',
+                      _C.vert, () async {
+                    Navigator.pop(ctx);
+                    await _genererSeances(s);
+                  }),
+                  const SizedBox(height: 12),
+                ],
+                if (seances.isEmpty)
+                  const Text('Aucune séance pour cette cohorte.',
+                      style: TextStyle(color: Colors.white54, fontSize: 13))
+                else
+                  ...seances.map((x) {
+                    final mod = _modules.firstWhere(
+                        (m) => m['id'] == x['module_id'],
+                        orElse: () => <String, dynamic>{});
+                    return Container(
+                      margin: const EdgeInsets.only(bottom: 8),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: _C.nuit3,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: _C.teal.withOpacity(0.4)),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                    'Module ${x['numero']} · ${mod['titre'] ?? ''}',
+                                    style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w700)),
+                                const SizedBox(height: 4),
+                                Text(
+                                    '${_fmtDate(x['date_seance'])} · ${x['statut']}',
+                                    style: const TextStyle(
+                                        color: Colors.white54, fontSize: 11)),
+                                Text(
+                                    (x['lien_jitsi'] ?? '').toString().isEmpty
+                                        ? 'Lien Jitsi non renseigné'
+                                        : '${x['lien_jitsi']}',
+                                    style: const TextStyle(
+                                        color: _C.or, fontSize: 11)),
+                              ],
+                            ),
+                          ),
+                          _actionBtn(Icons.edit, 'Éditer', _C.or, () {
+                            Navigator.pop(ctx);
+                            _editSeance(s, x);
+                          }),
+                        ],
+                      ),
+                    );
+                  }),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Fermer',
+                style: TextStyle(color: Colors.white54)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _editSeance(Map<String, dynamic> s, Map<String, dynamic> x) {
+    final d = DateTime.tryParse('${x['date_seance'] ?? ''}')?.toLocal();
+    String deux(int n) => n.toString().padLeft(2, '0');
+    final dateCtrl = TextEditingController(
+        text: d == null
+            ? ''
+            : '${d.year}-${deux(d.month)}-${deux(d.day)} ${deux(d.hour)}:${deux(d.minute)}');
+    final jitsiCtrl =
+        TextEditingController(text: '${x['lien_jitsi'] ?? ''}');
+    String statut = '${x['statut'] ?? 'planifie'}';
+    final mod = _modules.firstWhere((m) => m['id'] == x['module_id'],
+        orElse: () => <String, dynamic>{});
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setS) => AlertDialog(
+          backgroundColor: _C.nuit2,
+          title: Text('Module ${x['numero']} · ${mod['titre'] ?? ''}',
+              style: _serif(16, color: Colors.white)),
+          content: SizedBox(
+            width: 500,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _formField('Date et heure (AAAA-MM-JJ HH:MM)', dateCtrl),
+                  _formField('Lien Jitsi', jitsiCtrl),
+                  _dropdownFormField(
+                    'Statut',
+                    statut,
+                    const [
+                      DropdownMenuItem(
+                          value: 'planifie', child: Text('Planifiée')),
+                      DropdownMenuItem(value: 'ouvert', child: Text('Ouverte')),
+                      DropdownMenuItem(
+                          value: 'termine', child: Text('Terminée')),
+                      DropdownMenuItem(
+                          value: 'annule', child: Text('Annulée')),
+                    ],
+                    (v) => setS(() => statut = v ?? 'planifie'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Annuler',
+                  style: TextStyle(color: Colors.white54)),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                final parsed =
+                    DateTime.tryParse(dateCtrl.text.trim().replaceAll(' ', 'T'));
+                if (parsed == null) {
+                  _toast('Date invalide, format AAAA-MM-JJ HH:MM',
+                      rouge: true);
+                  return;
+                }
+                Navigator.pop(ctx);
+                await _save(
+                    'cursus_session_seances',
+                    x['id'],
+                    {
+                      'date_seance': parsed.toUtc().toIso8601String(),
+                      'lien_jitsi': jitsiCtrl.text.trim().isEmpty
+                          ? null
+                          : jitsiCtrl.text.trim(),
+                      'statut': statut,
+                    },
+                    false,
+                    'Séance');
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: _C.or,
+                foregroundColor: Colors.black,
+              ),
+              child: const Text('Enregistrer',
+                  style: TextStyle(fontWeight: FontWeight.w900)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _voirInscrits(Map<String, dynamic> s) async {
+    final inscrits =
+        _inscriptions.where((i) => i['session_id'] == s['id']).toList();
+    final noms = <String, String>{};
+    if (inscrits.isNotEmpty) {
+      try {
+        final users = await _db
+            .from('users')
+            .select('id, nom, prenoms')
+            .inFilter('id', inscrits.map((i) => i['user_id']).toList());
+        for (final u in users) {
+          noms['${u['id']}'] =
+              '${u['prenoms'] ?? ''} ${(u['nom'] ?? '').toString().toUpperCase()}'
+                  .trim();
+        }
+      } catch (_) {}
+    }
+    if (!mounted) return;
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _C.nuit2,
+        title: Text('Inscrits · ${s['nom_cohorte']} (${inscrits.length})',
+            style: _serif(16, color: Colors.white)),
+        content: SizedBox(
+          width: 500,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (inscrits.isEmpty)
+                  const Text('Aucun inscrit pour le moment.',
+                      style: TextStyle(color: Colors.white54, fontSize: 13))
+                else
+                  ...inscrits.map((i) => Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.person,
+                                color: _C.or, size: 16),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                  noms['${i['user_id']}']?.isNotEmpty == true
+                                      ? noms['${i['user_id']}']!
+                                      : '${i['user_id']}',
+                                  style: const TextStyle(
+                                      color: Colors.white, fontSize: 13)),
+                            ),
+                            Text(_fmtDate(i['created_at']),
+                                style: const TextStyle(
+                                    color: Colors.white54, fontSize: 11)),
+                          ],
+                        ),
+                      )),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Fermer',
+                style: TextStyle(color: Colors.white54)),
+          ),
+        ],
       ),
     );
   }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../widgets/app_scaffold.dart';
 import 'module_detail_user_screen.dart';
@@ -44,6 +45,9 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
   List<Map<String, dynamic>> _modules = [];
   Map<String, Map<String, dynamic>> _progress = {}; // moduleId -> progress
   String? _userId;
+  List<Map<String, dynamic>> _sessions = [];
+  List<Map<String, dynamic>> _seances = [];
+  Set<String> _mesInscriptions = {};
 
   SupabaseClient get _db => Supabase.instance.client;
 
@@ -86,7 +90,48 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
         } catch (_) {}
       }
 
+      // Cohortes de formation en groupe et leurs seances
+      List<Map<String, dynamic>> sessions = [];
+      List<Map<String, dynamic>> seances = [];
+      Set<String> mesInscriptions = {};
+      try {
+        final sess = await _db
+            .from('cursus_sessions')
+            .select()
+            .eq('cursus_id', _cursus['id'])
+            .eq('actif', true)
+            .order('date_debut');
+        sessions = List<Map<String, dynamic>>.from(sess)
+            .where((x) => x['statut'] == 'ouvert' || x['statut'] == 'en_cours')
+            .toList();
+        if (sessions.isNotEmpty) {
+          final ids = sessions.map((x) => x['id']).toList();
+          final sea = await _db
+              .from('cursus_session_seances')
+              .select()
+              .inFilter('session_id', ids)
+              .order('numero');
+          seances = List<Map<String, dynamic>>.from(sea);
+          // Ne montrer que les cohortes dont les seances sont planifiees
+          final avecSeances = seances.map((x) => '${x['session_id']}').toSet();
+          sessions =
+              sessions.where((x) => avecSeances.contains('${x['id']}')).toList();
+          if (_userId != null) {
+            final ins = await _db
+                .from('cursus_session_inscriptions')
+                .select()
+                .eq('user_id', _userId!)
+                .inFilter('session_id', ids);
+            mesInscriptions =
+                ins.map((x) => '${x['session_id']}').toSet();
+          }
+        }
+      } catch (_) {}
+
       setState(() {
+        _sessions = sessions;
+        _seances = seances;
+        _mesInscriptions = mesInscriptions;
         final sorted = List<Map<String, dynamic>>.from(modules);
         sorted.sort((a, b) {
           final ao = (a['ordre'] as num?)?.toInt() ?? (a['numero'] as num?)?.toInt() ?? 0;
@@ -160,6 +205,12 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                   _header(),
                   const SizedBox(height: 20),
                   _progressionCard(),
+                  if (_sessions.isNotEmpty) ...[
+                    const SizedBox(height: 20),
+                    _sectionTitle('🎥 FORMATION EN GROUPE'),
+                    const SizedBox(height: 10),
+                    ..._sessions.map(_sessionCard),
+                  ],
                   const SizedBox(height: 20),
                   _sectionTitle('📚 MODULES DU CURSUS'),
                   const SizedBox(height: 10),
@@ -180,6 +231,171 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
   // ===========================================================================
   // HEADER
   // ===========================================================================
+
+  // ===========================================================================
+  // FORMATION EN GROUPE (cohortes, seances, inscription)
+  // ===========================================================================
+  String _fmtDate(dynamic v) {
+    final d = DateTime.tryParse('${v ?? ''}');
+    if (d == null) return 'date à fixer';
+    final l = d.toLocal();
+    String deux(int n) => n.toString().padLeft(2, '0');
+    const jours = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+    return '${jours[l.weekday - 1]} ${deux(l.day)}/${deux(l.month)}/${l.year} à ${deux(l.hour)}:${deux(l.minute)}';
+  }
+
+  void _toast(String msg, {bool rouge = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      backgroundColor: rouge ? _C.rouge : _C.nuit2,
+      content: Text(msg,
+          style: TextStyle(color: rouge ? Colors.white : _C.or, fontSize: 12)),
+      duration: const Duration(seconds: 3),
+    ));
+  }
+
+  Future<void> _inscrire(Map<String, dynamic> s) async {
+    if (_userId == null) {
+      _toast('Connecte-toi ou crée ton compte pour t\'inscrire', rouge: true);
+      return;
+    }
+    try {
+      await _db.from('cursus_session_inscriptions').insert({
+        'session_id': s['id'],
+        'user_id': _userId,
+        'statut': 'inscrit',
+      });
+      _toast('Inscription confirmée à ${s['nom_cohorte']} ✅');
+      await _load();
+    } catch (e) {
+      _toast('Erreur inscription : $e', rouge: true);
+    }
+  }
+
+  Widget _sessionCard(Map<String, dynamic> s) {
+    final inscrit = _mesInscriptions.contains('${s['id']}');
+    final seances = _seances.where((x) => x['session_id'] == s['id']).toList()
+      ..sort((a, b) => (a['numero'] ?? 0).compareTo(b['numero'] ?? 0));
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: _C.nuit2,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _C.teal.withOpacity(0.5), width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.groups, color: _C.teal, size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text('${s['nom_cohorte']}',
+                    style: _serif(16, color: Colors.white)),
+              ),
+              if (inscrit)
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: _C.vert.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: const Text('INSCRIT',
+                      style: TextStyle(
+                          color: _C.vert,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w900)),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          const Text(
+              'Une séance en groupe par module. Après chaque séance, reviens ici échanger avec le professeur IA du module et passer ton évaluation.',
+              style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5)),
+          const SizedBox(height: 12),
+          ...seances.map((x) {
+            final mod = _modules.firstWhere((m) => m['id'] == x['module_id'],
+                orElse: () => <String, dynamic>{});
+            final lien = (x['lien_jitsi'] ?? '').toString();
+            return Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: _C.nuit3,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Module ${x['numero']} · ${mod['titre'] ?? ''}',
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 3),
+                        Text(_fmtDate(x['date_seance']),
+                            style: const TextStyle(
+                                color: Colors.white54, fontSize: 11)),
+                      ],
+                    ),
+                  ),
+                  if (inscrit && lien.isNotEmpty)
+                    ElevatedButton.icon(
+                      onPressed: () async {
+                        final uri = Uri.tryParse(lien);
+                        if (uri != null) {
+                          await launchUrl(uri,
+                              mode: LaunchMode.externalApplication);
+                        }
+                      },
+                      icon: const Icon(Icons.video_call, size: 16),
+                      label: const Text('Rejoindre',
+                          style: TextStyle(
+                              fontWeight: FontWeight.w900, fontSize: 12)),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _C.teal,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10)),
+                      ),
+                    )
+                  else if (inscrit)
+                    const Text('Lien à venir',
+                        style: TextStyle(color: _C.or, fontSize: 11)),
+                ],
+              ),
+            );
+          }),
+          if (!inscrit) ...[
+            const SizedBox(height: 4),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () => _inscrire(s),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _C.vert,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
+                ),
+                child: const Text('S\'INSCRIRE À CETTE COHORTE',
+                    style:
+                        TextStyle(fontWeight: FontWeight.w900, fontSize: 13)),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   Widget _header() {
     return Container(
       padding: const EdgeInsets.all(20),
