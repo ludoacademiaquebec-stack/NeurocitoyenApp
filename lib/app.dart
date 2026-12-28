@@ -9,6 +9,7 @@ import 'features/auth/sso_page.dart';
 import 'features/admin/admin_screen.dart';
 import 'features/admin/login_admin_screen.dart';
 import 'features/auth/login_user_screen.dart';
+import 'features/auth/reset_password_screen.dart';
 import 'features/admin/admin_super_screen.dart';
 import 'features/modules/modules_screen.dart';
 import 'features/ia/ia_enseignant_screen.dart';
@@ -46,7 +47,7 @@ final router = GoRouter(
     const publicRoutes = [
       '/', '/carte', '/inscription', '/charte', '/modele-eco',
       '/institutions', '/ia-guide', '/poles', '/admin-login',
-      '/connexion', '/login', '/sso'
+      '/connexion', '/login', '/sso', '/reset-password'
     ];
     if (publicRoutes.contains(loc)) return null;
 
@@ -77,6 +78,7 @@ final router = GoRouter(
     GoRoute(path: '/inscription', builder: (c,s){ final p = s.uri.queryParameters['pays'] ?? 'BJ'; final r = s.uri.queryParameters['redirect']; return InscriptionScreen(paysId: p, redirect: r); }),
     GoRoute(path: '/admin', builder: (c,s)=> const AdminScreen()),
     GoRoute(path: '/admin-login', builder: (c,s)=> const LoginAdminScreen()),
+    GoRoute(path: '/reset-password', builder: (c,s)=> const ResetPasswordScreen()),
  GoRoute(path: '/connexion', builder: (c,s)=> const LoginUserScreen()),
  GoRoute(path: '/login', builder: (c,s)=> const LoginUserScreen()),
  GoRoute(path: '/connexion-citoyen', builder: (c,s){ final red = s.uri.queryParameters['redirect']; return InscriptionScreen(paysId: 'BJ'); }),
