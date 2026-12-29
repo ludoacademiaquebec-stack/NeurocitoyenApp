@@ -1658,6 +1658,25 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
                     },
                     false,
                     'Séance');
+                // Propager aux seances suivantes : +7 jours chacune, meme heure
+                try {
+                  final num = (x['numero'] ?? 1) as int;
+                  for (final autre in _seancesDe(s)) {
+                    final n2 = (autre['numero'] ?? 0) as int;
+                    if (n2 > num) {
+                      await _db
+                          .from('cursus_session_seances')
+                          .update({
+                            'date_seance': parsed
+                                .add(Duration(days: 7 * (n2 - num)))
+                                .toUtc()
+                                .toIso8601String()
+                          })
+                          .eq('id', autre['id']);
+                    }
+                  }
+                  await _load();
+                } catch (_) {}
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: _C.or,
