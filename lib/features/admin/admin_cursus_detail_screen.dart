@@ -1610,7 +1610,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _formField('Date et heure (AAAA-MM-JJ HH:MM)', dateCtrl),
+                  _formField('Date et heure GMT (AAAA-MM-JJ HH:MM)', dateCtrl),
                   _formField('Lien Jitsi', jitsiCtrl),
                   _dropdownFormField(
                     'Statut',
@@ -1639,7 +1639,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
             ElevatedButton(
               onPressed: () async {
                 final parsed =
-                    DateTime.tryParse(dateCtrl.text.trim().replaceAll(' ', 'T'));
+                    DateTime.tryParse('${dateCtrl.text.trim().replaceAll(' ', 'T')}:00Z');
                 if (parsed == null) {
                   _toast('Date invalide, format AAAA-MM-JJ HH:MM',
                       rouge: true);
