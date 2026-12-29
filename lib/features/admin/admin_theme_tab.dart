@@ -115,7 +115,7 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
                   children: [
                     Text('Apparence de l\'application', style: _serif(20, color: Colors.black)),
                     const SizedBox(height: 4),
-                    const Text('Modifie les couleurs BIIC en direct', style: TextStyle(color: Colors.black87, fontSize: 12)),
+                    const Text('Modifie les couleurs de la Ligue en direct', style: TextStyle(color: Colors.black87, fontSize: 12)),
                   ],
                 ),
               ),
@@ -162,25 +162,49 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
         ),
         Text(desc, style: const TextStyle(color: Colors.white54, fontSize: 11)),
         const SizedBox(height: 10),
-        ...items.map(_colorTile),
+        ...items.map((t) => _ColorTile(t: t, hexToColor: _hexToColor, onApply: _updateColor)),
         const SizedBox(height: 8),
       ],
     );
   }
 
-  Widget _colorTile(Map<String, dynamic> t) {
-    final nom = t['nom'] as String;
-    final valeur = t['valeur'] as String;
-    final c = _hexToColor(valeur) ?? Colors.grey;
-    final hexCtrl = TextEditingController(text: valeur);
+  void _toast(String msg, {bool rouge = false}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      backgroundColor: rouge ? _C.rouge : _C.vert,
+      content: Text(msg, style: const TextStyle(color: Colors.white)),
+      duration: const Duration(seconds: 2),
+    ));
+  }
+}
 
+
+class _ColorTile extends StatefulWidget {
+  final Map<String, dynamic> t;
+  final Color? Function(String) hexToColor;
+  final Future<void> Function(String, String) onApply;
+  const _ColorTile({required this.t, required this.hexToColor, required this.onApply});
+  @override
+  State<_ColorTile> createState() => _ColorTileState();
+}
+
+class _ColorTileState extends State<_ColorTile> {
+  late final TextEditingController _ctrl =
+      TextEditingController(text: '${widget.t['valeur']}');
+
+  @override
+  Widget build(BuildContext context) {
+    final nom = '${widget.t['nom']}';
+    final c = widget.hexToColor(_ctrl.text) ?? Colors.grey;
+    final modifie = _ctrl.text.trim().toLowerCase() !=
+        '${widget.t['valeur']}'.toLowerCase();
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: modifie ? _C.or : Colors.white12),
       ),
       child: Row(
         children: [
@@ -198,8 +222,8 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(nom, style: _serif(14, color: _C.orClair)),
-                if (t['description'] != null)
-                  Text('${t['description']}',
+                if (widget.t['description'] != null)
+                  Text('${widget.t['description']}',
                       style: const TextStyle(color: Colors.white54, fontSize: 10)),
               ],
             ),
@@ -208,7 +232,8 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
           SizedBox(
             width: 110,
             child: TextField(
-              controller: hexCtrl,
+              controller: _ctrl,
+              onChanged: (_) => setState(() {}),
               style: const TextStyle(color: Colors.white, fontSize: 12, fontFamily: 'monospace'),
               decoration: InputDecoration(
                 isDense: true,
@@ -219,39 +244,30 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
                   borderRadius: BorderRadius.circular(6),
                   borderSide: const BorderSide(color: Colors.white12),
                 ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(6),
-                  borderSide: const BorderSide(color: Colors.white12),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(6),
-                  borderSide: const BorderSide(color: _C.or),
-                ),
               ),
               onSubmitted: (v) {
-                if (v.length >= 6) _updateColor(nom, v);
+                if (v.length >= 6) widget.onApply(nom, v);
               },
             ),
           ),
-          const SizedBox(width: 6),
-          IconButton(
-            icon: const Icon(Icons.check_circle, color: _C.vert),
-            tooltip: 'Appliquer',
-            onPressed: () {
-              if (hexCtrl.text.length >= 6) _updateColor(nom, hexCtrl.text);
-            },
+          const SizedBox(width: 8),
+          ElevatedButton(
+            onPressed: modifie && _ctrl.text.length >= 6
+                ? () => widget.onApply(nom, _ctrl.text.trim())
+                : null,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _C.vert,
+              foregroundColor: Colors.white,
+              disabledBackgroundColor: Colors.white12,
+              disabledForegroundColor: Colors.white38,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8)),
+            ),
+            child: const Text('Appliquer',
+                style: TextStyle(fontWeight: FontWeight.w900, fontSize: 12)),
           ),
         ],
       ),
     );
-  }
-
-  void _toast(String msg, {bool rouge = false}) {
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      backgroundColor: rouge ? _C.rouge : _C.vert,
-      content: Text(msg, style: const TextStyle(color: Colors.white)),
-      duration: const Duration(seconds: 2),
-    ));
   }
 }
