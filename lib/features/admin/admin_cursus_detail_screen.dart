@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -1473,8 +1474,15 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
           'session_id': s['id'],
           'module_id': m['id'],
           'numero': num,
-          'lien_jitsi':
-              'https://meet.jit.si/LigueNeurocitoyen-$slug-Module$num',
+          'lien_jitsi': () {
+            const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            final r = Random.secure();
+            final code =
+                List.generate(6, (_) => chars[r.nextInt(chars.length)]).join();
+            final room = 'IANEL-$slug-Module$num-$code';
+            final titre = '${s['nom_cohorte']} — Module $num';
+            return 'https://neurocitoyenapp.africa-neuro-educ.org/salle?salle=${Uri.encodeComponent(room)}&titre=${Uri.encodeComponent(titre)}';
+          }(),
           'date_seance':
               debut.add(Duration(days: 7 * (num - 1))).toUtc().toIso8601String(),
           'statut': 'planifie',
