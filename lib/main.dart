@@ -36,6 +36,14 @@ Future<void> main() async {
     return;
   }
 
+  // Lien de recuperation mot de passe : capter la session dans le fragment
+  // avant que le routeur ne l'efface de l'URL
+  try {
+    if (Uri.base.fragment.contains('access_token')) {
+      await Supabase.instance.client.auth.getSessionFromUrl(Uri.base);
+    }
+  } catch (_) {}
+
   await AppThemeService.instance.load();
   runApp(const App());
 }
