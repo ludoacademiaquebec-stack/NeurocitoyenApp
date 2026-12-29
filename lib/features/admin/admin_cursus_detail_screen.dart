@@ -1466,10 +1466,15 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
       for (final m in _modules) {
         if (existantes.contains(m['id'])) continue;
         final num = (m['numero'] ?? 1) as int;
+        final slug = '${s['nom_cohorte']}'
+            .replaceAll(RegExp(r'[^A-Za-z0-9]+'), '-')
+            .replaceAll(RegExp(r'^-+|-+$'), '');
         aCreer.add({
           'session_id': s['id'],
           'module_id': m['id'],
           'numero': num,
+          'lien_jitsi':
+              'https://meet.jit.si/LigueNeurocitoyen-$slug-Module$num',
           'date_seance':
               debut.add(Duration(days: 7 * (num - 1))).toUtc().toIso8601String(),
           'statut': 'planifie',
