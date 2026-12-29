@@ -42,7 +42,7 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
     setState(() => _loading = true);
     try {
       final res = await _db
-          .from('salles_virtuelles')
+          .from('salles_ianel')
           .select()
           .order('created_at', ascending: false);
       setState(() {
@@ -82,7 +82,7 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
     if (titre.isEmpty) titre = 'Session IANEL';
     final room = 'IANEL-${_slug(titre)}-${_code()}';
     try {
-      await _db.from('salles_virtuelles').insert({
+      await _db.from('salles_ianel').insert({
         'titre': titre,
         'date_prevue': date.isEmpty ? null : date,
         'room': room,
@@ -98,7 +98,7 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
 
   Future<void> _supprimer(Map<String, dynamic> s) async {
     try {
-      await _db.from('salles_virtuelles').delete().eq('id', s['id']);
+      await _db.from('salles_ianel').delete().eq('id', s['id']);
       _toast('Salle supprimée de la liste');
       await _load();
     } catch (e) {
