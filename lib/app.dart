@@ -32,6 +32,7 @@ import 'features/certificats/certificats_screen.dart';
 import 'features/verifier/verifier_screen.dart';
 import 'features/centrale_achat/centrale_achat_screen.dart';
 import 'features/cheminement/mon_cheminement_screen.dart';
+import 'features/salle/salle_screen.dart';
 
 Future<bool> _isLoggedIn() async {
   var p=await SharedPreferences.getInstance();
@@ -47,7 +48,7 @@ final router = GoRouter(
     const publicRoutes = [
       '/', '/carte', '/inscription', '/charte', '/modele-eco',
       '/institutions', '/ia-guide', '/poles', '/admin-login',
-      '/connexion', '/login', '/sso', '/reset-password'
+      '/connexion', '/login', '/sso', '/reset-password', '/salle'
     ];
     if (publicRoutes.contains(loc)) return null;
 
@@ -79,6 +80,7 @@ final router = GoRouter(
     GoRoute(path: '/admin', builder: (c,s)=> const AdminScreen()),
     GoRoute(path: '/admin-login', builder: (c,s)=> const LoginAdminScreen()),
     GoRoute(path: '/reset-password', builder: (c,s)=> const ResetPasswordScreen()),
+    GoRoute(path: '/salle', builder: (c,s)=> SalleScreen(room: s.uri.queryParameters['salle'] ?? '', titre: s.uri.queryParameters['titre'] ?? '')),
  GoRoute(path: '/connexion', builder: (c,s)=> const LoginUserScreen()),
  GoRoute(path: '/login', builder: (c,s)=> const LoginUserScreen()),
  GoRoute(path: '/connexion-citoyen', builder: (c,s){ final red = s.uri.queryParameters['redirect']; return InscriptionScreen(paysId: 'BJ'); }),

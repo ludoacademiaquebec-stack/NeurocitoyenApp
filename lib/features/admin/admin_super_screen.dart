@@ -12,6 +12,7 @@ import 'admin_journal_tab.dart';
 import 'admin_universite_tab.dart';
 import 'admin_cooperatives_tab.dart';
 import 'admin_theme_tab.dart';
+import 'admin_salle_tab.dart';
 
 class _C {
   static const nuit = Color(0xFF0B2B2F);
@@ -53,7 +54,7 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
   void initState() {
     super.initState();
     // 8 onglets
-    _tabCtrl = TabController(length: 10, vsync: this);
+    _tabCtrl = TabController(length: 11, vsync: this);
     _load();
   }
 
@@ -197,6 +198,7 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
             Tab(icon: Icon(Icons.people, size: 18), text: 'Utilisateurs'),
             Tab(icon: Icon(Icons.history, size: 18), text: 'Journal'),
             Tab(icon: Icon(Icons.palette, size: 18), text: 'Apparence'),
+            Tab(icon: Icon(Icons.video_call, size: 18), text: 'Salle virtuelle'),
           ],
         ),
       ),
@@ -213,6 +215,7 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
           const AdminUsersTab(),
           const AdminJournalTab(),
           const AdminThemeTab(),
+          const AdminSalleTab(),
         ],
       ),
     );
