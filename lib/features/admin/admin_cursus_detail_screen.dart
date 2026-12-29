@@ -1585,7 +1585,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
   }
 
   void _editSeance(Map<String, dynamic> s, Map<String, dynamic> x) {
-    final d = DateTime.tryParse('${x['date_seance'] ?? ''}')?.toLocal();
+    final d = DateTime.tryParse('${x['date_seance'] ?? ''}')?.toUtc();
     String deux(int n) => n.toString().padLeft(2, '0');
     final dateCtrl = TextEditingController(
         text: d == null
