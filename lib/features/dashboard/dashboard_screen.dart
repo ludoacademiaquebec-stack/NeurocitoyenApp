@@ -56,6 +56,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   List<String> filleuls = [];
   bool etape1Validee = false;
   bool _isSuperAdmin = false;
+  List<Map<String, dynamic>> _annonces = [];
 
   // Progression Supabase
   int etapeEnCours = 1;
@@ -67,6 +68,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _load();
     _loadProgress();
     _checkSuperAdmin();
+    _loadAnnonces();
   }
 
   Future<void> _checkSuperAdmin() async {
@@ -94,6 +96,91 @@ class _DashboardScreenState extends State<DashboardScreen> {
     });
   }
 
+
+  Future<void> _loadAnnonces() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final userId = Supabase.instance.client.auth.currentUser?.id ??
+          prefs.getString('user_id');
+      final res = await Supabase.instance.client
+          .from('annonces_cohorte')
+          .select()
+          .eq('actif', true)
+          .order('created_at', ascending: false)
+          .limit(10);
+      var list = List<Map<String, dynamic>>.from(res);
+      var mesSessions = <String>{};
+      if (userId != null) {
+        final ins = await Supabase.instance.client
+            .from('cursus_session_inscriptions')
+            .select('session_id')
+            .eq('user_id', userId);
+        mesSessions = ins.map((x) => '${x['session_id']}').toSet();
+      }
+      list = list.where((a) =>
+          a['cible'] == 'tous' || mesSessions.contains('${a['session_id']}')).toList();
+      if (mounted) setState(() => _annonces = list);
+    } catch (_) {}
+  }
+
+  Widget _annoncesBanner() {
+    return Container(
+      color: _C.nuit2,
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: Column(
+            children: _annonces.map((a) {
+              final rappel = a['type'] == 'rappel';
+              return Container(
+                margin: const EdgeInsets.only(bottom: 10),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: _C.nuit3,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: _C.or.withOpacity(0.6)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(children: [
+                      Icon(rappel ? Icons.notifications_active : Icons.mail_outline,
+                          color: _C.or, size: 18),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text('${a['titre']}',
+                            style: _serif(15, color: Colors.white)),
+                      ),
+                    ]),
+                    const SizedBox(height: 8),
+                    Text('${a['message']}',
+                        style: const TextStyle(
+                            color: Colors.white70, fontSize: 12, height: 1.5)),
+                    if ('${a['lien'] ?? ''}'.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      ElevatedButton.icon(
+                        icon: Icon(rappel ? Icons.video_call : Icons.school, size: 16),
+                        label: Text(rappel ? 'Entrer dans la salle' : 'Voir le cursus et s\'inscrire'),
+                        style: ElevatedButton.styleFrom(
+                            backgroundColor: _C.vert, foregroundColor: Colors.white),
+                        onPressed: () {
+                          final uri = Uri.tryParse('${a['lien']}');
+                          if (uri == null) return;
+                          context.go(uri.hasQuery ? '${uri.path}?${uri.query}' : uri.path);
+                        },
+                      ),
+                    ],
+                  ],
+                ),
+              );
+            }).toList(),
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<void> _loadProgress() async {
     try {
       final userId = (await SharedPreferences.getInstance()).getString('user_id');
@@ -119,6 +206,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: ListView(
         children: [
           _welcomeHeader(),
+          if (_annonces.isNotEmpty) _annoncesBanner(),
           _cheminementBanner(),
           _progressionBanner(),
           _navigationList(),

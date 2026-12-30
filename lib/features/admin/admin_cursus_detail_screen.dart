@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _C {
@@ -734,17 +735,18 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
             ],
           ),
           const SizedBox(height: 10),
-          Row(
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
             children: [
+              _actionBtn(Icons.mail_outline, 'Inviter', _C.vert,
+                  () => _inviter(s)),
               _actionBtn(Icons.edit, 'Éditer', _C.or,
                   () => _editSession(s)),
-              const SizedBox(width: 6),
               _actionBtn(Icons.delete, 'Suppr.', _C.rouge,
                   () => _deleteSession(s)),
-              const SizedBox(width: 6),
               _actionBtn(Icons.video_call, 'Séances', _C.teal,
                   () => _voirSeances(s)),
-              const SizedBox(width: 6),
               _actionBtn(
                   Icons.people,
                   'Inscrits (${_inscriptions.where((i) => i['session_id'] == s['id']).length})',
@@ -1508,6 +1510,122 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
     return '${deux(l.day)}/${deux(l.month)}/${l.year} à ${deux(l.hour)}:${deux(l.minute)}';
   }
 
+
+  String _dateFr(dynamic v) {
+    final d = DateTime.tryParse('${v ?? ''}')?.toUtc();
+    if (d == null) return 'date à fixer';
+    const jours = ['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+    const mois = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    String deux(int n) => n.toString().padLeft(2, '0');
+    return '${jours[d.weekday - 1]} ${d.day} ${mois[d.month - 1]} ${d.year} à ${deux(d.hour)}h${deux(d.minute)} GMT (${deux((d.hour + 1) % 24)}h${deux(d.minute)} à Cotonou)';
+  }
+
+  Future<void> _publierAnnonce(Map<String, dynamic> a) async {
+    var q = _db.from('annonces_cohorte').update({'actif': false})
+        .eq('type', a['type']).eq('session_id', a['session_id']);
+    if (a['seance_id'] != null) q = q.eq('seance_id', a['seance_id']);
+    await q;
+    await _db.from('annonces_cohorte').insert(a);
+  }
+
+  void _dialogueEnvoi(String titre, String texte, Map<String, dynamic> annonce) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _C.nuit2,
+        title: Text(titre, style: _serif(16, color: Colors.white)),
+        content: SizedBox(
+          width: 550,
+          child: SingleChildScrollView(
+            child: SelectableText(texte,
+                style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5)),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Fermer', style: TextStyle(color: Colors.white54)),
+          ),
+          TextButton.icon(
+            icon: const Icon(Icons.copy, size: 16, color: _C.or),
+            label: const Text('Copier (WhatsApp / email)',
+                style: TextStyle(color: _C.or)),
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: texte));
+              _toast('Texte copié ✅ Collez-le dans WhatsApp ou votre email');
+            },
+          ),
+          ElevatedButton.icon(
+            icon: const Icon(Icons.campaign, size: 16),
+            label: const Text('Publier dans l\'app'),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: _C.vert, foregroundColor: Colors.white),
+            onPressed: () async {
+              try {
+                await _publierAnnonce(annonce);
+                if (ctx.mounted) Navigator.pop(ctx);
+                _toast('Annonce publiée dans le tableau de bord des membres ✅');
+              } catch (e) {
+                _toast('Erreur : $e', rouge: true);
+              }
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _inviter(Map<String, dynamic> s) {
+    final seances = _seancesDe(s);
+    if (seances.isEmpty) {
+      _toast('Générez d\'abord les séances de cette cohorte', rouge: true);
+      return;
+    }
+    final cursus = '${_cursus['titre'] ?? 'Le Mur Invisible'}';
+    final lignes = seances.map((x) {
+      final mod = _modules.firstWhere((m) => m['id'] == x['module_id'],
+          orElse: () => <String, dynamic>{});
+      return '• Module ${x['numero']} — ${mod['titre'] ?? ''} : ${_dateFr(x['date_seance'])}';
+    }).join('\n');
+    final lien = 'https://neurocitoyenapp.africa-neuro-educ.org/universite';
+    final texte = 'Invitation — $cursus\n\n'
+        'Vous êtes invité(e) à rejoindre la ${s['nom_cohorte']} du cursus $cursus, en ligne, un module par semaine :\n\n'
+        '$lignes\n\n'
+        'Chaque séance se tient dans notre salle virtuelle IANEL. Le lien de votre salle vous sera rappelé avant chaque module.\n\n'
+        'Pour vous inscrire : $lien\n'
+        'Connectez-vous, ouvrez le cursus $cursus et cliquez sur « S\'inscrire » à la ${s['nom_cohorte']}.\n\n'
+        'Places limitées à ${s['places_max'] ?? 40}.\n\n'
+        'Ligue Panafricaine des Neurocitoyens — IANEL';
+    _dialogueEnvoi('Inviter · ${s['nom_cohorte']}', texte, {
+      'type': 'invitation',
+      'session_id': s['id'],
+      'titre': 'Invitation : ${s['nom_cohorte']} — $cursus',
+      'message': texte,
+      'lien': '/universite',
+      'cible': 'tous',
+    });
+  }
+
+  void _rappeler(Map<String, dynamic> s, Map<String, dynamic> x) {
+    final mod = _modules.firstWhere((m) => m['id'] == x['module_id'],
+        orElse: () => <String, dynamic>{});
+    final lien = '${x['lien_jitsi'] ?? ''}';
+    final texte = 'Rappel — ${s['nom_cohorte']}\n\n'
+        'Votre séance du Module ${x['numero']} — ${mod['titre'] ?? ''} a lieu ${_dateFr(x['date_seance'])}.\n\n'
+        'Entrez dans la salle virtuelle IANEL ici :\n$lien\n\n'
+        'Connectez-vous quelques minutes avant l\'heure, avec votre nom complet.\n\n'
+        'Ligue Panafricaine des Neurocitoyens — IANEL';
+    _dialogueEnvoi('Rappeler · Module ${x['numero']}', texte, {
+      'type': 'rappel',
+      'session_id': s['id'],
+      'seance_id': x['id'],
+      'titre': 'Rappel : Module ${x['numero']} — ${mod['titre'] ?? ''}',
+      'message': texte,
+      'lien': lien,
+      'cible': 'inscrits',
+    });
+  }
+
   void _voirSeances(Map<String, dynamic> s) {
     final seances = _seancesDe(s);
     showDialog(
@@ -1574,10 +1692,18 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
                               ],
                             ),
                           ),
-                          _actionBtn(Icons.edit, 'Éditer', _C.or, () {
-                            Navigator.pop(ctx);
-                            _editSeance(s, x);
-                          }),
+                          Column(children: [
+                            _actionBtn(Icons.notifications_active,
+                                'Rappeler', _C.vert, () {
+                              Navigator.pop(ctx);
+                              _rappeler(s, x);
+                            }),
+                            const SizedBox(height: 6),
+                            _actionBtn(Icons.edit, 'Éditer', _C.or, () {
+                              Navigator.pop(ctx);
+                              _editSeance(s, x);
+                            }),
+                          ]),
                         ],
                       ),
                     );
