@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -8,15 +9,15 @@ import '../../widgets/app_scaffold.dart';
 import 'module_detail_user_screen.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
-  static const rouge = Color(0xFFB4473A);
-  static const violet = Color(0xFF7A4E8C);
-  static const teal = Color(0xFF2F7D6D);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get rouge => AppThemeService.instance.rouge;
+  static Color get violet => AppThemeService.instance.violet;
+  static Color get teal => AppThemeService.instance.teal;
 }
 
 TextStyle _serif(double size,
@@ -195,7 +196,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
     return AppScaffold(
       title: '${_cursus['nom'] ?? 'Cursus'}',
       child: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : RefreshIndicator(
               onRefresh: _load,
               color: _C.or,
@@ -294,7 +295,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.groups, color: _C.teal, size: 20),
+              Icon(Icons.groups, color: _C.teal, size: 20),
               const SizedBox(width: 8),
               Expanded(
                 child: Text('${s['nom_cohorte']}',
@@ -527,7 +528,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.trending_up, color: _C.or, size: 20),
+              Icon(Icons.trending_up, color: _C.or, size: 20),
               const SizedBox(width: 8),
               Text('Ma progression', style: _serif(15)),
               const Spacer(),
@@ -542,7 +543,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
               value: _progressionCursus,
               minHeight: 10,
               backgroundColor: Colors.white10,
-              valueColor: const AlwaysStoppedAnimation(_C.or),
+              valueColor: AlwaysStoppedAnimation(_C.or),
             ),
           ),
           const SizedBox(height: 8),
@@ -797,7 +798,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
         backgroundColor: _C.nuit2,
         title: Row(
           children: [
-            const Icon(Icons.lock, color: _C.or, size: 22),
+            Icon(Icons.lock, color: _C.or, size: 22),
             const SizedBox(width: 10),
             Text('Module verrouillé',
                 style: _serif(16, color: Colors.white)),

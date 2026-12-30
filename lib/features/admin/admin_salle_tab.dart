@@ -1,17 +1,18 @@
 import 'dart:math';
+import '../../core/app_theme_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class _C {
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFC4952B);
-  static const orClair = Color(0xFFF0D9A0);
-  static const vert = Color(0xFF1D7A52);
-  static const rouge = Color(0xFFB4473A);
-  static const teal = Color(0xFF2F7D6D);
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get rouge => AppThemeService.instance.rouge;
+  static Color get teal => AppThemeService.instance.teal;
 }
 
 const _base = 'https://neurocitoyenapp.africa-neuro-educ.org';
@@ -144,7 +145,7 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _C.or));
+      return Center(child: CircularProgressIndicator(color: _C.or));
     }
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -235,7 +236,7 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
                         style: TextStyle(fontSize: 12)),
                     style: OutlinedButton.styleFrom(
                         foregroundColor: _C.rouge,
-                        side: const BorderSide(color: _C.rouge)),
+                        side: BorderSide(color: _C.rouge)),
                   ),
                 ]),
               ],

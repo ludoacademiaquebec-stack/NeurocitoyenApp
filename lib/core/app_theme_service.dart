@@ -10,18 +10,18 @@ class AppThemeService {
   AppThemeService._();
 
   final Map<String, Color> _couleurs = {
-    'nuit':    const Color(0xFF0B2B2F),
-    'nuit2':   const Color(0xFF0E3A3D),
-    'nuit3':   const Color(0xFF071D20),
-    'or':      const Color(0xFFE0A82E),
-    'orClair': const Color(0xFFF0BD4A),
-    'vert':    const Color(0xFF1D7A52),
-    'teal':    const Color(0xFF2F7D6D),
+    'nuit':    const Color(0xFFFBF7EE),
+    'nuit2':   const Color(0xFFFFFFFF),
+    'nuit3':   const Color(0xFFEFE7D6),
+    'or':      const Color(0xFFA87B1F),
+    'orClair': const Color(0xFF8A6417),
+    'vert':    const Color(0xFF0A5C4B),
+    'teal':    const Color(0xFF0F766E),
     'violet':  const Color(0xFF7A4E8C),
     'rouge':   const Color(0xFFB4473A),
-    'ivoire':  const Color(0xFFF2F6F4),
-    'encre':   const Color(0xFF10201F),
-    'texte':   const Color(0xFF4A5A57),
+    'ivoire':  const Color(0xFF14201C),
+    'encre':   const Color(0xFF06332E),
+    'texte':   const Color(0xFF3E4A45),
   };
 
   bool _loaded = false;

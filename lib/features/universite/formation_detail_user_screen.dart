@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -6,15 +7,15 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../widgets/app_scaffold.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
-  static const rouge = Color(0xFFB4473A);
-  static const violet = Color(0xFF7A4E8C);
-  static const teal = Color(0xFF2F7D6D);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get rouge => AppThemeService.instance.rouge;
+  static Color get violet => AppThemeService.instance.violet;
+  static Color get teal => AppThemeService.instance.teal;
 }
 
 TextStyle _serif(double size,
@@ -94,7 +95,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
     return AppScaffold(
       title: '${_formation['titre'] ?? 'Formation'}',
       child: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : Column(
               children: [
                 _tabBar(),

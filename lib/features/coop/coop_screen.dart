@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -6,12 +7,12 @@ import '../../core/coop_service.dart';
 import '../../widgets/app_scaffold.dart';
 
 class _C {
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
-  static const rouge = Color(0xFF8B2E2E);
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get rouge => AppThemeService.instance.rouge;
 }
 
 TextStyle _serif(double size,
@@ -83,7 +84,7 @@ class _CoopScreenState extends State<CoopScreen> {
     return AppScaffold(
       title: 'Ma Coopérative',
       child: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : RefreshIndicator(
               onRefresh: _load,
               color: _C.or,
@@ -146,7 +147,7 @@ class _CoopScreenState extends State<CoopScreen> {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.info_outline, color: _C.or, size: 22),
+                  Icon(Icons.info_outline, color: _C.or, size: 22),
                   const SizedBox(width: 8),
                   Text('2 conditions pour fonder une coopérative',
                       style: _serif(15, color: _C.orClair)),
@@ -329,7 +330,7 @@ class _CoopScreenState extends State<CoopScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.handshake, color: _C.or, size: 22),
+              Icon(Icons.handshake, color: _C.or, size: 22),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(nom, style: _serif(16, color: _C.orClair)),
@@ -357,7 +358,7 @@ class _CoopScreenState extends State<CoopScreen> {
           LinearProgressIndicator(
             value: (nb / 5).clamp(0.0, 1.0),
             backgroundColor: Colors.white12,
-            valueColor: const AlwaysStoppedAnimation(_C.or),
+            valueColor: AlwaysStoppedAnimation(_C.or),
           ),
           const SizedBox(height: 12),
           Align(
@@ -475,7 +476,7 @@ class _CoopScreenState extends State<CoopScreen> {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.info_outline, color: _C.or, size: 20),
+                    Icon(Icons.info_outline, color: _C.or, size: 20),
                     const SizedBox(width: 8),
                     Text('Recrute 4 autres Neurocitoyens certifiés',
                         style: _serif(14, color: _C.orClair)),
@@ -485,7 +486,7 @@ class _CoopScreenState extends State<CoopScreen> {
                 LinearProgressIndicator(
                   value: (nb / 5).clamp(0.0, 1.0),
                   backgroundColor: Colors.white12,
-                  valueColor: const AlwaysStoppedAnimation(_C.or),
+                  valueColor: AlwaysStoppedAnimation(_C.or),
                   minHeight: 8,
                 ),
                 const SizedBox(height: 6),
@@ -521,7 +522,7 @@ class _CoopScreenState extends State<CoopScreen> {
               SnackBar(
                   backgroundColor: _C.nuit2,
                   content: Text('Code à partager : $code',
-                      style: const TextStyle(color: _C.or))),
+                      style: TextStyle(color: _C.or))),
             );
           },
         ),
@@ -646,7 +647,7 @@ class _CoopScreenState extends State<CoopScreen> {
               color: _C.or.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(18),
             ),
-            child: const Icon(Icons.person, color: _C.or, size: 20),
+            child: Icon(Icons.person, color: _C.or, size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -701,7 +702,7 @@ class _CoopScreenState extends State<CoopScreen> {
             style: const TextStyle(color: Colors.white, fontSize: 13)),
         subtitle: Text(sousTitre,
             style: const TextStyle(color: Colors.white54, fontSize: 11)),
-        trailing: const Icon(Icons.chevron_right, color: _C.or, size: 20),
+        trailing: Icon(Icons.chevron_right, color: _C.or, size: 20),
         onTap: onTap,
       ),
     );

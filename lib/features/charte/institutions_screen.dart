@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/document_service.dart';
@@ -6,15 +7,15 @@ import '../../widgets/africa_map.dart';
 import '../../widgets/app_scaffold.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
-  static const violet = Color(0xFF7A4E8C);
-  static const rouge = Color(0xFFB4473A);
-  static const teal = Color(0xFF2F7D6D);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get violet => AppThemeService.instance.violet;
+  static Color get rouge => AppThemeService.instance.rouge;
+  static Color get teal => AppThemeService.instance.teal;
 }
 
 TextStyle _serif(double size,
@@ -114,7 +115,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
     return AppScaffold(
       title: 'Document institutionnel',
       child: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -253,7 +254,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.list_alt, color: _C.violet, size: 18),
+              Icon(Icons.list_alt, color: _C.violet, size: 18),
               const SizedBox(width: 8),
               Text('Sommaire', style: _serif(16)),
             ],
@@ -507,7 +508,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    const Icon(Icons.schedule, color: _C.orClair, size: 12),
+                    Icon(Icons.schedule, color: _C.orClair, size: 12),
                     const SizedBox(width: 4),
                     Text(f['mandat'] as String,
                         style: const TextStyle(
@@ -717,7 +718,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.circle, color: _C.or, size: 6),
+              Icon(Icons.circle, color: _C.or, size: 6),
               const SizedBox(width: 8),
               Expanded(
                 child: parts.length >= 2
@@ -806,7 +807,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
       ),
       child: Column(
         children: [
-          const Icon(Icons.verified, color: _C.violet, size: 24),
+          Icon(Icons.verified, color: _C.violet, size: 24),
           const SizedBox(height: 10),
           Text('Adoption',
               style: _serif(14, color: _C.orClair)),
@@ -833,7 +834,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: _C.nuit2,
-      content: Text(msg, style: const TextStyle(color: _C.or, fontSize: 12)),
+      content: Text(msg, style: TextStyle(color: _C.or, fontSize: 12)),
     ));
   }
 
@@ -896,7 +897,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
       width: double.infinity,
       child: OutlinedButton.icon(
         onPressed: () => _toast('Téléchargement lancé'),
-        icon: const Icon(Icons.download, color: _C.violet, size: 16),
+        icon: Icon(Icons.download, color: _C.violet, size: 16),
         label: const Text(
           'Télécharger l\'organigramme (PNG)',
           style: TextStyle(
@@ -929,7 +930,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
       ),
       child: Row(
         children: [
-          const Icon(Icons.image, color: _C.or, size: 18),
+          Icon(Icons.image, color: _C.or, size: 18),
           const SizedBox(width: 10),
           const Expanded(
             child: Text(
@@ -1251,7 +1252,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
             ),
             child: Row(
               children: [
-                const Icon(Icons.account_tree, color: _C.or, size: 18),
+                Icon(Icons.account_tree, color: _C.or, size: 18),
                 const SizedBox(width: 10),
                 const Expanded(
                   child: Text(

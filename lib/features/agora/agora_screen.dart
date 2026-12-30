@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -6,11 +7,11 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../widgets/app_scaffold.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
 }
 
 TextStyle _serif(double size, {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
@@ -79,7 +80,7 @@ class _AgoraScreenState extends State<AgoraScreen> {
     return AppScaffold(
       title: 'Mon Agora',
       child: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -148,7 +149,7 @@ class _AgoraScreenState extends State<AgoraScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.open_in_new, color: _C.or, size: 20),
+              Icon(Icons.open_in_new, color: _C.or, size: 20),
               const SizedBox(width: 8),
               Text('Agora Bénin (plateforme active)',
                   style: _serif(16)),
@@ -210,7 +211,7 @@ class _AgoraScreenState extends State<AgoraScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.construction, color: _C.or, size: 20),
+              Icon(Icons.construction, color: _C.or, size: 20),
               const SizedBox(width: 8),
               Text('Agora $_paysNom en préparation',
                   style: _serif(16)),
@@ -230,7 +231,7 @@ class _AgoraScreenState extends State<AgoraScreen> {
   Widget _postsTitle() {
     return Row(
       children: [
-        const Icon(Icons.forum, color: _C.or, size: 18),
+        Icon(Icons.forum, color: _C.or, size: 18),
         const SizedBox(width: 8),
         Text('Discussions locales', style: _serif(18)),
       ],

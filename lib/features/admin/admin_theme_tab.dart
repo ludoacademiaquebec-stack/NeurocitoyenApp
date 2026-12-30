@@ -3,13 +3,13 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/app_theme_service.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFC4952B);
-  static const orClair = Color(0xFFF0D9A0);
-  static const vert = Color(0xFF1D7A52);
-  static const rouge = Color(0xFFB4473A);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get rouge => AppThemeService.instance.rouge;
 }
 
 TextStyle _serif(double size,
@@ -73,6 +73,38 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
     }
   }
 
+  Future<void> _appliquerPreset(Map<String, String> preset, String nom) async {
+    try {
+      for (final e in preset.entries) {
+        await _db.from('app_theme').update({
+          'valeur': e.value,
+          'modifie_le': DateTime.now().toIso8601String(),
+        }).eq('nom', e.key);
+        final c = _hexToColor(e.value);
+        if (c != null) AppThemeService.instance.setLocal(e.key, c);
+      }
+      await AppThemeService.instance.reload();
+      await _load();
+      _toast('$nom appliquée ✅ Rechargez la page pour voir tout le site');
+    } catch (e) {
+      _toast('Erreur : $e', rouge: true);
+    }
+  }
+
+  static const _presetClair = {
+    'nuit': '#FBF7EE', 'nuit2': '#FFFFFF', 'nuit3': '#EFE7D6',
+    'ivoire': '#14201C', 'encre': '#06332E', 'texte': '#3E4A45',
+    'or': '#A87B1F', 'orClair': '#8A6417', 'vert': '#0A5C4B',
+    'teal': '#0F766E', 'violet': '#7A4E8C', 'rouge': '#B4473A',
+  };
+
+  static const _presetSombre = {
+    'nuit': '#0B2B2F', 'nuit2': '#0E3A3D', 'nuit3': '#071D20',
+    'ivoire': '#F2F6F4', 'encre': '#10201F', 'texte': '#4A5A57',
+    'or': '#E0A82E', 'orClair': '#F0BD4A', 'vert': '#1D7A52',
+    'teal': '#2F7D6D', 'violet': '#7A4E8C', 'rouge': '#B4473A',
+  };
+
   Color? _hexToColor(String hex) {
     var h = hex.trim();
     if (h.startsWith('#')) h = h.substring(1);
@@ -85,7 +117,7 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator(color: _C.or));
+    if (_loading) return Center(child: CircularProgressIndicator(color: _C.or));
 
     final byCategorie = <String, List<Map<String, dynamic>>>{};
     for (final t in _themes) {
@@ -122,6 +154,26 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
             ],
           ),
         ),
+        const SizedBox(height: 16),
+        Row(children: [
+          Expanded(child: ElevatedButton.icon(
+            icon: const Icon(Icons.light_mode, size: 18),
+            label: const Text('Charte claire IANEL'),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: _C.vert, foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 14)),
+            onPressed: () => _appliquerPreset(_presetClair, 'Charte claire IANEL'),
+          )),
+          const SizedBox(width: 10),
+          Expanded(child: OutlinedButton.icon(
+            icon: const Icon(Icons.dark_mode, size: 18),
+            label: const Text('Retour sombre'),
+            style: OutlinedButton.styleFrom(
+                foregroundColor: _C.ivoire,
+                padding: const EdgeInsets.symmetric(vertical: 14)),
+            onPressed: () => _appliquerPreset(_presetSombre, 'Charte sombre'),
+          )),
+        ]),
         const SizedBox(height: 20),
         _section('Fond (nuit)', byCategorie['fond'] ?? [], 'Couleurs de fond : pages sombres, cartes, footer'),
         _section('Accent', byCategorie['accent'] ?? [], 'Couleurs d\'accent : or, vert, teal, violet, rouge'),
@@ -132,7 +184,7 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
           decoration: BoxDecoration(
             color: _C.nuit3,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Colors.white12),
+            border: Border.all(color: _C.or),
           ),
           child: const Row(
             children: [
@@ -141,7 +193,7 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
               Expanded(
                 child: Text(
                   'Les changements sont appliqués à tous les utilisateurs au prochain chargement de l\'app. Aucun redéploiement nécessaire.',
-                  style: TextStyle(color: Colors.white70, fontSize: 11, height: 1.5),
+                  style: TextStyle(color: _C.ivoire, fontSize: 11, height: 1.5),
                 ),
               ),
             ],
@@ -160,7 +212,7 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
           padding: const EdgeInsets.only(top: 16, bottom: 4),
           child: Text(titre, style: _serif(16, color: _C.orClair)),
         ),
-        Text(desc, style: const TextStyle(color: Colors.white54, fontSize: 11)),
+        Text(desc, style: const TextStyle(color: _C.texte, fontSize: 11)),
         const SizedBox(height: 10),
         ...items.map((t) => _ColorTile(t: t, hexToColor: _hexToColor, onApply: _updateColor)),
         const SizedBox(height: 8),
@@ -224,7 +276,7 @@ class _ColorTileState extends State<_ColorTile> {
                 Text(nom, style: _serif(14, color: _C.orClair)),
                 if (widget.t['description'] != null)
                   Text('${widget.t['description']}',
-                      style: const TextStyle(color: Colors.white54, fontSize: 10)),
+                      style: const TextStyle(color: _C.texte, fontSize: 10)),
               ],
             ),
           ),

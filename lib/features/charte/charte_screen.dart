@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/document_service.dart';
 import '../../widgets/app_scaffold.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
 }
 
 TextStyle _serif(double size,
@@ -77,7 +78,7 @@ class _CharteScreenState extends State<CharteScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: _C.nuit2,
       content: Text('Voir Article $numero',
-          style: const TextStyle(color: _C.or, fontSize: 12)),
+          style: TextStyle(color: _C.or, fontSize: 12)),
     ));
   }
 
@@ -86,7 +87,7 @@ class _CharteScreenState extends State<CharteScreen> {
     return AppScaffold(
       title: 'Charte fondamentale',
       child: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -225,7 +226,7 @@ class _CharteScreenState extends State<CharteScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.list_alt, color: _C.or, size: 18),
+              Icon(Icons.list_alt, color: _C.or, size: 18),
               const SizedBox(width: 8),
               Text('Sommaire', style: _serif(16)),
             ],
@@ -448,7 +449,7 @@ class _CharteScreenState extends State<CharteScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.attachment, color: _C.or, size: 20),
+              Icon(Icons.attachment, color: _C.or, size: 20),
               const SizedBox(width: 8),
               Text('Annexes', style: _serif(18)),
             ],
@@ -520,7 +521,7 @@ class _CharteScreenState extends State<CharteScreen> {
       ),
       child: Column(
         children: [
-          const Icon(Icons.gavel, color: _C.or, size: 24),
+          Icon(Icons.gavel, color: _C.or, size: 24),
           const SizedBox(height: 10),
           Text('Adoption',
               style: _serif(14, color: _C.orClair)),
@@ -577,7 +578,7 @@ class _CharteScreenState extends State<CharteScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: _C.nuit2,
-      content: Text(msg, style: const TextStyle(color: _C.or, fontSize: 12)),
+      content: Text(msg, style: TextStyle(color: _C.or, fontSize: 12)),
     ));
   }
 }

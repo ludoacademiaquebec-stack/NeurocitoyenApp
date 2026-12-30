@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'admin_ecole_detail_screen.dart';
@@ -7,15 +8,15 @@ import 'admin_formation_detail_screen.dart';
 import 'admin_etape_detail_screen.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
-  static const rouge = Color(0xFFB4473A);
-  static const violet = Color(0xFF7A4E8C);
-  static const teal = Color(0xFF2F7D6D);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get rouge => AppThemeService.instance.rouge;
+  static Color get violet => AppThemeService.instance.violet;
+  static Color get teal => AppThemeService.instance.teal;
 }
 
 TextStyle _serif(double size,
@@ -81,7 +82,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: _C.or));
+      return Center(child: CircularProgressIndicator(color: _C.or));
     }
 
     return ListView(
@@ -317,7 +318,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                       ],
                     ),
                   ),
-                  const Icon(Icons.arrow_forward, color: _C.teal, size: 20),
+                  Icon(Icons.arrow_forward, color: _C.teal, size: 20),
                 ],
               ),
             ),
@@ -349,7 +350,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
         ),
         child: Row(
           children: [
-            const Icon(Icons.book, color: _C.violet, size: 16),
+            Icon(Icons.book, color: _C.violet, size: 16),
             const SizedBox(width: 8),
             Expanded(
               child: Column(
@@ -373,7 +374,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                     fontSize: 10,
                     fontWeight: FontWeight.bold)),
             const SizedBox(width: 6),
-            const Icon(Icons.chevron_right, color: _C.violet, size: 16),
+            Icon(Icons.chevron_right, color: _C.violet, size: 16),
           ],
         ),
       ),
@@ -404,7 +405,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                 color: _C.or.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.school, color: _C.or, size: 20),
+              child: Icon(Icons.school, color: _C.or, size: 20),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -446,7 +447,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                         fontSize: 11,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 4),
-                const Icon(Icons.chevron_right, color: _C.or, size: 18),
+                Icon(Icons.chevron_right, color: _C.or, size: 18),
               ],
             ),
           ],
@@ -480,7 +481,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
               width: 32,
               height: 32,
               decoration:
-                  const BoxDecoration(color: _C.vert, shape: BoxShape.circle),
+                  BoxDecoration(color: _C.vert, shape: BoxShape.circle),
               child: Center(
                 child: Text('$numero',
                     style: const TextStyle(
@@ -517,7 +518,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: _C.or, size: 20),
+            Icon(Icons.chevron_right, color: _C.or, size: 20),
           ],
         ),
       ),
@@ -613,7 +614,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
               color: _C.rouge.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Icon(Icons.video_call, color: _C.rouge, size: 20),
+            child: Icon(Icons.video_call, color: _C.rouge, size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(

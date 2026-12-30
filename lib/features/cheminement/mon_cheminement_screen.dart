@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -7,12 +8,12 @@ import '../../core/config_service.dart';
 import '../../widgets/app_scaffold.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
 }
 
 TextStyle _serif(double size,
@@ -113,7 +114,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
     return AppScaffold(
       title: 'Mon Cheminement',
       child: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -190,7 +191,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.trending_up, color: _C.or, size: 20),
+              Icon(Icons.trending_up, color: _C.or, size: 20),
               const SizedBox(width: 8),
               Text('Ma progression', style: _serif(16)),
               const Spacer(),
@@ -204,7 +205,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
               value: _progression,
               minHeight: 10,
               backgroundColor: Colors.white10,
-              valueColor: const AlwaysStoppedAnimation(_C.or),
+              valueColor: AlwaysStoppedAnimation(_C.or),
             ),
           ),
           const SizedBox(height: 8),
@@ -221,7 +222,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
   Widget _parcoursTitle() {
     return Row(
       children: [
-        const Icon(Icons.route, color: _C.or, size: 20),
+        Icon(Icons.route, color: _C.or, size: 20),
         const SizedBox(width: 8),
         Text('Les 7 étapes', style: _serif(20)),
       ],
@@ -517,7 +518,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.star, color: _C.or, size: 20),
+              Icon(Icons.star, color: _C.or, size: 20),
               const SizedBox(width: 8),
               Text('Les avantages du membre', style: _serif(18)),
             ],
@@ -559,7 +560,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.payment, color: _C.or, size: 20),
+              Icon(Icons.payment, color: _C.or, size: 20),
               const SizedBox(width: 8),
               Text('Comment payer', style: _serif(18)),
             ],
@@ -666,7 +667,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
             Text('Payer ma part sociale', style: _serif(20)),
             const SizedBox(height: 6),
             Text('Montant : ${ConfigService.formatPrix(prixPart)}',
-                style: const TextStyle(color: _C.orClair, fontSize: 13)),
+                style: TextStyle(color: _C.orClair, fontSize: 13)),
             const SizedBox(height: 16),
             const Text('Choisis ton mode de paiement :',
                 style: TextStyle(color: Colors.white70, fontSize: 12)),
@@ -678,7 +679,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
                     title: Text(m['nom'] as String,
                         style: const TextStyle(color: Colors.white)),
                     trailing:
-                        const Icon(Icons.chevron_right, color: _C.or),
+                        Icon(Icons.chevron_right, color: _C.or),
                     onTap: () {
                       Navigator.pop(ctx);
                       _toast('Paiement via ${m['nom']} bientôt disponible');
@@ -730,7 +731,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: _C.nuit2,
-      content: Text(msg, style: const TextStyle(color: _C.or, fontSize: 12)),
+      content: Text(msg, style: TextStyle(color: _C.or, fontSize: 12)),
     ));
   }
 }

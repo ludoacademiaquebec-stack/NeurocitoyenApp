@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../widgets/app_scaffold.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
 }
 
 TextStyle _serif(double size,
@@ -87,7 +88,7 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
     return AppScaffold(
       title: 'Centrale d\'achat',
       child: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -196,7 +197,7 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
   Widget _commandesTitle() {
     return Row(
       children: [
-        const Icon(Icons.receipt_long, color: _C.or, size: 18),
+        Icon(Icons.receipt_long, color: _C.or, size: 18),
         const SizedBox(width: 8),
         Text('Mes commandes', style: _serif(18)),
       ],
@@ -224,7 +225,7 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
               color: _C.or.withOpacity(0.15),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.inventory_2, color: _C.or, size: 22),
+            child: Icon(Icons.inventory_2, color: _C.or, size: 22),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -245,7 +246,7 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
                       overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 4),
                 Text('Prix : $prix ND · Min. $qteMin',
-                    style: const TextStyle(color: _C.or, fontSize: 11)),
+                    style: TextStyle(color: _C.or, fontSize: 11)),
               ],
             ),
           ),
@@ -284,7 +285,7 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
       ),
       child: Row(
         children: [
-          const Icon(Icons.check_circle_outline, color: _C.or, size: 20),
+          Icon(Icons.check_circle_outline, color: _C.or, size: 20),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -333,7 +334,7 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: _C.nuit2,
-      content: Text(msg, style: const TextStyle(color: _C.or, fontSize: 12)),
+      content: Text(msg, style: TextStyle(color: _C.or, fontSize: 12)),
     ));
   }
 }

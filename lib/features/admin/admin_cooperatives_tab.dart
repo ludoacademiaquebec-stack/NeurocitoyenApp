@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
-  static const rouge = Color(0xFFB4473A);
-  static const teal = Color(0xFF2F7D6D);
-  static const violet = Color(0xFF7A4E8C);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get rouge => AppThemeService.instance.rouge;
+  static Color get teal => AppThemeService.instance.teal;
+  static Color get violet => AppThemeService.instance.violet;
 }
 
 TextStyle _serif(double size,
@@ -193,7 +194,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator(color: _C.or));
+    if (_loading) return Center(child: CircularProgressIndicator(color: _C.or));
 
     return Column(
       children: [
@@ -213,7 +214,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(color: _C.teal.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(10)),
-            child: const Icon(Icons.handshake, color: _C.teal, size: 28),
+            child: Icon(Icons.handshake, color: _C.teal, size: 28),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -274,7 +275,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
             const SizedBox(height: 12),
             const Text('Aucune coopérative pour ce filtre', style: TextStyle(color: Colors.white54)),
             const SizedBox(height: 12),
-            OutlinedButton(onPressed: () => _showForm(), child: const Text('Créer la première coopérative', style: TextStyle(color: _C.or))),
+            OutlinedButton(onPressed: () => _showForm(), child: Text('Créer la première coopérative', style: TextStyle(color: _C.or))),
           ],
         ),
       );
@@ -325,9 +326,9 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
                   Text('Niv. ${coop['niveau']}', style: const TextStyle(color: Colors.white54, fontSize: 10)),
                   if (unite.isNotEmpty) ...[
                     const SizedBox(width: 16),
-                    const Icon(Icons.location_on, size: 12, color: _C.teal),
+                    Icon(Icons.location_on, size: 12, color: _C.teal),
                     const SizedBox(width: 2),
-                    Text('${unite['nom']}', style: const TextStyle(color: _C.teal, fontSize: 10)),
+                    Text('${unite['nom']}', style: TextStyle(color: _C.teal, fontSize: 10)),
                   ],
                 ],
               ),
@@ -366,7 +367,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
       fillColor: _C.nuit3,
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Colors.white12)),
       enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Colors.white12)),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: _C.or)),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: _C.or)),
     );
   }
 

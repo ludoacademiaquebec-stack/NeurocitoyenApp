@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'admin_cursus_detail_screen.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
-  static const rouge = Color(0xFFB4473A);
-  static const violet = Color(0xFF7A4E8C);
-  static const teal = Color(0xFF2F7D6D);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get rouge => AppThemeService.instance.rouge;
+  static Color get violet => AppThemeService.instance.violet;
+  static Color get teal => AppThemeService.instance.teal;
 }
 
 TextStyle _serif(double size,
@@ -115,12 +116,12 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
           overflow: TextOverflow.ellipsis,
         ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: _C.or),
+          icon: Icon(Icons.arrow_back, color: _C.or),
           onPressed: () => Navigator.of(context).pop(),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: _C.or),
+            icon: Icon(Icons.refresh, color: _C.or),
             onPressed: _load,
             tooltip: 'Rafraîchir',
           ),
@@ -148,7 +149,7 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
         ),
       ),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : TabBarView(
               controller: _tabCtrl,
               children: [
@@ -398,14 +399,14 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.edit, color: _C.or, size: 16),
+            icon: Icon(Icons.edit, color: _C.or, size: 16),
             onPressed: () => _editRessource(r),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
           ),
           const SizedBox(width: 6),
           IconButton(
-            icon: const Icon(Icons.delete, color: _C.rouge, size: 16),
+            icon: Icon(Icons.delete, color: _C.rouge, size: 16),
             onPressed: () => _deleteRessource(r),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
@@ -473,14 +474,14 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.edit, color: _C.or, size: 16),
+            icon: Icon(Icons.edit, color: _C.or, size: 16),
             onPressed: () => _editCondition(c),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
           ),
           const SizedBox(width: 6),
           IconButton(
-            icon: const Icon(Icons.delete, color: _C.rouge, size: 16),
+            icon: Icon(Icons.delete, color: _C.rouge, size: 16),
             onPressed: () => _deleteCondition(c),
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),

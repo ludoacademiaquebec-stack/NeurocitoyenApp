@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/document_service.dart';
 import '../../widgets/app_scaffold.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
-  static const violet = Color(0xFF7A4E8C);
-  static const rouge = Color(0xFFB4473A);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get violet => AppThemeService.instance.violet;
+  static Color get rouge => AppThemeService.instance.rouge;
 }
 
 TextStyle _serif(double size,
@@ -74,7 +75,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
     return AppScaffold(
       title: 'Modèle économique',
       child: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -211,7 +212,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.list_alt, color: _C.vert, size: 18),
+              Icon(Icons.list_alt, color: _C.vert, size: 18),
               const SizedBox(width: 8),
               Text('Sommaire', style: _serif(16)),
             ],
@@ -226,7 +227,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 5),
                 child: Row(
                   children: [
-                    const Icon(Icons.chevron_right, color: _C.vert, size: 14),
+                    Icon(Icons.chevron_right, color: _C.vert, size: 14),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(titre,
@@ -700,7 +701,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.circle, color: _C.vert, size: 6),
+              Icon(Icons.circle, color: _C.vert, size: 6),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(l,
@@ -785,7 +786,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
       ),
       child: Column(
         children: [
-          const Icon(Icons.verified, color: _C.vert, size: 24),
+          Icon(Icons.verified, color: _C.vert, size: 24),
           const SizedBox(height: 10),
           Text('Adoption',
               style: _serif(14, color: _C.orClair)),
@@ -812,7 +813,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: _C.nuit2,
-      content: Text(msg, style: const TextStyle(color: _C.or, fontSize: 12)),
+      content: Text(msg, style: TextStyle(color: _C.or, fontSize: 12)),
     ));
   }
 }

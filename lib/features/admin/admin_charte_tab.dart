@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
-  static const rouge = Color(0xFFB4473A);
-  static const violet = Color(0xFF7A4E8C);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get rouge => AppThemeService.instance.rouge;
+  static Color get violet => AppThemeService.instance.violet;
 }
 
 TextStyle _serif(double size,
@@ -133,7 +134,7 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
               color: _C.or.withOpacity(0.15),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.menu_book, color: _C.or, size: 22),
+            child: Icon(Icons.menu_book, color: _C.or, size: 22),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -151,12 +152,12 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.refresh, color: _C.or),
+            icon: Icon(Icons.refresh, color: _C.or),
             onPressed: _load,
             tooltip: 'Rafraîchir',
           ),
           IconButton(
-            icon: const Icon(Icons.add_circle, color: _C.vert),
+            icon: Icon(Icons.add_circle, color: _C.vert),
             onPressed: () => _showEditDialog(null),
             tooltip: 'Nouvel article',
           ),

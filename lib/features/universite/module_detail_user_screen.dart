@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -7,15 +8,15 @@ import '../../core/ai_service.dart';
 import '../../widgets/app_scaffold.dart';
 
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
-  static const rouge = Color(0xFFB4473A);
-  static const violet = Color(0xFF7A4E8C);
-  static const teal = Color(0xFF2F7D6D);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get rouge => AppThemeService.instance.rouge;
+  static Color get violet => AppThemeService.instance.violet;
+  static Color get teal => AppThemeService.instance.teal;
 }
 
 TextStyle _serif(double size,
@@ -332,7 +333,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
     return AppScaffold(
       title: 'Module ${_module['numero'] ?? ''} · ${_module['titre'] ?? ''}',
       child: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : Column(
               children: [
                 _tabBar(),
@@ -518,7 +519,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
       ),
       child: Column(
         children: [
-          const CircularProgressIndicator(color: _C.violet),
+          CircularProgressIndicator(color: _C.violet),
           const SizedBox(height: 20),
           Text(message,
               textAlign: TextAlign.center,
@@ -618,7 +619,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
               color: _C.violet.withOpacity(0.2),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.smart_toy, color: _C.violet, size: 20),
+            child: Icon(Icons.smart_toy, color: _C.violet, size: 20),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -632,7 +633,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.refresh, color: _C.or, size: 18),
+            icon: Icon(Icons.refresh, color: _C.or, size: 18),
             onPressed: _regenererContenu,
             tooltip: 'Régénérer',
             padding: EdgeInsets.zero,
@@ -692,7 +693,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                 color: _C.violet.withOpacity(0.2),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.smart_toy, color: _C.violet, size: 14),
+              child: Icon(Icons.smart_toy, color: _C.violet, size: 14),
             ),
             const SizedBox(width: 8),
           ],
@@ -728,7 +729,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                 color: _C.or.withOpacity(0.2),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.person, color: _C.or, size: 14),
+              child: Icon(Icons.person, color: _C.or, size: 14),
             ),
           ],
         ],
@@ -747,7 +748,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
               color: _C.violet.withOpacity(0.2),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.smart_toy, color: _C.violet, size: 14),
+            child: Icon(Icons.smart_toy, color: _C.violet, size: 14),
           ),
           const SizedBox(width: 8),
           Container(
@@ -810,7 +811,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.mic, color: _C.or, size: 22),
+            icon: Icon(Icons.mic, color: _C.or, size: 22),
             onPressed: _envoiEnCours ? null : _dicterMessage,
             tooltip: 'Dicter un message',
           ),
@@ -1040,7 +1041,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                 color: _C.or.withOpacity(0.15),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.quiz, color: _C.or, size: 48),
+              child: Icon(Icons.quiz, color: _C.or, size: 48),
             ),
             const SizedBox(height: 20),
             Text('Évaluation par Coach IA',
@@ -1119,7 +1120,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                 color: _C.rouge.withOpacity(0.15),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.lock, color: _C.rouge, size: 48),
+              child: Icon(Icons.lock, color: _C.rouge, size: 48),
             ),
             const SizedBox(height: 20),
             Text('Quiz verrouillé',
@@ -1197,7 +1198,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                   minHeight: 6,
                   backgroundColor: Colors.white10,
                   valueColor:
-                      const AlwaysStoppedAnimation(_C.or),
+                      AlwaysStoppedAnimation(_C.or),
                 ),
               ),
             ],
@@ -1281,8 +1282,8 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: valide
-                  ? [_C.vert, const Color(0xFF0F4A2F)]
-                  : [_C.rouge, const Color(0xFF8B2020)],
+                  ? [_C.vert, Color(0xFF0F4A2F)]
+                  : [_C.rouge, Color(0xFF8B2020)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -1445,7 +1446,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
       ),
       child: Column(
         children: [
-          const Icon(Icons.info_outline, color: _C.or, size: 28),
+          Icon(Icons.info_outline, color: _C.or, size: 28),
           const SizedBox(height: 10),
           Text('Prêt pour l\'évaluation ?',
               style: _serif(16, color: Colors.white)),
@@ -1459,7 +1460,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
           const SizedBox(height: 12),
           TextButton.icon(
             onPressed: () => setState(() => _currentTab = 2),
-            icon: const Icon(Icons.quiz, color: _C.or, size: 16),
+            icon: Icon(Icons.quiz, color: _C.or, size: 16),
             label: const Text('ALLER AU QUIZ',
                 style: TextStyle(
                     color: _C.or,

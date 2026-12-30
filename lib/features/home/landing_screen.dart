@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,17 +21,17 @@ const String kCoopVersion = 'V2.0';
 // Palette institutionnelle : marine, ivoire, or, émeraude
 // ---------------------------------------------------------------------------
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const ivoire = Color(0xFFF7F3EA);
-  static const ivoire2 = Color(0xFFEDE6D3);
-  static const encre = Color(0xFF0E1630); // titres sur fond clair
-  static const texte = Color(0xFF3B4466); // paragraphes sur fond clair
-  static const or = Color(0xFFE0A82E); // or sur fond sombre
-  static const orFonce = Color(0xFF8A6417); // or sur fond clair
-  static const orClair = Color(0xFFF0BD4A);
-  static const emeraude = Color(0xFF0C4A3E);
-  static const emeraude2 = Color(0xFF0F5C4D);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get ivoire => AppThemeService.instance.ivoire;
+  static Color get ivoire2 => AppThemeService.instance.nuit3;
+  static Color get encre => AppThemeService.instance.encre; // titres sur fond clair
+  static Color get texte => AppThemeService.instance.texte; // paragraphes sur fond clair
+  static Color get or => AppThemeService.instance.or; // or sur fond sombre
+  static Color get orFonce => AppThemeService.instance.orClair; // or sur fond clair
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get emeraude => AppThemeService.instance.vert;
+  static Color get emeraude2 => AppThemeService.instance.teal;
 }
 
 TextStyle _serif(double size,
@@ -99,7 +100,7 @@ class _LandingScreenState extends State<LandingScreen> {
         padding: EdgeInsets.zero,
         children: [
           DrawerHeader(
-            decoration: const BoxDecoration(color: _C.nuit2),
+            decoration: BoxDecoration(color: _C.nuit2),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.end,
@@ -120,12 +121,12 @@ class _LandingScreenState extends State<LandingScreen> {
           _drawerItem(context, Icons.account_balance, 'Institutions', '/institutions'),
           const Divider(color: Colors.white12),
           ListTile(
-            leading: const Icon(Icons.event, color: _C.or),
+            leading: Icon(Icons.event, color: _C.or),
             title: const Text('BIIC 2027',
                 style: TextStyle(color: _C.or, fontWeight: FontWeight.bold, fontSize: 13)),
             subtitle: const Text('Biennale Panafricaine',
                 style: TextStyle(color: Colors.white54, fontSize: 10)),
-            trailing: const Icon(Icons.open_in_new, color: _C.or, size: 16),
+            trailing: Icon(Icons.open_in_new, color: _C.or, size: 16),
             onTap: () => _openBiic(context),
           ),
           const Divider(color: Colors.white12),
@@ -197,7 +198,7 @@ class _LandingScreenState extends State<LandingScreen> {
         actions: [
           IconButton(
               tooltip: 'IA Guide',
-              icon: const Icon(Icons.smart_toy_outlined, color: _C.or),
+              icon: Icon(Icons.smart_toy_outlined, color: _C.or),
               onPressed: () => context.go('/ia-guide')),
           const SizedBox(width: 4),
         ],
@@ -357,7 +358,7 @@ class _Btn extends StatelessWidget {
       case _BtnKind.outlineDark:
         bg = Colors.transparent;
         fg = _C.nuit;
-        side = const BorderSide(color: _C.nuit, width: 1.5);
+        side = BorderSide(color: _C.nuit, width: 1.5);
         break;
     }
     return ElevatedButton(
@@ -419,7 +420,7 @@ class _Hero extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1100),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const _Kicker('LIGUE PANAFRICAINE DE LA NEUROCITOYENNETÉ', color: _C.or),
+                _Kicker('LIGUE PANAFRICAINE DE LA NEUROCITOYENNETÉ', color: _C.or),
                 const SizedBox(height: 24),
                 Text.rich(
                   TextSpan(
@@ -451,7 +452,7 @@ class _Hero extends StatelessWidget {
                       Container(
                           width: 5,
                           height: 5,
-                          decoration: const BoxDecoration(color: _C.or, shape: BoxShape.circle)),
+                          decoration: BoxDecoration(color: _C.or, shape: BoxShape.circle)),
                     Text(t.toUpperCase(),
                         style: const TextStyle(
                             color: _C.orClair,
@@ -511,9 +512,9 @@ class _MapSection extends StatelessWidget {
     return _Section(
       color: _C.ivoire,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const _Kicker('LES CITÉS', color: _C.orFonce),
+        _Kicker('LES CITÉS', color: _C.orFonce),
         const SizedBox(height: 14),
-        const _H2('Choisissez votre Cité.', color: _C.encre),
+        _H2('Choisissez votre Cité.', color: _C.encre),
         const SizedBox(height: 12),
         const Row(children: [
           Icon(Icons.touch_app_outlined, size: 18, color: _C.orFonce),
@@ -658,7 +659,7 @@ class _ConstatSection extends StatelessWidget {
     return _Section(
       color: _C.nuit,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const _Kicker('LE CONSTAT', color: _C.or),
+        _Kicker('LE CONSTAT', color: _C.or),
         const SizedBox(height: 14),
         const _H2('Avant de reconstruire la Cité, brisons les murs invisibles de nos esprits.',
             color: Colors.white),
@@ -740,9 +741,9 @@ class _DemarcheSection extends StatelessWidget {
     return _Section(
       color: _C.ivoire,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const _Kicker('NOTRE DÉMARCHE', color: _C.orFonce),
+        _Kicker('NOTRE DÉMARCHE', color: _C.orFonce),
         const SizedBox(height: 14),
-        const _H2('Déconstruire. Reconstruire. Entreprendre ensemble.', color: _C.encre),
+        _H2('Déconstruire. Reconstruire. Entreprendre ensemble.', color: _C.encre),
         const SizedBox(height: 16),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760),
@@ -802,7 +803,7 @@ class _StepCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(title, style: _serif(22, color: _C.encre)),
           const SizedBox(height: 10),
-          Text(text, style: const TextStyle(color: _C.texte, height: 1.6, fontSize: 15)),
+          Text(text, style: TextStyle(color: _C.texte, height: 1.6, fontSize: 15)),
         ]),
       );
 }
@@ -829,7 +830,7 @@ class _EconomieSection extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1100),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const _Kicker('ÉCONOMIE SOCIALE ET SOLIDAIRE', color: _C.or),
+            _Kicker('ÉCONOMIE SOCIALE ET SOLIDAIRE', color: _C.or),
             const SizedBox(height: 14),
             const _H2('AFRIKA COOP : l’entreprise collective de la Cité.',
                 color: Colors.white),

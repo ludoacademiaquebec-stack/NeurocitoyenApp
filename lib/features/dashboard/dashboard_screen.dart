@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 import '../../widgets/app_scaffold.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -13,13 +14,13 @@ import '../../widgets/africa_map.dart';
 // PALETTE
 // =============================================================================
 class _C {
-  static const nuit = Color(0xFF0B2B2F);
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const ivoire = Color(0xFFFBF8F1);
-  static const vert = Color(0xFF1D7A52);
+  static Color get nuit => AppThemeService.instance.nuit;
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get ivoire => AppThemeService.instance.ivoire;
+  static Color get vert => AppThemeService.instance.vert;
 }
 
 TextStyle _serif(double size,
@@ -239,7 +240,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       shape: BoxShape.circle,
                       border: Border.all(color: _C.or, width: 2),
                     ),
-                    child: const Icon(Icons.person, color: _C.or, size: 28),
+                    child: Icon(Icons.person, color: _C.or, size: 28),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -439,7 +440,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     value: etapesValidees / 7,
                     minHeight: 8,
                     backgroundColor: Colors.white10,
-                    valueColor: const AlwaysStoppedAnimation(_C.or),
+                    valueColor: AlwaysStoppedAnimation(_C.or),
                   ),
                 ),
                 const SizedBox(height: 14),

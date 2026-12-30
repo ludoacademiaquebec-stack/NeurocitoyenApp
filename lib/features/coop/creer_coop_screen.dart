@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/coop_service.dart';
 import '../../widgets/app_scaffold.dart';
 
 class _C {
-  static const nuit2 = Color(0xFF0E3A3D);
-  static const nuit3 = Color(0xFF071D20);
-  static const or = Color(0xFFE0A82E);
-  static const orClair = Color(0xFFF0BD4A);
-  static const vert = Color(0xFF1D7A52);
-  static const rouge = Color(0xFF8B2E2E);
+  static Color get nuit2 => AppThemeService.instance.nuit2;
+  static Color get nuit3 => AppThemeService.instance.nuit3;
+  static Color get or => AppThemeService.instance.or;
+  static Color get orClair => AppThemeService.instance.orClair;
+  static Color get vert => AppThemeService.instance.vert;
+  static Color get rouge => AppThemeService.instance.rouge;
 }
 
 
@@ -160,7 +161,7 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
     return AppScaffold(
       title: 'Créer une coopérative',
       child: _loading
-          ? const Center(child: CircularProgressIndicator(color: _C.or))
+          ? Center(child: CircularProgressIndicator(color: _C.or))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -368,7 +369,7 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: _C.or),
+          borderSide: BorderSide(color: _C.or),
         ),
       ),
     );
@@ -401,7 +402,7 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: _C.or),
+          borderSide: BorderSide(color: _C.or),
         ),
       ),
       items: items
