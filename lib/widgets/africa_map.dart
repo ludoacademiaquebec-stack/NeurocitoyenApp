@@ -594,7 +594,7 @@ class _MapPainter extends CustomPainter {
 void showCountrySheet(BuildContext context, CountryShape c) {
   final region = kRegions[c.region]!;
   final pilot = c.id == 'BEN';
-  const serif = TextStyle(
+  final serif = TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: ['Times New Roman', 'serif'],
     fontSize: 28,
