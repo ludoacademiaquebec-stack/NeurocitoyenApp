@@ -640,7 +640,7 @@ class _RegionChip extends StatelessWidget {
               ),
             Text(label,
                 style: TextStyle(
-                    color: selected ? _C.ivoire : _C.encre,
+                    color: selected ? _C.ivoire : _C.or,
                     fontSize: 13,
                     fontWeight: FontWeight.w700)),
           ]),
