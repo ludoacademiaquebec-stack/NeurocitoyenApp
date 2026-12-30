@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _C {
@@ -1580,7 +1581,94 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
     await _db.from('annonces_cohorte').insert(a);
   }
 
+
+  Future<void> _choisirMembres(TextEditingController emailsCtrl) async {
+    List<Map<String, dynamic>> membres = [];
+    try {
+      final res = await _db.from('users')
+          .select('id, nom, prenoms, email').order('nom');
+      membres = List<Map<String, dynamic>>.from(res)
+          .where((u) => '${u['email'] ?? ''}'.contains('@')).toList();
+    } catch (e) {
+      _toast('Erreur membres : $e', rouge: true);
+      return;
+    }
+    if (!mounted) return;
+    final coches = <String>{};
+    String recherche = '';
+    await showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setS) {
+          final visibles = membres.where((u) {
+            final t = '${u['prenoms'] ?? ''} ${u['nom'] ?? ''} ${u['email']}'.toLowerCase();
+            return t.contains(recherche.toLowerCase());
+          }).toList();
+          return AlertDialog(
+            backgroundColor: _C.nuit2,
+            title: Text('Choisir parmi les membres (${membres.length})',
+                style: _serif(16, color: Colors.white)),
+            content: SizedBox(
+              width: 520,
+              height: 460,
+              child: Column(children: [
+                TextField(
+                  style: const TextStyle(color: Colors.white),
+                  decoration: const InputDecoration(
+                      hintText: 'Rechercher un nom ou un email...',
+                      hintStyle: TextStyle(color: Colors.white38)),
+                  onChanged: (v) => setS(() => recherche = v),
+                ),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: ListView(
+                    children: visibles.map((u) {
+                      final email = '${u['email']}';
+                      return CheckboxListTile(
+                        dense: true,
+                        activeColor: _C.vert,
+                        value: coches.contains(email),
+                        title: Text(
+                            '${u['prenoms'] ?? ''} ${(u['nom'] ?? '').toString().toUpperCase()}'.trim(),
+                            style: const TextStyle(color: Colors.white, fontSize: 13)),
+                        subtitle: Text(email,
+                            style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                        onChanged: (v) => setS(() {
+                          if (v == true) { coches.add(email); } else { coches.remove(email); }
+                        }),
+                      );
+                    }).toList(),
+                  ),
+                ),
+              ]),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Annuler', style: TextStyle(color: Colors.white54)),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: _C.vert, foregroundColor: Colors.white),
+                onPressed: () {
+                  final existants = emailsCtrl.text
+                      .split(RegExp(r'[\s,;]+'))
+                      .where((e) => e.contains('@')).toSet();
+                  existants.addAll(coches);
+                  emailsCtrl.text = existants.join(', ');
+                  Navigator.pop(ctx);
+                },
+                child: Text('Ajouter (${coches.length})'),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
   void _dialogueEnvoi(String titre, String texte, Map<String, dynamic> annonce) {
+    final emailsCtrl = TextEditingController();
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -1589,8 +1677,31 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
         content: SizedBox(
           width: 550,
           child: SingleChildScrollView(
-            child: SelectableText(texte,
-                style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SelectableText(texte,
+                    style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5)),
+                const SizedBox(height: 16),
+                const Text('DESTINATAIRES EMAIL',
+                    style: TextStyle(color: _C.or, fontSize: 10,
+                        letterSpacing: 2, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 6),
+                TextField(
+                  controller: emailsCtrl,
+                  maxLines: 3,
+                  style: const TextStyle(color: Colors.white, fontSize: 12),
+                  decoration: const InputDecoration(
+                    hintText: 'Emails à la main, séparés par des virgules, inscrits ou non...',
+                    hintStyle: TextStyle(color: Colors.white38, fontSize: 12),
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                _actionBtn(Icons.people, 'Choisir parmi les membres', _C.violet,
+                    () => _choisirMembres(emailsCtrl)),
+              ],
+            ),
           ),
         ),
         actions: [
@@ -1605,6 +1716,26 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: texte));
               _toast('Texte copié ✅ Collez-le dans WhatsApp ou votre email');
+            },
+          ),
+          TextButton.icon(
+            icon: const Icon(Icons.send, size: 16, color: _C.orClair),
+            label: const Text('Envoyer par email',
+                style: TextStyle(color: _C.orClair)),
+            onPressed: () async {
+              final emails = emailsCtrl.text
+                  .split(RegExp(r'[\s,;]+'))
+                  .where((e) => e.contains('@')).toList();
+              if (emails.isEmpty) {
+                _toast('Ajoutez au moins un email, à la main ou parmi les membres',
+                    rouge: true);
+                return;
+              }
+              final uri = Uri.parse('mailto:?bcc=${emails.join(',')}'
+                  '&subject=${Uri.encodeComponent(titre)}'
+                  '&body=${Uri.encodeComponent(texte)}');
+              await launchUrl(uri);
+              _toast('Votre messagerie s\'ouvre avec ${emails.length} destinataire(s) en copie cachée');
             },
           ),
           ElevatedButton.icon(
