@@ -396,7 +396,7 @@ class _Hero extends StatelessWidget {
     final wide = _wide(context);
     return ClipRect(
       child: Stack(children: [
-        const Positioned.fill(
+        Positioned.fill(
           child: DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
