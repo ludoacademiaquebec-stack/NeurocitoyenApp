@@ -1788,10 +1788,10 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
         '$lignes\n\n'
         'Chaque séance se tient dans notre salle virtuelle IANEL. Le lien de votre salle vous sera rappelé avant chaque module.\n\n'
         'Pour participer, deux étapes :\n\n'
-        '1) Si vous n\'avez pas encore de compte : ouvrez https://neurocitoyenapp.africa-neuro-educ.org , allez sur la CARTE DE L\'AFRIQUE et choisissez votre pays, puis inscrivez-vous. IMPORTANT : choisissez bien votre pays sur la carte, même si vous faites partie de la diaspora et vivez hors d\'Afrique, c\'est votre pays d\'appartenance qui compte.\n\n'
+        '1) Si vous n\'avez pas encore de compte : ouvrez https://neurocitoyenapp.africa-neuro-educ.org/carte et choisissez votre pays, soit directement sur la CARTE DE L\'AFRIQUE, soit dans la liste des pays sous la carte, puis inscrivez-vous. IMPORTANT : choisissez bien votre pays, même si vous faites partie de la diaspora et vivez hors d\'Afrique, c\'est votre pays d\'appartenance qui compte.\n\n'
         '2) Une fois votre compte créé (ou si vous en avez déjà un, connectez-vous) : $lien , ouvrez le cursus $cursus et cliquez sur « S\'inscrire » à la ${s['nom_cohorte']}.\n\n'
         'Places limitées à ${s['places_max'] ?? 40}.\n\n'
-        'Ligue Panafricaine des Neurocitoyens — IANEL';
+        'Ligue Panafricaine de la Neurocitoyenneté — IANEL\ninfo@africa-neuro-educ.org\nhttps://neurocitoyenapp.africa-neuro-educ.org';
     _dialogueEnvoi('Inviter · ${s['nom_cohorte']}', texte, {
       'type': 'invitation',
       'session_id': s['id'],
@@ -1810,7 +1810,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
         'Votre séance du Module ${x['numero']} — ${mod['titre'] ?? ''} a lieu ${_dateFr(x['date_seance'])}.\n\n'
         'Entrez dans la salle virtuelle IANEL ici :\n$lien\n\n'
         'Connectez-vous quelques minutes avant l\'heure, avec votre nom complet.\n\n'
-        'Ligue Panafricaine des Neurocitoyens — IANEL';
+        'Ligue Panafricaine de la Neurocitoyenneté — IANEL\ninfo@africa-neuro-educ.org\nhttps://neurocitoyenapp.africa-neuro-educ.org';
     _dialogueEnvoi('Rappeler · Module ${x['numero']}', texte, {
       'type': 'rappel',
       'session_id': s['id'],
