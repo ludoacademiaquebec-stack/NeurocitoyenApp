@@ -1136,7 +1136,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
         _formField('Langue du prof IA (fr, en...)', iaLangueCtrl),
         _formField('Température IA (0 à 1)', iaTempCtrl,
             keyboardType: TextInputType.number),
-        _formField('Ordre d'affichage', ordreCtrl,
+        _formField('Ordre d’affichage', ordreCtrl,
             keyboardType: TextInputType.number),
         _formField('Module actif (oui / non)', actifCtrl),
         _formField('Durée (heures)', dureeCtrl,
