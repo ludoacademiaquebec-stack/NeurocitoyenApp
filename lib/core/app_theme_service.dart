@@ -23,6 +23,7 @@ class AppThemeService {
     'encre':   const Color(0xFF06332E),
     'texte':   const Color(0xFF3E4A45),
     'bleu':    const Color(0xFF0B1B3D),
+    'carte':   const Color(0xFF14201C),
   };
 
   bool _loaded = false;
@@ -43,6 +44,7 @@ class AppThemeService {
   Color get encre   => get('encre');
   Color get texte   => get('texte');
   Color get bleu    => get('bleu');
+  Color get carte   => get('carte');
 
   /// Charge les couleurs depuis Supabase. À appeler une fois au démarrage.
   Future<void> load() async {

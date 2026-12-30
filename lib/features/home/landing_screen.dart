@@ -32,7 +32,8 @@ class _C {
   static Color get orClair => AppThemeService.instance.orClair;
   static Color get emeraude => AppThemeService.instance.vert;
   static Color get emeraude2 => AppThemeService.instance.teal;
-  static Color get bleuLigue => AppThemeService.instance.bleu; // bleu fonce de la Ligue, modifiable dans Apparence
+  static Color get bleuLigue => AppThemeService.instance.bleu;
+  static Color get carte => AppThemeService.instance.carte; // fond de la carte accueil, modifiable dans Apparence // bleu fonce de la Ligue, modifiable dans Apparence
 }
 
 TextStyle _serif(double size,
@@ -511,7 +512,7 @@ class _MapSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _Section(
-      color: _C.ivoire,
+      color: _C.carte,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _Kicker('LES CITÉS', color: _C.orFonce),
         const SizedBox(height: 14),
@@ -532,7 +533,7 @@ class _MapSection extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: _C.ivoire,
+                color: _C.carte,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: _C.ivoire2),
                 boxShadow: const [
