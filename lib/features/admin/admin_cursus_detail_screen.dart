@@ -999,11 +999,11 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
   void _toast(String msg, {bool rouge = false}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      backgroundColor: rouge ? _C.rouge : _C.nuit2,
+      backgroundColor: rouge ? _C.rouge : _C.encre,
       content: Text(msg,
           style: TextStyle(
-              color: rouge ? _C.ivoire : _C.or, fontSize: 12)),
-      duration: const Duration(seconds: 2),
+              color: _C.nuit, fontSize: 13, fontWeight: FontWeight.w600)),
+      duration: const Duration(seconds: 6),
     ));
   }
 
@@ -1742,6 +1742,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
                     });
                 final data = res.data;
                 if (data is Map && data['ok'] == true) {
+                  if (ctx.mounted) Navigator.pop(ctx);
                   _toast('Email envoyé depuis info@africa-neuro-educ.org à ${data['envoyes']} destinataire(s) en copie cachée ✅');
                 } else {
                   _toast('Erreur envoi : ${data is Map ? data['error'] : data}',
