@@ -425,7 +425,7 @@ class _Hero extends StatelessWidget {
                 Text.rich(
                   TextSpan(
                     style: _serif(wide ? 64 : 37, weight: FontWeight.w800, height: 1.06),
-                    children: const [
+                    children: [
                       TextSpan(text: 'Libérons les esprits.\nBâtissons l’économie\n'),
                       TextSpan(text: 'de nos Cités.', style: TextStyle(color: _C.or)),
                     ],
