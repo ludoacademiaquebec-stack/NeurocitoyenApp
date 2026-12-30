@@ -1099,6 +1099,20 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
         text: isNew ? '5' : '${m['ia_nb_questions'] ?? 5}');
     final iaSeuilCtrl = TextEditingController(
         text: isNew ? '70' : '${m['ia_seuil'] ?? 70}');
+    String lignes(dynamic v) =>
+        v is List ? v.map((e) => '$e').join('\n') : '';
+    final objectifsCtrl =
+        TextEditingController(text: isNew ? '' : lignes(m['objectifs']));
+    final iaObjectifsCtrl =
+        TextEditingController(text: isNew ? '' : lignes(m['ia_objectifs']));
+    final iaLangueCtrl = TextEditingController(
+        text: isNew ? 'fr' : '${m['ia_langue'] ?? 'fr'}');
+    final iaTempCtrl = TextEditingController(
+        text: isNew ? '0.7' : '${m['ia_temperature'] ?? 0.7}');
+    final ordreCtrl = TextEditingController(
+        text: isNew ? '${_modules.length + 1}' : '${m['ordre'] ?? m['numero']}');
+    final actifCtrl = TextEditingController(
+        text: isNew || m['actif'] == true ? 'oui' : 'non');
 
     _showFormDialog(
       title: isNew ? 'Nouveau module' : 'Éditer le module',
@@ -1115,6 +1129,16 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
             keyboardType: TextInputType.number),
         _formField('Seuil de validation IA (%)', iaSeuilCtrl,
             keyboardType: TextInputType.number),
+        _formField('Objectifs affichés (un par ligne)', objectifsCtrl,
+            maxLines: 5),
+        _formField('Objectifs du prof IA (un par ligne)', iaObjectifsCtrl,
+            maxLines: 5),
+        _formField('Langue du prof IA (fr, en...)', iaLangueCtrl),
+        _formField('Température IA (0 à 1)', iaTempCtrl,
+            keyboardType: TextInputType.number),
+        _formField('Ordre d'affichage', ordreCtrl,
+            keyboardType: TextInputType.number),
+        _formField('Module actif (oui / non)', actifCtrl),
         _formField('Durée (heures)', dureeCtrl,
             keyboardType: TextInputType.number),
       ],
@@ -1130,9 +1154,18 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
           'ia_prompt_systeme': iaPromptCtrl.text.trim(),
           'ia_nb_questions': int.tryParse(iaNbCtrl.text) ?? 5,
           'ia_seuil': int.tryParse(iaSeuilCtrl.text) ?? 70,
+          'objectifs': objectifsCtrl.text
+              .split('\n').map((e) => e.trim()).where((e) => e.isNotEmpty).toList(),
+          'ia_objectifs': iaObjectifsCtrl.text
+              .split('\n').map((e) => e.trim()).where((e) => e.isNotEmpty).toList(),
+          'ia_langue': iaLangueCtrl.text.trim().isEmpty
+              ? 'fr' : iaLangueCtrl.text.trim(),
+          'ia_temperature':
+              double.tryParse(iaTempCtrl.text.replaceAll(',', '.')) ?? 0.7,
           'duree_heures': double.tryParse(dureeCtrl.text) ?? 20,
-          'ordre': int.tryParse(numCtrl.text) ?? 1,
-          'actif': true,
+          'ordre': int.tryParse(ordreCtrl.text) ??
+              int.tryParse(numCtrl.text) ?? 1,
+          'actif': actifCtrl.text.trim().toLowerCase() != 'non',
         };
         await _save('cursus_modules', m?['id'], data, isNew, 'Module');
       },
