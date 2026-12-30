@@ -218,7 +218,7 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
                   ElevatedButton.icon(
                     onPressed: () async {
                       final uri = Uri.parse(
-                          'https://meet.jit.si/${s['room']}#userInfo.displayName=%22IANEL%22');
+                          'https://framatalk.org/${s['room']}#userInfo.displayName=%22IANEL%22');
                       await launchUrl(uri,
                           mode: LaunchMode.externalApplication);
                     },

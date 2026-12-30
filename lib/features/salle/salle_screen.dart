@@ -67,7 +67,7 @@ class SalleScreen extends StatelessWidget {
                       const SizedBox(height: 20),
                       ElevatedButton(
                         onPressed: () async {
-                          final uri = Uri.parse('https://meet.jit.si/$room');
+                          final uri = Uri.parse('https://framatalk.org/$room');
                           await launchUrl(uri, mode: LaunchMode.externalApplication);
                         },
                         style: ElevatedButton.styleFrom(
@@ -89,7 +89,7 @@ class SalleScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 const Center(
-                  child: Text('Session hébergée gratuitement via Jitsi Meet · Institut IANEL',
+                  child: Text('Session hébergée gratuitement via Framatalk (Jitsi) · Institut IANEL',
                       style: TextStyle(fontSize: 11, color: Color(0xFF9A8D80))),
                 ),
                 Container(height: 3, margin: const EdgeInsets.only(top: 14), color: gold),
