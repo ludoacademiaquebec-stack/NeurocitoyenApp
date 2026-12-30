@@ -221,7 +221,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                   color: color, fontSize: 16, fontWeight: FontWeight.w900)),
           const SizedBox(width: 6),
           Text(label,
-              style: const TextStyle(color: Colors.white70, fontSize: 11)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 11)),
         ],
       ),
     );
@@ -272,8 +272,8 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                       color: _C.teal,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(Icons.school,
-                        color: Colors.white, size: 22),
+                    child: Icon(Icons.school,
+                        color: _C.ivoire, size: 22),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -300,21 +300,21 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                             const SizedBox(width: 6),
                             Text(
                               '${cursusEcole.length} cursus',
-                              style: const TextStyle(
-                                  color: Colors.white54, fontSize: 10),
+                              style: TextStyle(
+                                  color: _C.ivoire.withOpacity(0.54), fontSize: 10),
                             ),
                           ],
                         ),
                         const SizedBox(height: 4),
                         Text('${e['nom']}',
-                            style: const TextStyle(
-                                color: Colors.white,
+                            style: TextStyle(
+                                color: _C.ivoire,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w900)),
                         if (e['sous_titre'] != null)
                           Text('${e['sous_titre']}',
-                              style: const TextStyle(
-                                  color: Colors.white54, fontSize: 11)),
+                              style: TextStyle(
+                                  color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                       ],
                     ),
                   ),
@@ -357,14 +357,14 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('${cu['nom']}',
-                      style: const TextStyle(
-                          color: Colors.white,
+                      style: TextStyle(
+                          color: _C.ivoire,
                           fontSize: 12,
                           fontWeight: FontWeight.w700)),
                   if (cu['sous_titre'] != null)
                     Text('${cu['sous_titre']}',
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 10)),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
                 ],
               ),
             ),
@@ -427,14 +427,14 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                   ),
                   const SizedBox(height: 4),
                   Text('${f['titre']}',
-                      style: const TextStyle(
-                          color: Colors.white,
+                      style: TextStyle(
+                          color: _C.ivoire,
                           fontSize: 13,
                           fontWeight: FontWeight.w700)),
                   if (f['sous_titre'] != null)
                     Text('${f['sous_titre']}',
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 11)),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                 ],
               ),
             ),
@@ -484,8 +484,8 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                   BoxDecoration(color: _C.vert, shape: BoxShape.circle),
               child: Center(
                 child: Text('$numero',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 14,
                         fontWeight: FontWeight.w900)),
               ),
@@ -496,14 +496,14 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('${e['titre']}',
-                      style: const TextStyle(
-                          color: Colors.white,
+                      style: TextStyle(
+                          color: _C.ivoire,
                           fontSize: 13,
                           fontWeight: FontWeight.w700)),
                   if (e['sous_titre'] != null && '${e['sous_titre']}'.isNotEmpty)
                     Text('${e['sous_titre']}',
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 11)),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                   const SizedBox(height: 4),
                   Row(
                     children: [
@@ -579,14 +579,14 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
       decoration: BoxDecoration(
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Row(
         children: [
-          Icon(icon, color: Colors.white38, size: 24),
+          Icon(icon, color: _C.ivoire.withOpacity(0.38), size: 24),
           const SizedBox(width: 12),
           Text(text,
-              style: const TextStyle(color: Colors.white54, fontSize: 13)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13)),
         ],
       ),
     );
@@ -622,13 +622,13 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('${w['titre']}',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 13,
                         fontWeight: FontWeight.w700)),
                 Text('$date · $heure · ${w['formateur'] ?? '—'}',
-                    style: const TextStyle(
-                        color: Colors.white54, fontSize: 10)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
               ],
             ),
           ),
@@ -689,7 +689,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
       backgroundColor: rouge ? _C.rouge : _C.nuit2,
       content: Text(msg,
           style: TextStyle(
-              color: rouge ? Colors.white : _C.or, fontSize: 12)),
+              color: rouge ? _C.ivoire : _C.or, fontSize: 12)),
       duration: const Duration(seconds: 2),
     ));
   }
