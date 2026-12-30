@@ -32,6 +32,7 @@ class _C {
   static Color get orClair => AppThemeService.instance.orClair;
   static Color get emeraude => AppThemeService.instance.vert;
   static Color get emeraude2 => AppThemeService.instance.teal;
+  static const bleuLigue = Color(0xFF0B1B3D); // bleu fonce de la Ligue
 }
 
 TextStyle _serif(double size,
@@ -108,7 +109,7 @@ class _LandingScreenState extends State<LandingScreen> {
                 const Text('🧠', style: TextStyle(fontSize: 32)),
                 const SizedBox(height: 8),
                 Text('Ligue Panafricaine de la Neurocitoyenneté',
-                    style: TextStyle(color: _C.ivoire, fontSize: 13, fontWeight: FontWeight.bold)),
+                    style: TextStyle(color: _C.bleuLigue, fontSize: 13, fontWeight: FontWeight.bold)),
               ],
             ),
           ),
@@ -125,7 +126,7 @@ class _LandingScreenState extends State<LandingScreen> {
             title: Text('BIIC 2027',
                 style: TextStyle(color: _C.or, fontWeight: FontWeight.bold, fontSize: 13)),
             subtitle: Text('Biennale Panafricaine',
-                style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
+                style: TextStyle(color: _C.texte, fontSize: 10)),
             trailing: Icon(Icons.open_in_new, color: _C.or, size: 16),
             onTap: () => _openBiic(context),
           ),
@@ -140,8 +141,8 @@ class _LandingScreenState extends State<LandingScreen> {
 
   Widget _drawerItem(BuildContext context, IconData icon, String label, String route) {
     return ListTile(
-      leading: Icon(icon, color: _C.ivoire.withOpacity(0.70), size: 20),
-      title: Text(label, style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 13)),
+      leading: Icon(icon, color: _C.bleuLigue, size: 20),
+      title: Text(label, style: TextStyle(color: _C.bleuLigue, fontSize: 13, fontWeight: FontWeight.w600)),
       onTap: () {
         Navigator.of(context).pop();
         context.go(route);
@@ -170,7 +171,7 @@ class _LandingScreenState extends State<LandingScreen> {
       backgroundColor: _C.nuit,
       appBar: AppBar(
         backgroundColor: _C.nuit,
-        foregroundColor: _C.ivoire,
+        foregroundColor: _C.bleuLigue,
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
@@ -192,7 +193,7 @@ class _LandingScreenState extends State<LandingScreen> {
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.8,
-                    color: _C.ivoire)),
+                    color: _C.bleuLigue)),
           ),
         ]),
         actions: [
@@ -219,7 +220,7 @@ class _LandingScreenState extends State<LandingScreen> {
             backgroundColor: _C.nuit,
             elevation: 0,
             selectedItemColor: _C.or,
-            unselectedItemColor: _C.ivoire.withOpacity(0.54),
+            unselectedItemColor: _C.bleuLigue.withOpacity(0.65),
             selectedFontSize: 12,
             unselectedFontSize: 12,
             type: BottomNavigationBarType.fixed,
@@ -239,7 +240,6 @@ class _LandingScreenState extends State<LandingScreen> {
       ),
       body: ListView(
         children: [
-          const _Hero(),
           KeyedSubtree(
             key: _mapKey,
             child: _MapSection(
@@ -256,6 +256,7 @@ class _LandingScreenState extends State<LandingScreen> {
               },
             ),
           ),
+          const _Hero(),
           const _ConstatSection(),
           const _DemarcheSection(),
           const _EconomieSection(),
@@ -819,11 +820,7 @@ class _EconomieSection extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [_C.emeraude, _C.emeraude2],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: _C.ivoire2,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 72),
       child: Center(
@@ -833,7 +830,7 @@ class _EconomieSection extends StatelessWidget {
             _Kicker('ÉCONOMIE SOCIALE ET SOLIDAIRE', color: _C.or),
             const SizedBox(height: 14),
             _H2('AFRIKA COOP : l’entreprise collective de la Cité.',
-                color: _C.ivoire),
+                color: _C.bleuLigue),
             const SizedBox(height: 10),
             Text(
               'C’est la coopérative de base de la Ligue.',
@@ -849,7 +846,7 @@ class _EconomieSection extends StatelessWidget {
                 'par leurs membres, portent le leadership économique local, créent de l’emploi et '
                 'font circuler la richesse au sein de la communauté.',
                 style: TextStyle(
-                    color: _C.ivoire.withOpacity(0.86), fontSize: 16.5, height: 1.7),
+                    color: _C.texte, fontSize: 16.5, height: 1.7),
               ),
             ),
             const SizedBox(height: 36),
@@ -878,7 +875,7 @@ class _EconomieSection extends StatelessWidget {
               'Par ricochet, chaque coopérative renforce la Cité qui la porte, '
               'puis le pays tout entier.',
               style: TextStyle(
-                  color: _C.orClair.withOpacity(0.95), fontSize: 15, height: 1.5),
+                  color: _C.orFonce, fontSize: 15, height: 1.5, fontWeight: FontWeight.w600),
             ),
           ]),
         ),
@@ -896,18 +893,18 @@ class _EcoTile extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: _C.ivoire.withOpacity(0.08),
+          color: _C.nuit2,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: _C.ivoire.withOpacity(0.16)),
+          border: Border.all(color: _C.or.withOpacity(0.45)),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Container(width: 36, height: 3, color: _C.or),
           const SizedBox(height: 14),
-          Text(title, style: _serif(18, color: _C.orClair)),
+          Text(title, style: _serif(18, color: _C.bleuLigue)),
           const SizedBox(height: 8),
           Text(text,
               style: TextStyle(
-                  color: _C.ivoire.withOpacity(0.82), fontSize: 14.5, height: 1.55)),
+                  color: _C.texte, fontSize: 14.5, height: 1.55)),
         ]),
       );
 }
