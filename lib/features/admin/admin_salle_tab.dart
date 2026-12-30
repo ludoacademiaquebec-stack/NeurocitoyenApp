@@ -150,7 +150,7 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const Text('Salle virtuelle IANEL',
+        Text('Salle virtuelle IANEL',
             style: TextStyle(
                 color: _C.orClair, fontSize: 20, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),

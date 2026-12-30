@@ -105,7 +105,7 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
                     shape: BoxShape.circle,
                     border: Border.all(color: _C.or, width: 2),
                   ),
-                  child: const Icon(Icons.admin_panel_settings,
+                  child: Icon(Icons.admin_panel_settings,
                       color: _C.or, size: 40),
                 ),
                 const SizedBox(height: 20),
@@ -134,13 +134,13 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.error_outline,
+                        Icon(Icons.error_outline,
                             color: _C.rouge, size: 18),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             _error!,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: _C.rouge, fontSize: 12),
                           ),
                         ),
@@ -158,7 +158,7 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
                   decoration: InputDecoration(
                     labelText: 'Email',
                     labelStyle: const TextStyle(color: Colors.white54),
-                    prefixIcon: const Icon(Icons.email_outlined,
+                    prefixIcon: Icon(Icons.email_outlined,
                         color: _C.or, size: 20),
                     filled: true,
                     fillColor: _C.nuit3,
@@ -188,7 +188,7 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
                   decoration: InputDecoration(
                     labelText: 'Mot de passe',
                     labelStyle: const TextStyle(color: Colors.white54),
-                    prefixIcon: const Icon(Icons.lock_outline,
+                    prefixIcon: Icon(Icons.lock_outline,
                         color: _C.or, size: 20),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -267,7 +267,7 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.security,
+                      Icon(Icons.security,
                           color: _C.orClair, size: 16),
                       const SizedBox(width: 8),
                       const Expanded(

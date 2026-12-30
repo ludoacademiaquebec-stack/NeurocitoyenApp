@@ -127,7 +127,7 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Scaffold(
+      return Scaffold(
         backgroundColor: _C.nuit,
         body: Center(child: CircularProgressIndicator(color: _C.or)),
       );
@@ -145,14 +145,14 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
                 color: _C.or.withOpacity(0.15),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.admin_panel_settings,
+              child: Icon(Icons.admin_panel_settings,
                   color: _C.or, size: 20),
             ),
             const SizedBox(width: 10),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('ADMINISTRATION',
+                Text('ADMINISTRATION',
                     style: TextStyle(
                         fontSize: 11,
                         letterSpacing: 2,
@@ -244,7 +244,7 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.or, Color(0xFF8B6914)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -349,7 +349,7 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('ACTIONS RAPIDES',
+        Text('ACTIONS RAPIDES',
             style: TextStyle(
                 color: _C.or,
                 fontSize: 11,

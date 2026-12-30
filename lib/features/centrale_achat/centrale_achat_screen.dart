@@ -115,7 +115,7 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.or, Color(0xFF8B6914)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -299,7 +299,7 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
             ),
           ),
           Text('$total ND',
-              style: const TextStyle(
+              style: TextStyle(
                   color: _C.or, fontSize: 13, fontWeight: FontWeight.bold)),
         ],
       ),

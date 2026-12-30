@@ -281,7 +281,7 @@ class _CoopScreenState extends State<CoopScreen> {
                 'Ton quartier n\'est pas encore renseigné. Complète ton profil.',
             bouton: OutlinedButton(
               onPressed: () => context.go('/profil'),
-              child: const Text('Compléter mon profil',
+              child: Text('Compléter mon profil',
                   style: TextStyle(color: _C.or)),
             ),
           )
@@ -293,7 +293,7 @@ class _CoopScreenState extends State<CoopScreen> {
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.white12),
             ),
-            child: const Column(
+            child: Column(
               children: [
                 Icon(Icons.search_off, color: Colors.white38, size: 40),
                 SizedBox(height: 10),
@@ -373,7 +373,7 @@ class _CoopScreenState extends State<CoopScreen> {
                   await CoopService.rejoindreProjet(p['id'] as String);
                   if (mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
+                      SnackBar(
                           backgroundColor: _C.vert,
                           content: Text('Tu as rejoint ce projet !')),
                     );
@@ -415,7 +415,7 @@ class _CoopScreenState extends State<CoopScreen> {
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               colors: [_C.or, Color(0xFF8B6914)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -568,7 +568,7 @@ class _CoopScreenState extends State<CoopScreen> {
             ),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
+                SnackBar(
                     backgroundColor: _C.vert,
                     content: Text('Démarrage commercial à venir (Sprint 2)')),
               );
@@ -715,7 +715,7 @@ class _CoopScreenState extends State<CoopScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.or, Color(0xFF8B6914)],
         ),
         borderRadius: BorderRadius.circular(14),

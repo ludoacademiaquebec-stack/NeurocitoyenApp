@@ -82,7 +82,7 @@ class _CertificatsScreenState extends State<CertificatsScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.or, Color(0xFF8B6914)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -174,7 +174,7 @@ class _CertificatsScreenState extends State<CertificatsScreen> {
                         style: _serif(16)),
                     const SizedBox(height: 2),
                     Text(titre,
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: _C.or,
                             fontSize: 11,
                             fontFamily: 'monospace')),
@@ -201,7 +201,7 @@ class _CertificatsScreenState extends State<CertificatsScreen> {
                 onPressed: () {
                   Navigator.of(context).push(MaterialPageRoute(builder: (_) => CertificatDetailScreen(certificat: c)));
                 },
-                child: const Text('Télécharger PDF',
+                child: Text('Télécharger PDF',
                     style: TextStyle(color: _C.or, fontSize: 11)),
               ),
             ],

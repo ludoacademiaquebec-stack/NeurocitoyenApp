@@ -131,7 +131,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.teal, Color(0xFF1A5A4A)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -230,7 +230,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
   Widget _sectionTitle(String text) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         color: _C.or,
         fontSize: 12,
         letterSpacing: 2,
@@ -291,7 +291,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                               ),
                               child: Text(
                                 code,
-                                style: const TextStyle(
+                                style: TextStyle(
                                     color: _C.teal,
                                     fontSize: 10,
                                     fontWeight: FontWeight.w900),
@@ -369,7 +369,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
               ),
             ),
             Text('${cu['prix_fcfa'] ?? 0} F',
-                style: const TextStyle(
+                style: TextStyle(
                     color: _C.orClair,
                     fontSize: 10,
                     fontWeight: FontWeight.bold)),
@@ -420,7 +420,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text('${f['code'] ?? ''}',
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: _C.or,
                             fontSize: 9,
                             fontWeight: FontWeight.w900)),
@@ -442,7 +442,7 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text('${f['prix_fcfa'] ?? 5000} F',
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: _C.orClair,
                         fontSize: 11,
                         fontWeight: FontWeight.bold)),

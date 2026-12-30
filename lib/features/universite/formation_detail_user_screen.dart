@@ -207,7 +207,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.or, Color(0xFF8B6914)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -316,7 +316,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                     color: _C.or, shape: BoxShape.circle),
                 child: const Icon(Icons.workspace_premium,
                     color: Colors.black, size: 20),
@@ -359,7 +359,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
                   color: _C.violet.withOpacity(0.2),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.smart_toy,
+                child: Icon(Icons.smart_toy,
                     color: _C.violet, size: 22),
               ),
               const SizedBox(width: 12),
@@ -461,7 +461,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
               Container(
                 width: 36,
                 height: 36,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                     color: _C.or, shape: BoxShape.circle),
                 child: Center(
                   child: Text('$numero',
@@ -477,7 +477,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Module $numero',
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: _C.or,
                             fontSize: 10,
                             letterSpacing: 1.5,
@@ -495,7 +495,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
                 ),
               ),
               Text('$duree h',
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: _C.orClair,
                       fontSize: 12,
                       fontWeight: FontWeight.bold)),
@@ -705,7 +705,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
                 color: _C.vert.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(4),
               ),
-              child: const Text('REQUIS',
+              child: Text('REQUIS',
                   style: TextStyle(
                       color: _C.vert,
                       fontSize: 9,
@@ -719,7 +719,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
   Widget _sectionTitle(String text) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         color: _C.or,
         fontSize: 12,
         letterSpacing: 2,

@@ -100,7 +100,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.vert, Color(0xFF0F4A2F)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -398,7 +398,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                     Container(
                       width: 28,
                       height: 28,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                           color: _C.or, shape: BoxShape.circle),
                       child: Center(
                         child: Text('${s['numero']}',
@@ -638,7 +638,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(parts[0],
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: _C.rouge,
                         fontSize: 12,
                         fontWeight: FontWeight.w900)),
@@ -673,7 +673,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(parts[0],
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: _C.vert,
                         fontSize: 12,
                         fontWeight: FontWeight.w900)),

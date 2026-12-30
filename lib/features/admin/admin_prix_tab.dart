@@ -86,7 +86,7 @@ class _AdminPrixTabState extends State<AdminPrixTab> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.orClair, _C.or],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -133,7 +133,7 @@ class _AdminPrixTabState extends State<AdminPrixTab> {
   Widget _sectionTitle(String text) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         color: _C.or,
         fontSize: 11,
         letterSpacing: 2,
@@ -169,7 +169,7 @@ class _AdminPrixTabState extends State<AdminPrixTab> {
                 ),
                 child: Text(
                   type.toString().toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: _C.or,
                     fontSize: 9,
                     fontWeight: FontWeight.bold,

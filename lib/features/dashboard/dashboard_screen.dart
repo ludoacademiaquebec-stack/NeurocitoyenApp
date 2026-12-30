@@ -285,7 +285,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('MON CODE DE COOPTATION',
+                          Text('MON CODE DE COOPTATION',
                               style: TextStyle(
                                   color: _C.or,
                                   fontSize: 10,
@@ -636,7 +636,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       padding: const EdgeInsets.only(left: 4, bottom: 12, top: 4),
       child: Text(
         text.toUpperCase(),
-        style: const TextStyle(
+        style: TextStyle(
             color: _C.or, fontSize: 11, letterSpacing: 3, fontWeight: FontWeight.bold),
       ),
     );

@@ -270,7 +270,7 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
                       ),
                       child: Text(
                         '${cu['domaine'] ?? 'Cursus'}',
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: _C.violet,
                             fontSize: 10,
                             fontWeight: FontWeight.w900),
@@ -279,7 +279,7 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
                     const Spacer(),
                     Text(
                       '${cu['prix_fcfa'] ?? 0} FCFA',
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: _C.orClair,
                           fontSize: 11,
                           fontWeight: FontWeight.bold),
@@ -307,10 +307,10 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
                         style: const TextStyle(
                             color: Colors.white54, fontSize: 11)),
                     const SizedBox(width: 12),
-                    const Icon(Icons.arrow_forward,
+                    Icon(Icons.arrow_forward,
                         color: _C.or, size: 12),
                     const SizedBox(width: 4),
-                    const Text('Tape pour détails',
+                    Text('Tape pour détails',
                         style: TextStyle(
                             color: _C.or,
                             fontSize: 10,

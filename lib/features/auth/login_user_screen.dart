@@ -115,12 +115,12 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.error_outline,
+                        Icon(Icons.error_outline,
                             color: _C.rouge, size: 18),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(_error!,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   color: _C.rouge, fontSize: 12)),
                         ),
                       ],
@@ -135,7 +135,7 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
                   decoration: InputDecoration(
                     labelText: 'Email',
                     labelStyle: const TextStyle(color: Colors.white54),
-                    prefixIcon: const Icon(Icons.email_outlined,
+                    prefixIcon: Icon(Icons.email_outlined,
                         color: _C.or, size: 20),
                     filled: true,
                     fillColor: _C.nuit3,
@@ -164,7 +164,7 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
                   decoration: InputDecoration(
                     labelText: 'Mot de passe',
                     labelStyle: const TextStyle(color: Colors.white54),
-                    prefixIcon: const Icon(Icons.lock_outline,
+                    prefixIcon: Icon(Icons.lock_outline,
                         color: _C.or, size: 20),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -219,7 +219,7 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
                 const SizedBox(height: 16),
                 TextButton(
                   onPressed: () => context.go('/inscription?pays=BJ'),
-                  child: const Text(
+                  child: Text(
                     'Pas encore membre ? S\'inscrire →',
                     style: TextStyle(color: _C.orClair, fontSize: 12),
                   ),

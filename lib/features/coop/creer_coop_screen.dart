@@ -275,7 +275,7 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _C.or.withValues(alpha: 0.4)),
       ),
-      child: const Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -317,7 +317,7 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Colors.white12),
       ),
-      child: const Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Règles essentielles',
@@ -342,7 +342,7 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
   Widget _label(String txt) => Padding(
         padding: const EdgeInsets.only(bottom: 6),
         child: Text(txt,
-            style: const TextStyle(
+            style: TextStyle(
                 color: _C.orClair,
                 fontSize: 12,
                 fontWeight: FontWeight.bold)),

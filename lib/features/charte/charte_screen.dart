@@ -114,7 +114,7 @@ class _CharteScreenState extends State<CharteScreen> {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.or, Color(0xFF8B6914)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -245,7 +245,7 @@ class _CharteScreenState extends State<CharteScreen> {
                     SizedBox(
                       width: 30,
                       child: Text(code == '0' ? '—' : code,
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: _C.or, fontSize: 11, fontWeight: FontWeight.bold)),
                     ),
                     Expanded(
@@ -326,7 +326,7 @@ class _CharteScreenState extends State<CharteScreen> {
                       children: [
                         Text(
                           code == '0' ? 'PRÉAMBULE' : 'TITRE $code',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: _C.or,
                             fontSize: 10,
                             letterSpacing: 2,
@@ -400,7 +400,7 @@ class _CharteScreenState extends State<CharteScreen> {
           Row(
             children: [
               Text(numeroAffiche,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: _C.or,
                       fontSize: 11,
                       fontWeight: FontWeight.w900,
@@ -474,7 +474,7 @@ class _CharteScreenState extends State<CharteScreen> {
                         Container(
                           width: 30,
                           height: 30,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                               color: _C.or, shape: BoxShape.circle),
                           child: Center(
                             child: Text(

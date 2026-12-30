@@ -269,7 +269,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 5),
                 child: Row(
                   children: [
-                    const Icon(Icons.chevron_right,
+                    Icon(Icons.chevron_right,
                         color: _C.violet, size: 14),
                     const SizedBox(width: 6),
                     Expanded(
@@ -465,7 +465,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                             fontWeight: FontWeight.w700)),
                     if (forme.isNotEmpty)
                       Text(forme,
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: _C.orClair, fontSize: 11)),
                   ],
                 ),
@@ -499,7 +499,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(f['titre'] as String,
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: _C.or, fontSize: 14, fontWeight: FontWeight.w900)),
                 const SizedBox(height: 4),
                 Text(f['attribution'] as String,
@@ -511,7 +511,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                     Icon(Icons.schedule, color: _C.orClair, size: 12),
                     const SizedBox(width: 4),
                     Text(f['mandat'] as String,
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: _C.orClair, fontSize: 10)),
                     const Spacer(),
                     Text(f['designation'] as String,
@@ -540,7 +540,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 Container(
                   width: 28,
                   height: 28,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                       color: _C.or, shape: BoxShape.circle),
                   child: Center(
                     child: Text('${p['numero']}',
@@ -589,7 +589,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 Container(
                   width: 32,
                   height: 32,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                       color: _C.vert, shape: BoxShape.circle),
                   child: Center(
                     child: Text('${g['numero']}',
@@ -615,7 +615,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                               color: Colors.white70, fontSize: 11)),
                       if (g['fonctions_accessibles'] != null)
                         Text('Fonctions : ${g['fonctions_accessibles']}',
-                            style: const TextStyle(
+                            style: TextStyle(
                                 color: _C.orClair, fontSize: 10)),
                     ],
                   ),
@@ -660,7 +660,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(parts[1],
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: _C.or, fontSize: 10,
                               fontWeight: FontWeight.bold)),
                     ),
@@ -861,7 +861,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 fit: BoxFit.contain,
                 loadingBuilder: (c, child, progress) {
                   if (progress == null) return child;
-                  return const Padding(
+                  return Padding(
                     padding: EdgeInsets.all(40),
                     child: Center(
                       child: CircularProgressIndicator(color: _C.or),
@@ -898,7 +898,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
       child: OutlinedButton.icon(
         onPressed: () => _toast('Téléchargement lancé'),
         icon: Icon(Icons.download, color: _C.violet, size: 16),
-        label: const Text(
+        label: Text(
           'Télécharger l\'organigramme (PNG)',
           style: TextStyle(
             color: _C.violet,
@@ -1371,7 +1371,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // TITRE
-          const Text(
+          Text(
             'LÉGENDE',
             style: TextStyle(
               color: _C.or,
@@ -1418,7 +1418,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           const SizedBox(height: 18),
 
           // SECTION RÉGIONS
-          const Text(
+          Text(
             'RÉGIONS (Union africaine)',
             style: TextStyle(
               color: _C.or,
@@ -1437,7 +1437,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           const SizedBox(height: 18),
 
           // SECTION NIVEAUX
-          const Text(
+          Text(
             'NIVEAUX',
             style: TextStyle(
               color: _C.or,
@@ -1579,7 +1579,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
             width: 16,
             child: Text(
               '$num.',
-              style: const TextStyle(
+              style: TextStyle(
                 color: _C.or,
                 fontSize: 11,
                 fontWeight: FontWeight.w900,
@@ -1707,7 +1707,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                           style: _serif(22, color: Colors.white),
                         ),
                         const SizedBox(height: 2),
-                        const Text(
+                        Text(
                           'Cité des Neurocitoyens',
                           style: TextStyle(
                             color: _C.orClair,
@@ -1778,7 +1778,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'DÉFINITION',
                       style: TextStyle(
                         color: _C.violet,
@@ -1814,7 +1814,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
               const SizedBox(height: 20),
 
               // Déclinaison locale
-              const Text(
+              Text(
                 'INSTANCES LOCALES DE LA CITÉ',
                 style: TextStyle(
                   color: _C.or,
@@ -1859,7 +1859,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.info_outline,
+                    Icon(Icons.info_outline,
                         color: _C.violet, size: 16),
                     const SizedBox(width: 8),
                     Expanded(

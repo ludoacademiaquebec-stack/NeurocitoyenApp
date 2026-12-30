@@ -257,7 +257,7 @@ class _AdminEtapeDetailScreenState extends State<AdminEtapeDetailScreen> {
   Widget _label(String txt) => Padding(
         padding: const EdgeInsets.only(bottom: 6, top: 12),
         child: Text(txt,
-            style: const TextStyle(
+            style: TextStyle(
                 color: _C.orClair,
                 fontSize: 12,
                 fontWeight: FontWeight.bold)),

@@ -274,7 +274,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
   Widget _sectionTitle(String text) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         color: _C.or,
         fontSize: 11,
         letterSpacing: 2,
@@ -379,7 +379,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
                     ),
                     child: Text(
                       'Module ${m['numero']}',
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: _C.or,
                           fontSize: 11,
                           fontWeight: FontWeight.w900),
@@ -388,7 +388,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
                   const Spacer(),
                   Text(
                     '${m['duree_heures'] ?? 0} h',
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: _C.orClair,
                         fontSize: 11,
                         fontWeight: FontWeight.bold),
@@ -607,7 +607,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
                         fontWeight: FontWeight.w700)),
               ),
               Text('${e['type']}',
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: _C.violet,
                       fontSize: 10,
                       fontWeight: FontWeight.w900)),
@@ -1683,7 +1683,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
                 SelectableText(texte,
                     style: const TextStyle(color: Colors.white, fontSize: 13, height: 1.5)),
                 const SizedBox(height: 16),
-                const Text('DESTINATAIRES EMAIL',
+                Text('DESTINATAIRES EMAIL',
                     style: TextStyle(color: _C.or, fontSize: 10,
                         letterSpacing: 2, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 6),
@@ -1711,7 +1711,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
           ),
           TextButton.icon(
             icon: Icon(Icons.copy, size: 16, color: _C.or),
-            label: const Text('Copier (WhatsApp / email)',
+            label: Text('Copier (WhatsApp / email)',
                 style: TextStyle(color: _C.or)),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: texte));
@@ -1720,7 +1720,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
           ),
           TextButton.icon(
             icon: Icon(Icons.send, size: 16, color: _C.orClair),
-            label: const Text('Envoyer par email',
+            label: Text('Envoyer par email',
                 style: TextStyle(color: _C.orClair)),
             onPressed: () async {
               final emails = emailsCtrl.text
@@ -1884,7 +1884,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
                                     (x['lien_jitsi'] ?? '').toString().isEmpty
                                         ? 'Lien Jitsi non renseigné'
                                         : '${x['lien_jitsi']}',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         color: _C.or, fontSize: 11)),
                               ],
                             ),
@@ -2066,7 +2066,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Row(
                           children: [
-                            const Icon(Icons.person,
+                            Icon(Icons.person,
                                 color: _C.or, size: 16),
                             const SizedBox(width: 8),
                             Expanded(

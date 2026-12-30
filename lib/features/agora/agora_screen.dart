@@ -104,7 +104,7 @@ class _AgoraScreenState extends State<AgoraScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.or, Color(0xFF8B6914)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -172,7 +172,7 @@ class _AgoraScreenState extends State<AgoraScreen> {
                   } else {
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
+                        SnackBar(
                           backgroundColor: _C.nuit2,
                           content: Text('Impossible d\'ouvrir le lien',
                               style: TextStyle(color: _C.or)),

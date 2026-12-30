@@ -300,7 +300,7 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
                 ),
                 child: Text(
                   'Art. $numero',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: _C.or,
                     fontSize: 11,
                     fontWeight: FontWeight.w900,
@@ -326,7 +326,7 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
                     color: _C.rouge.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: const Text(
+                  child: Text(
                     'INACTIF',
                     style: TextStyle(
                       color: _C.rouge,

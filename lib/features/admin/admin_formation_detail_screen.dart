@@ -356,7 +356,7 @@ class _AdminFormationDetailScreenState
                     ),
                     child: Text(
                       'Module ${m['numero']}',
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: _C.or,
                           fontSize: 11,
                           fontWeight: FontWeight.w900),
@@ -365,7 +365,7 @@ class _AdminFormationDetailScreenState
                   const Spacer(),
                   Text(
                     '${m['duree_heures'] ?? 0} h',
-                    style: const TextStyle(
+                    style: TextStyle(
                         color: _C.orClair,
                         fontSize: 11,
                         fontWeight: FontWeight.bold),
@@ -518,7 +518,7 @@ class _AdminFormationDetailScreenState
                         color: Colors.white54, fontSize: 10)),
                 if (r['url'] != null && '${r['url']}'.isNotEmpty)
                   Text('${r['url']}',
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: _C.orClair, fontSize: 9),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis),
@@ -599,7 +599,7 @@ class _AdminFormationDetailScreenState
                         fontWeight: FontWeight.w700)),
               ),
               Text('${e['type']}',
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: _C.violet,
                       fontSize: 10,
                       fontWeight: FontWeight.w900)),
@@ -746,7 +746,7 @@ class _AdminFormationDetailScreenState
   Widget _sectionTitle(String text) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         color: _C.or,
         fontSize: 11,
         letterSpacing: 2,

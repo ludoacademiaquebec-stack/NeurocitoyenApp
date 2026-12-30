@@ -419,7 +419,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.violet, Color(0xFF4A2E5C)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -500,7 +500,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
   Widget _sectionTitle(String text) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         color: _C.or,
         fontSize: 12,
         letterSpacing: 2,
@@ -549,7 +549,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
               color: _C.violet.withOpacity(0.2),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.smart_toy,
+            child: Icon(Icons.smart_toy,
                 color: _C.violet, size: 40),
           ),
           const SizedBox(height: 16),
@@ -627,7 +627,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Coach Baobab', style: _serif(14, color: Colors.white)),
-                const Text('En ligne · Réponds à tes questions',
+                Text('En ligne · Réponds à tes questions',
                     style: TextStyle(color: _C.vert, fontSize: 10)),
               ],
             ),
@@ -760,7 +760,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
             ),
             child: Row(
               children: [
-                const SizedBox(
+                SizedBox(
                   width: 12,
                   height: 12,
                   child: CircularProgressIndicator(
@@ -1063,7 +1063,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
               ),
               child: Text(
                 'Seuil de validation : ${_module['ia_seuil'] ?? 85}%',
-                style: const TextStyle(
+                style: TextStyle(
                     color: _C.vert,
                     fontSize: 12,
                     fontWeight: FontWeight.bold),
@@ -1177,14 +1177,14 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
             children: [
               Row(
                 children: [
-                  const Icon(Icons.smart_toy,
+                  Icon(Icons.smart_toy,
                       color: _C.violet, size: 18),
                   const SizedBox(width: 8),
                   Text('Coach Baobab te questionne',
                       style: _serif(13, color: Colors.white)),
                   const Spacer(),
                   Text('${_questionIndex + 1}/${questions.length}',
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: _C.or,
                           fontSize: 14,
                           fontWeight: FontWeight.bold)),
@@ -1244,7 +1244,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                       child: Center(
                         child: Text(
                           optId.toUpperCase(),
-                          style: const TextStyle(
+                          style: TextStyle(
                               color: _C.or,
                               fontSize: 14,
                               fontWeight: FontWeight.w900),
@@ -1335,7 +1335,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                       color: _C.violet.withOpacity(0.2),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.smart_toy,
+                    child: Icon(Icons.smart_toy,
                         color: _C.violet, size: 18),
                   ),
                   const SizedBox(width: 10),
@@ -1420,13 +1420,13 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
         ),
         child: Row(
           children: [
-            const Icon(Icons.check_circle,
+            Icon(Icons.check_circle,
                 color: _C.vert, size: 24),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 'Tu as validé ce module ! Le suivant est déverrouillé.',
-                style: const TextStyle(
+                style: TextStyle(
                     color: _C.vert,
                     fontSize: 13,
                     fontWeight: FontWeight.w600),
@@ -1461,7 +1461,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
           TextButton.icon(
             onPressed: () => setState(() => _currentTab = 2),
             icon: Icon(Icons.quiz, color: _C.or, size: 16),
-            label: const Text('ALLER AU QUIZ',
+            label: Text('ALLER AU QUIZ',
                 style: TextStyle(
                     color: _C.or,
                     fontSize: 12,

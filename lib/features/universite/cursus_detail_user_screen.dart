@@ -309,7 +309,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                     color: _C.vert.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: const Text('INSCRIT',
+                  child: Text('INSCRIT',
                       style: TextStyle(
                           color: _C.vert,
                           fontSize: 10,
@@ -372,7 +372,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                       ),
                     )
                   else if (inscrit)
-                    const Text('Lien à venir',
+                    Text('Lien à venir',
                         style: TextStyle(color: _C.or, fontSize: 11)),
                 ],
               ),
@@ -406,7 +406,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.violet, Color(0xFF4A2E5C)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -503,7 +503,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
   Widget _sectionTitle(String text) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         color: _C.or,
         fontSize: 12,
         letterSpacing: 2,
@@ -665,7 +665,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                     ),
                     child: Text(
                       score != null ? '$score%' : 'VALIDÉ',
-                      style: const TextStyle(
+                      style: TextStyle(
                           color: _C.vert,
                           fontSize: 10,
                           fontWeight: FontWeight.w900),
@@ -679,7 +679,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                       color: _C.or.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(4),
                     ),
-                    child: const Text('EN COURS',
+                    child: Text('EN COURS',
                         style: TextStyle(
                             color: _C.or,
                             fontSize: 10,
@@ -728,7 +728,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.vert, Color(0xFF0F4A2F)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -812,7 +812,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('OK',
+            child: Text('OK',
                 style: TextStyle(color: _C.or)),
           ),
         ],

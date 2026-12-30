@@ -122,7 +122,7 @@ class _LandingScreenState extends State<LandingScreen> {
           const Divider(color: Colors.white12),
           ListTile(
             leading: Icon(Icons.event, color: _C.or),
-            title: const Text('BIIC 2027',
+            title: Text('BIIC 2027',
                 style: TextStyle(color: _C.or, fontWeight: FontWeight.bold, fontSize: 13)),
             subtitle: const Text('Biennale Panafricaine',
                 style: TextStyle(color: Colors.white54, fontSize: 10)),
@@ -454,7 +454,7 @@ class _Hero extends StatelessWidget {
                           height: 5,
                           decoration: BoxDecoration(color: _C.or, shape: BoxShape.circle)),
                     Text(t.toUpperCase(),
-                        style: const TextStyle(
+                        style: TextStyle(
                             color: _C.orClair,
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
@@ -516,7 +516,7 @@ class _MapSection extends StatelessWidget {
         const SizedBox(height: 14),
         _H2('Choisissez votre Cité.', color: _C.encre),
         const SizedBox(height: 12),
-        const Row(children: [
+        Row(children: [
           Icon(Icons.touch_app_outlined, size: 18, color: _C.orFonce),
           SizedBox(width: 8),
           Expanded(
@@ -540,7 +540,7 @@ class _MapSection extends StatelessWidget {
               ),
               child: Column(children: [
                 Row(children: [
-                  const Expanded(
+                  Expanded(
                     child: Text('CARTE DES CITÉS',
                         style: TextStyle(
                             color: _C.orFonce,
@@ -548,7 +548,7 @@ class _MapSection extends StatelessWidget {
                             fontSize: 12,
                             fontWeight: FontWeight.w800)),
                   ),
-                  const Text('Organigramme',
+                  Text('Organigramme',
                       style: TextStyle(
                           color: _C.texte, fontSize: 12.5, fontWeight: FontWeight.w600)),
                   Switch(value: showOrg, activeColor: _C.nuit, onChanged: onOrg),
@@ -686,7 +686,7 @@ class _ConstatSection extends StatelessWidget {
         const SizedBox(height: 40),
         Container(
           padding: const EdgeInsets.fromLTRB(22, 6, 0, 6),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             border: Border(left: BorderSide(color: _C.or, width: 4)),
           ),
           child: Text('Prendre conscience, c’est déjà briser la prison intérieure.',
@@ -747,7 +747,7 @@ class _DemarcheSection extends StatelessWidget {
         const SizedBox(height: 16),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760),
-          child: const Text(
+          child: Text(
             'La Ligue offre à chaque neurocitoyen un chemin de transformation : comprendre '
             'les schémas cognitivo-comportementaux qui freinent l’épanouissement individuel '
             'et le développement collectif, puis bâtir de nouveaux schèmes — intégrité, '
@@ -818,7 +818,7 @@ class _EconomieSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [_C.emeraude, _C.emeraude2],
           begin: Alignment.topLeft,
@@ -835,7 +835,7 @@ class _EconomieSection extends StatelessWidget {
             const _H2('AFRIKA COOP : l’entreprise collective de la Cité.',
                 color: Colors.white),
             const SizedBox(height: 10),
-            const Text(
+            Text(
               'C’est la coopérative de base de la Ligue.',
               style: TextStyle(color: _C.or, fontSize: 19, fontWeight: FontWeight.w700, height: 1.4),
             ),
@@ -1043,7 +1043,7 @@ class _CtaFinal extends StatelessWidget {
         const SizedBox(height: 14),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
-          child: const Text(
+          child: Text(
             'Rejoignez la Ligue, choisissez votre Cité et commencez votre transformation.',
             textAlign: TextAlign.center,
             style: TextStyle(color: _C.texte, fontSize: 16.5, height: 1.6),
@@ -1075,7 +1075,7 @@ class _Footer extends StatelessWidget {
         Text('Ligue Panafricaine de la Neurocitoyenneté',
             textAlign: TextAlign.center, style: _serif(16)),
         const SizedBox(height: 8),
-        const Text('CONSCIENCE · INTÉGRITÉ · AUTONOMIE',
+        Text('CONSCIENCE · INTÉGRITÉ · AUTONOMIE',
             textAlign: TextAlign.center,
             style: TextStyle(
                 color: _C.or, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2.2)),

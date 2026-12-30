@@ -148,7 +148,7 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.or, Color(0xFF8B6914)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -228,7 +228,7 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
   Widget _sectionTitle(String text) {
     return Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         color: _C.or,
         fontSize: 12,
         letterSpacing: 2,
@@ -253,7 +253,7 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
           Expanded(
             child: Text(
               msg,
-              style: const TextStyle(
+              style: TextStyle(
                   color: _C.rouge, fontSize: 12, height: 1.4),
             ),
           ),
@@ -365,7 +365,7 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
                                   color: _C.vert.withOpacity(0.2),
                                   borderRadius: BorderRadius.circular(4),
                                 ),
-                                child: const Text(
+                                child: Text(
                                   'OBLIGATOIRE',
                                   style: TextStyle(
                                       color: _C.vert,

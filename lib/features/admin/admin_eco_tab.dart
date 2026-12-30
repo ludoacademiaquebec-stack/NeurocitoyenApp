@@ -358,7 +358,7 @@ class _AdminEcoTabState extends State<AdminEcoTab>
                     color: _C.rouge.withOpacity(0.2),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: const Text(
+                  child: Text(
                     'INACTIF',
                     style: TextStyle(
                       color: _C.rouge,

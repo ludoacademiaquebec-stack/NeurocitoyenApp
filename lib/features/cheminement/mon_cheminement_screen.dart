@@ -143,7 +143,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [_C.or, Color(0xFF8B6914)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -326,7 +326,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: _C.vert),
                     ),
-                    child: const Text('VALIDÉ',
+                    child: Text('VALIDÉ',
                         style: TextStyle(
                             color: _C.vert,
                             fontSize: 10,
@@ -341,7 +341,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: _C.or),
                     ),
-                    child: const Text('EN COURS',
+                    child: Text('EN COURS',
                         style: TextStyle(
                             color: _C.or,
                             fontSize: 10,
@@ -591,7 +591,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: _C.or.withOpacity(0.4)),
             ),
-            child: const Text(
+            child: Text(
               'Modes de paiement acceptés : MTN MoMo, Moov Money, Celtiis Cash, virement bancaire, espèces.',
               style: TextStyle(color: _C.orClair, fontSize: 11, height: 1.5),
             ),
@@ -637,7 +637,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
           ),
         ),
         Text(montant,
-            style: const TextStyle(
+            style: TextStyle(
                 color: _C.or, fontSize: 14, fontWeight: FontWeight.bold)),
       ],
     );
@@ -707,7 +707,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Colors.white12),
       ),
-      child: const Column(
+      child: Column(
         children: [
           Icon(Icons.info_outline, color: _C.or, size: 24),
           SizedBox(height: 10),
