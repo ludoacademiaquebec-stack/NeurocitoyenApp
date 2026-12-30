@@ -10,6 +10,8 @@ class _C {
   static Color get orClair => AppThemeService.instance.orClair;
   static Color get vert => AppThemeService.instance.vert;
   static Color get rouge => AppThemeService.instance.rouge;
+  static Color get ivoire => AppThemeService.instance.ivoire;
+  static Color get texte => AppThemeService.instance.texte;
 }
 
 TextStyle _serif(double size,
@@ -186,7 +188,7 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: _C.or),
           ),
-          child: const Row(
+          child: Row(
             children: [
               Icon(Icons.info_outline, color: _C.or, size: 20),
               SizedBox(width: 10),
@@ -212,7 +214,7 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
           padding: const EdgeInsets.only(top: 16, bottom: 4),
           child: Text(titre, style: _serif(16, color: _C.orClair)),
         ),
-        Text(desc, style: const TextStyle(color: _C.texte, fontSize: 11)),
+        Text(desc, style: TextStyle(color: _C.texte, fontSize: 11)),
         const SizedBox(height: 10),
         ...items.map((t) => _ColorTile(t: t, hexToColor: _hexToColor, onApply: _updateColor)),
         const SizedBox(height: 8),
@@ -276,7 +278,7 @@ class _ColorTileState extends State<_ColorTile> {
                 Text(nom, style: _serif(14, color: _C.orClair)),
                 if (widget.t['description'] != null)
                   Text('${widget.t['description']}',
-                      style: const TextStyle(color: _C.texte, fontSize: 10)),
+                      style: TextStyle(color: _C.texte, fontSize: 10)),
               ],
             ),
           ),
