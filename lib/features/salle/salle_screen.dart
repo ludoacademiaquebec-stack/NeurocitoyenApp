@@ -23,20 +23,21 @@ class SalleScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(children: [
-                  Container(
-                    width: 52, height: 52,
-                    decoration: BoxDecoration(
-                        color: teal, borderRadius: BorderRadius.circular(14)),
-                    alignment: Alignment.center,
-                    child: const Text('IA',
-                        style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
-                  ),
+                  Image.asset('assets/logo_ianel.png', height: 64),
                   const SizedBox(width: 14),
                   const Expanded(
                     child: Text(
                         'INSTITUT AFRICAIN DE NEURO-ÉDUCATION,\nLUDOPÉDAGOGIE & NEUROCITOYENNETÉ (IANEL)',
                         style: TextStyle(fontSize: 11, letterSpacing: 0.8, color: Color(0xFF6B7A8A), height: 1.4)),
                   ),
+                  const SizedBox(width: 14),
+                  Column(children: [
+                    Image.asset('assets/logo_ligue.jpg', height: 64),
+                    const SizedBox(height: 4),
+                    const Text('LIGUE PANAFRICAINE\nDES NEUROCITOYENS',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 8, letterSpacing: 0.8, color: Color(0xFF6B7A8A), height: 1.3)),
+                  ]),
                 ]),
                 const SizedBox(height: 28),
                 Container(

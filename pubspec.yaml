@@ -34,3 +34,4 @@ flutter:
   assets:
     - assets/geo/africa_50m.json
     - assets/logo_ligue.jpg
+    - assets/logo_ianel.png
