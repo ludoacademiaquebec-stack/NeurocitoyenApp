@@ -8,6 +8,7 @@ import 'admin_formation_detail_screen.dart';
 import 'admin_etape_detail_screen.dart';
 
 class _C {
+  static Color get ivoire => AppThemeService.instance.ivoire;
   static Color get nuit => AppThemeService.instance.nuit;
   static Color get nuit2 => AppThemeService.instance.nuit2;
   static Color get nuit3 => AppThemeService.instance.nuit3;

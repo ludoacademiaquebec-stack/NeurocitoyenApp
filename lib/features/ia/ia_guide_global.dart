@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 class _C {
+  static Color get ivoire => AppThemeService.instance.ivoire;
   static Color get bg => AppThemeService.instance.nuit;
   static Color get surface => AppThemeService.instance.nuit2;
   static Color get field => AppThemeService.instance.nuit2;

@@ -25,7 +25,7 @@ const Map<String, Region> kRegions = {
 };
 
 const Color _gold = Color(0xFFE0A82E);
-const Color _navy = AppThemeService.instance.nuit;
+final Color _navy = AppThemeService.instance.nuit;
 
 /// Un pays : tracé vectoriel déjà projeté (équivalence d'aire de Lambert).
 class CountryShape {

@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 
 import '../../widgets/africa_map.dart';
 import '../../widgets/app_scaffold.dart';
+
+class _C {
+  static Color get ivoire => AppThemeService.instance.ivoire;
+}
 
 /// Écran « Cités » : carte plein écran, filtre par région, organigramme en option,
 /// puis liste des 55 Cités par région.

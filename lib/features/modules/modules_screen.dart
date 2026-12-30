@@ -34,7 +34,7 @@ class _ModulesScreenState extends State<ModulesScreen> {
           bool precedentValide = m.numero==1 || (valides[m.numero-1]??false);
           bool bloque = !precedentValide;
           return Card(
-            color: valide? Colors.green.withOpacity(0.15): bloque? AppThemeService.instance.ivoire.withOpacity(0.03): const AppThemeService.instance.nuit2,
+            color: valide? Colors.green.withOpacity(0.15): bloque? AppThemeService.instance.ivoire.withOpacity(0.03): AppThemeService.instance.nuit2,
             margin: const EdgeInsets.only(bottom:12),
             child: ListTile(
               leading: CircleAvatar(backgroundColor: valide? Colors.green: bloque? AppThemeService.instance.ivoire.withOpacity(0.10): const Color(0xFFE0A82E), child: Text(m.numero.toString(), style: TextStyle(color: valide||bloque? AppThemeService.instance.ivoire: Colors.black, fontWeight: FontWeight.bold))),

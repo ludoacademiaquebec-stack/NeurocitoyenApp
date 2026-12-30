@@ -57,7 +57,7 @@ class _BootstrapError extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        backgroundColor: const AppThemeService.instance.nuit,
+        backgroundColor: AppThemeService.instance.nuit,
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(24),

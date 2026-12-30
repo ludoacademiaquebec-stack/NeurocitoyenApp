@@ -68,7 +68,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
           // Avatar + bienvenue
           Row(children:[
             Stack(children:[
-              CircleAvatar(radius:40, backgroundColor: const AppThemeService.instance.nuit2, backgroundImage: avatarUrl.isNotEmpty? NetworkImage(avatarUrl): null, child: avatarUrl.isEmpty? Text(prenom.isNotEmpty? prenom[0]: 'N', style: TextStyle(color: AppThemeService.instance.ivoire, fontSize:24)): null),
+              CircleAvatar(radius:40, backgroundColor: AppThemeService.instance.nuit2, backgroundImage: avatarUrl.isNotEmpty? NetworkImage(avatarUrl): null, child: avatarUrl.isEmpty? Text(prenom.isNotEmpty? prenom[0]: 'N', style: TextStyle(color: AppThemeService.instance.ivoire, fontSize:24)): null),
               Positioned(bottom:0, right:0, child: InkWell(onTap: () async { var p=await SharedPreferences.getInstance(); setState(()=> avatarUrl='https://i.pravatar.cc/150?u=' + email); await p.setString('avatar_url', avatarUrl); }, child: Container(padding: const EdgeInsets.all(4), decoration: const BoxDecoration(color: Color(0xFFE0A82E), shape: BoxShape.circle), child: const Icon(Icons.camera_alt, size:12, color: Colors.black)))),
             ]),
             const SizedBox(width:16),
@@ -95,7 +95,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
           const SizedBox(height:12),
           Text('Territoire (modifiable si demenagement)', style: TextStyle(color: AppThemeService.instance.ivoire, fontWeight: FontWeight.bold, fontSize:12)),
           const SizedBox(height:8),
-          DropdownButtonFormField<String>(value: paysId, dropdownColor: const AppThemeService.instance.nuit2, style: TextStyle(color: AppThemeService.instance.ivoire, fontSize:12), decoration: InputDecoration(labelText: 'Cite / Pays', labelStyle: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.38), fontSize:10), filled:true, fillColor: AppThemeService.instance.ivoire.withOpacity(0.06), border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none)), items: LigueData.cites.map((c)=> DropdownMenuItem(value: c.id, child: Text(c.flag + ' ' + c.nom, style: const TextStyle(fontSize:11)))).toList(), onChanged: editMode? (v){ setState(()=> paysId=v!); }: null),
+          DropdownButtonFormField<String>(value: paysId, dropdownColor: AppThemeService.instance.nuit2, style: TextStyle(color: AppThemeService.instance.ivoire, fontSize:12), decoration: InputDecoration(labelText: 'Cite / Pays', labelStyle: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.38), fontSize:10), filled:true, fillColor: AppThemeService.instance.ivoire.withOpacity(0.06), border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none)), items: LigueData.cites.map((c)=> DropdownMenuItem(value: c.id, child: Text(c.flag + ' ' + c.nom, style: const TextStyle(fontSize:11)))).toList(), onChanged: editMode? (v){ setState(()=> paysId=v!); }: null),
           const SizedBox(height:8),
           Row(children:[Expanded(child: _field('Commune / Deme', commune, (v)=>commune=v, enabled: editMode)), const SizedBox(width:8), Expanded(child: _field('Quartier / Agora', quartier, (v)=>quartier=v, enabled: editMode))]),
           const SizedBox(height:12),

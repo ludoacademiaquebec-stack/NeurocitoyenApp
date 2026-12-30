@@ -109,4 +109,4 @@ GoRoute(path: '/centrale-achat', builder: (c,s) => const CentraleAchatScreen()),
   ]
 );
 
-class App extends StatelessWidget { const App({super.key}); @override Widget build(BuildContext context)=> MaterialApp.router(routerConfig: router, theme: ThemeData(scaffoldBackgroundColor: const AppThemeService.instance.nuit, useMaterial3: true), debugShowCheckedModeBanner: false); }
+class App extends StatelessWidget { const App({super.key}); @override Widget build(BuildContext context)=> MaterialApp.router(routerConfig: router, theme: ThemeData(scaffoldBackgroundColor: AppThemeService.instance.nuit, useMaterial3: true), debugShowCheckedModeBanner: false); }

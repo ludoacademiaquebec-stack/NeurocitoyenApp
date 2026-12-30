@@ -16,9 +16,9 @@ class _AppScaffoldState extends State<AppScaffold> {
   @override
   Widget build(BuildContext context){
     return Scaffold(
-      backgroundColor: const AppThemeService.instance.nuit,
+      backgroundColor: AppThemeService.instance.nuit,
       appBar: AppBar(
-        backgroundColor: const AppThemeService.instance.nuit,
+        backgroundColor: AppThemeService.instance.nuit,
         title: Text(widget.title, style: const TextStyle(fontSize:13)),
         actions: [
           IconButton(icon: const Icon(Icons.smart_toy, color: Color(0xFFE0A82E)), tooltip: 'IA Guide', onPressed: ()=>context.go('/ia-guide')),
@@ -26,7 +26,7 @@ class _AppScaffoldState extends State<AppScaffold> {
         ],
       ),
       drawer: Drawer(
-        backgroundColor: const AppThemeService.instance.nuit2,
+        backgroundColor: AppThemeService.instance.nuit2,
         child: ListView(children:[
           DrawerHeader(decoration: BoxDecoration(color: AppThemeService.instance.nuit), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children:[const Text('🧠', style: TextStyle(fontSize:30)), const SizedBox(height:8), Text(L10n.t('ligue'), style: TextStyle(color: AppThemeService.instance.ivoire, fontSize:11, fontWeight: FontWeight.bold)) ])),
           _item(context, Icons.home, 'Accueil', '/'),
@@ -63,7 +63,7 @@ class _AppScaffoldState extends State<AppScaffold> {
         ]),
       ),
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: const AppThemeService.instance.nuit2,
+        backgroundColor: AppThemeService.instance.nuit2,
         selectedItemColor: const Color(0xFFE0A82E),
         unselectedItemColor: AppThemeService.instance.ivoire.withOpacity(0.54),
         type: BottomNavigationBarType.fixed,

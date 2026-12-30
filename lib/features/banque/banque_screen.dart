@@ -10,7 +10,7 @@ class BanqueScreen extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children:[
-          Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: const AppThemeService.instance.nuit2, borderRadius: BorderRadius.circular(12)), child: Text('Banque BCN + Comptes - CRUD fonctionnel, donnees dynamiques Supabase, plus en dur. Voir V9 schema.', style: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.70), fontSize:12))),
+          Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: AppThemeService.instance.nuit2, borderRadius: BorderRadius.circular(12)), child: Text('Banque BCN + Comptes - CRUD fonctionnel, donnees dynamiques Supabase, plus en dur. Voir V9 schema.', style: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.70), fontSize:12))),
           const SizedBox(height:12),
           Text('Fonctionnalites implementees dans V9 backend : roles, team, population, RLS, SMS auto', style: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.38), fontSize:10)),
         ]),

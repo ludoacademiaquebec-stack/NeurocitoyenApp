@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class _C {
+  static Color get ivoire => AppThemeService.instance.ivoire;
   static Color get nuit2 => AppThemeService.instance.nuit2;
   static Color get nuit3 => AppThemeService.instance.nuit3;
   static Color get or => AppThemeService.instance.or;

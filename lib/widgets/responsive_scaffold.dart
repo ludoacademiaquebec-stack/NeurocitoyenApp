@@ -10,7 +10,7 @@ class ResponsiveScaffold extends StatelessWidget {
   @override Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true,
-      appBar: AppBar(title: Text(title), backgroundColor: const AppThemeService.instance.nuit),
+      appBar: AppBar(title: Text(title), backgroundColor: AppThemeService.instance.nuit),
       body: SafeArea(bottom: false, child: Padding(padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 80), child: child)),
       bottomNavigationBar: SafeArea(
         child: Container(height: 70 + MediaQuery.of(context).padding.bottom, padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),

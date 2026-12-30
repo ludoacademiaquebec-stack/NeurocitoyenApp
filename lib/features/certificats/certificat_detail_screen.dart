@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -6,6 +7,14 @@ import 'package:printing/printing.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+class _C {
+  static Color get ivoire => AppThemeService.instance.ivoire;
+}
+
+class Pdf_C {
+  static const ivoire = PdfColor.fromInt(0xFF14201C);
+}
 
 class CertificatDetailScreen extends StatefulWidget {
   final Map<String, dynamic> certificat;

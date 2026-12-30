@@ -104,9 +104,9 @@ class _LandingScreenState extends State<LandingScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.end,
-              children: const [
-                Text('🧠', style: TextStyle(fontSize: 32)),
-                SizedBox(height: 8),
+              children: [
+                const Text('🧠', style: TextStyle(fontSize: 32)),
+                const SizedBox(height: 8),
                 Text('Ligue Panafricaine de la Neurocitoyenneté',
                     style: TextStyle(color: _C.ivoire, fontSize: 13, fontWeight: FontWeight.bold)),
               ],
