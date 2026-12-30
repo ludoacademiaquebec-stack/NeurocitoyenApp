@@ -17,12 +17,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -131,7 +131,7 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
           isScrollable: true,
           indicatorColor: _C.or,
           labelColor: _C.or,
-          unselectedLabelColor: Colors.white54,
+          unselectedLabelColor: _C.ivoire.withOpacity(0.54),
           labelStyle: const TextStyle(
               fontSize: 11, fontWeight: FontWeight.bold),
           tabs: [
@@ -206,12 +206,12 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(label,
-                    style: const TextStyle(
-                        color: Colors.white54, fontSize: 10)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
                 const SizedBox(height: 2),
                 Text(value,
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 13,
                         fontWeight: FontWeight.w600)),
               ],
@@ -288,24 +288,24 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
                 ),
                 const SizedBox(height: 8),
                 Text('${cu['nom']}',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 15,
                         fontWeight: FontWeight.w700)),
                 if (cu['sous_titre'] != null &&
                     '${cu['sous_titre']}'.isNotEmpty)
                   Text('${cu['sous_titre']}',
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 11)),
+                      style: TextStyle(
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    const Icon(Icons.schedule,
-                        color: Colors.white38, size: 12),
+                    Icon(Icons.schedule,
+                        color: _C.ivoire.withOpacity(0.38), size: 12),
                     const SizedBox(width: 4),
                     Text('${cu['duree_semaines'] ?? 0} sem.',
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 11)),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                     const SizedBox(width: 12),
                     Icon(Icons.arrow_forward,
                         color: _C.or, size: 12),
@@ -336,11 +336,11 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
             () => _editRessource(null)),
         const SizedBox(height: 12),
         if (_ressources.isEmpty)
-          const Center(
+          Center(
             child: Padding(
               padding: EdgeInsets.all(40),
               child: Text('Aucune ressource',
-                  style: TextStyle(color: Colors.white54, fontSize: 13)),
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13)),
             ),
           )
         else
@@ -388,13 +388,13 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('${r['titre']}',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 13,
                         fontWeight: FontWeight.w700)),
                 Text('$type',
-                    style: const TextStyle(
-                        color: Colors.white54, fontSize: 10)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
               ],
             ),
           ),
@@ -427,11 +427,11 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
             () => _editCondition(null)),
         const SizedBox(height: 12),
         if (_conditions.isEmpty)
-          const Center(
+          Center(
             child: Padding(
               padding: EdgeInsets.all(40),
               child: Text('Aucune condition',
-                  style: TextStyle(color: Colors.white54, fontSize: 13)),
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13)),
             ),
           )
         else
@@ -447,13 +447,13 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
       decoration: BoxDecoration(
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Row(
         children: [
           Icon(
             c['obligatoire'] == true ? Icons.check_circle : Icons.info,
-            color: c['obligatoire'] == true ? _C.vert : Colors.white54,
+            color: c['obligatoire'] == true ? _C.vert : _C.ivoire.withOpacity(0.54),
             size: 18,
           ),
           const SizedBox(width: 10),
@@ -462,14 +462,14 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('${c['titre']}',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 13,
                         fontWeight: FontWeight.w700)),
                 if (c['description'] != null)
                   Text('${c['description']}',
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 11)),
+                      style: TextStyle(
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
               ],
             ),
           ),
@@ -536,7 +536,7 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
         backgroundColor: _C.nuit2,
         titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
         contentPadding: const EdgeInsets.all(20),
-        title: Text(title, style: _serif(16, color: Colors.white)),
+        title: Text(title, style: _serif(16, color: _C.ivoire)),
         content: SizedBox(
           width: 550,
           child: SingleChildScrollView(
@@ -550,8 +550,8 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Annuler',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -582,14 +582,14 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
-              style: const TextStyle(
-                  color: Colors.white54, fontSize: 11)),
+              style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
           const SizedBox(height: 6),
           TextField(
             controller: ctrl,
             keyboardType: keyboardType,
             maxLines: maxLines,
-            style: const TextStyle(color: Colors.white, fontSize: 13),
+            style: TextStyle(color: _C.ivoire, fontSize: 13),
             decoration: InputDecoration(
               filled: true,
               fillColor: _C.nuit3,
@@ -618,13 +618,13 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
-              style: const TextStyle(
-                  color: Colors.white54, fontSize: 11)),
+              style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
           const SizedBox(height: 6),
           DropdownButtonFormField<String>(
             value: value,
             dropdownColor: _C.nuit3,
-            style: const TextStyle(color: Colors.white, fontSize: 13),
+            style: TextStyle(color: _C.ivoire, fontSize: 13),
             decoration: InputDecoration(
               filled: true,
               fillColor: _C.nuit3,
@@ -672,16 +672,16 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
       builder: (ctx) => AlertDialog(
         backgroundColor: _C.nuit2,
         title: Text('Supprimer ce $label ?',
-            style: _serif(16, color: Colors.white)),
-        content: const Text(
+            style: _serif(16, color: _C.ivoire)),
+        content: Text(
           'Cette action est IRRÉVERSIBLE.',
-          style: TextStyle(color: Colors.white70, fontSize: 13),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Annuler',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -697,7 +697,7 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: _C.rouge,
-              foregroundColor: Colors.white,
+              foregroundColor: _C.ivoire,
             ),
             child: const Text('Supprimer'),
           ),
@@ -732,7 +732,7 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
       backgroundColor: rouge ? _C.rouge : _C.nuit2,
       content: Text(msg,
           style: TextStyle(
-              color: rouge ? Colors.white : _C.or, fontSize: 12)),
+              color: rouge ? _C.ivoire : _C.or, fontSize: 12)),
       duration: const Duration(seconds: 2),
     ));
   }
@@ -852,7 +852,7 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
           titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
           contentPadding: const EdgeInsets.all(20),
           title: Text(isNew ? 'Nouvelle ressource' : 'Éditer la ressource',
-              style: _serif(16, color: Colors.white)),
+              style: _serif(16, color: _C.ivoire)),
           content: SizedBox(
             width: 550,
             child: SingleChildScrollView(
@@ -881,8 +881,8 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Annuler',
-                  style: TextStyle(color: Colors.white54)),
+              child: Text('Annuler',
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
             ),
             ElevatedButton(
               onPressed: () async {
@@ -938,7 +938,7 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
           titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
           contentPadding: const EdgeInsets.all(20),
           title: Text(isNew ? 'Nouvelle condition' : 'Éditer la condition',
-              style: _serif(16, color: Colors.white)),
+              style: _serif(16, color: _C.ivoire)),
           content: SizedBox(
             width: 500,
             child: SingleChildScrollView(
@@ -965,9 +965,9 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
                   _formField('Valeur', valeurCtrl),
                   Row(
                     children: [
-                      const Text('Obligatoire',
+                      Text('Obligatoire',
                           style: TextStyle(
-                              color: Colors.white70, fontSize: 13)),
+                              color: _C.ivoire.withOpacity(0.70), fontSize: 13)),
                       const Spacer(),
                       Switch(
                         value: obligatoire,
@@ -983,8 +983,8 @@ class _AdminEcoleDetailScreenState extends State<AdminEcoleDetailScreen>
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Annuler',
-                  style: TextStyle(color: Colors.white54)),
+              child: Text('Annuler',
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
             ),
             ElevatedButton(
               onPressed: () async {

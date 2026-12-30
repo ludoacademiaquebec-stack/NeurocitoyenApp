@@ -24,14 +24,14 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white,
+    {Color? color,
     FontWeight weight = FontWeight.w700,
     double? height}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
     height: height,
   );
@@ -151,20 +151,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text('${a['titre']}',
-                            style: _serif(15, color: Colors.white)),
+                            style: _serif(15, color: _C.ivoire)),
                       ),
                     ]),
                     const SizedBox(height: 8),
                     Text('${a['message']}',
-                        style: const TextStyle(
-                            color: Colors.white70, fontSize: 12, height: 1.5)),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5)),
                     if ('${a['lien'] ?? ''}'.isNotEmpty) ...[
                       const SizedBox(height: 12),
                       ElevatedButton.icon(
                         icon: Icon(rappel ? Icons.video_call : Icons.school, size: 16),
                         label: Text(rappel ? 'Entrer dans la salle' : 'Voir le cursus et s\'inscrire'),
                         style: ElevatedButton.styleFrom(
-                            backgroundColor: _C.vert, foregroundColor: Colors.white),
+                            backgroundColor: _C.vert, foregroundColor: _C.ivoire),
                         onPressed: () {
                           final uri = Uri.tryParse('${a['lien']}');
                           if (uri == null) return;
@@ -248,11 +248,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Bienvenue, $nom',
-                            style: _serif(22, color: Colors.white)),
+                            style: _serif(22, color: _C.ivoire)),
                         const SizedBox(height: 4),
                         Text('$grade · $citeAppartenance',
-                            style: const TextStyle(
-                                color: Colors.white60, fontSize: 12)),
+                            style: TextStyle(
+                                color: _C.ivoire.withOpacity(0.60), fontSize: 12)),
                       ],
                     ),
                   ),
@@ -271,13 +271,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: _C.ivoire,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: QrImageView(
                         data: codeParrain,
                         size: 80,
-                        backgroundColor: Colors.white,
+                        backgroundColor: _C.ivoire,
                       ),
                     ),
                     const SizedBox(width: 16),
@@ -293,11 +293,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   fontWeight: FontWeight.bold)),
                           const SizedBox(height: 4),
                           Text(codeParrain,
-                              style: _serif(20, color: Colors.white)),
+                              style: _serif(20, color: _C.ivoire)),
                           const SizedBox(height: 8),
                           Text('${filleuls.length} filleul(s) coopté(s)',
-                              style: const TextStyle(
-                                  color: Colors.white60, fontSize: 11)),
+                              style: TextStyle(
+                                  color: _C.ivoire.withOpacity(0.60), fontSize: 11)),
                         ],
                       ),
                     ),
@@ -332,13 +332,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.route, color: Colors.white, size: 24),
+              Icon(Icons.route, color: _C.ivoire, size: 24),
               const SizedBox(width: 10),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'MON CHEMINEMENT NEUROCITOYEN',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: _C.ivoire,
                     fontSize: 12,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 1.5,
@@ -348,9 +348,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ],
           ),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             '7 étapes vers la transformation. De la conscience de soi à l\'autonomie économique.',
-            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.4),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.4),
           ),
           const SizedBox(height: 14),
           SizedBox(
@@ -358,7 +358,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: ElevatedButton(
               onPressed: () => context.go('/mon-cheminement'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
+                backgroundColor: _C.ivoire,
                 foregroundColor: const Color(0xFF1D7A52),
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
@@ -418,15 +418,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             etape1Validee
                                 ? 'Étape $etapeEnCours sur 7'
                                 : 'Commence ton parcours',
-                            style: _serif(20, color: Colors.white),
+                            style: _serif(20, color: _C.ivoire),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             etape1Validee
                                 ? 'Université Baobab — progression $pct%'
                                 : 'L\'Université Baobab t\'attend',
-                            style: const TextStyle(
-                                color: Colors.white70, fontSize: 12),
+                            style: TextStyle(
+                                color: _C.ivoire.withOpacity(0.70), fontSize: 12),
                           ),
                         ],
                       ),
@@ -439,7 +439,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   child: LinearProgressIndicator(
                     value: etapesValidees / 7,
                     minHeight: 8,
-                    backgroundColor: Colors.white10,
+                    backgroundColor: _C.ivoire.withOpacity(0.10),
                     valueColor: AlwaysStoppedAnimation(_C.or),
                   ),
                 ),
@@ -660,12 +660,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
           decoration: BoxDecoration(
             color: highlight
                 ? _C.or.withOpacity(0.12)
-                : Colors.white.withOpacity(0.04),
+                : _C.ivoire.withOpacity(0.04),
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: highlight
                   ? _C.or.withOpacity(0.6)
-                  : Colors.white12,
+                  : _C.ivoire.withOpacity(0.12),
               width: highlight ? 1.5 : 1,
             ),
           ),
@@ -680,7 +680,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
                 child: Icon(
                   locked ? Icons.lock : icon,
-                  color: locked ? Colors.white38 : _C.or,
+                  color: locked ? _C.ivoire.withOpacity(0.38) : _C.or,
                   size: 22,
                 ),
               ),
@@ -692,7 +692,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     Text(
                       title,
                       style: TextStyle(
-                        color: locked ? Colors.white54 : Colors.white,
+                        color: locked ? _C.ivoire.withOpacity(0.54) : _C.ivoire,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
@@ -700,15 +700,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     const SizedBox(height: 3),
                     Text(
                       subtitle,
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 11),
+                      style: TextStyle(
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                     ),
                   ],
                 ),
               ),
               Icon(
                 Icons.chevron_right,
-                color: locked ? Colors.white24 : _C.or,
+                color: locked ? _C.ivoire.withOpacity(0.24) : _C.or,
               ),
             ],
           ),
@@ -722,10 +722,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
       width: double.infinity,
       color: _C.nuit2,
       padding: const EdgeInsets.symmetric(vertical: 24),
-      child: const Text(
+      child: Text(
         'Ligue Panafricaine de la Neurocitoyenneté · Conscience · Intégrité · Autonomie',
         textAlign: TextAlign.center,
-        style: TextStyle(color: Colors.white54, fontSize: 11),
+        style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11),
       ),
     );
   }

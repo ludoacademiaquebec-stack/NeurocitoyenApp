@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../core/app_theme_service.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
@@ -24,7 +25,7 @@ const Map<String, Region> kRegions = {
 };
 
 const Color _gold = Color(0xFFE0A82E);
-const Color _navy = Color(0xFF0B2B2F);
+const Color _navy = AppThemeService.instance.nuit;
 
 /// Un pays : tracé vectoriel déjà projeté (équivalence d'aire de Lambert).
 class CountryShape {
@@ -327,7 +328,7 @@ class _MapButton extends StatelessWidget {
   Widget build(BuildContext context) => Tooltip(
         message: tooltip,
         child: Material(
-          color: Colors.white,
+          color: AppThemeService.instance.ivoire,
           elevation: 2,
           shadowColor: Colors.black26,
           borderRadius: BorderRadius.circular(10),
@@ -359,8 +360,8 @@ class _HoverLabel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(country.name,
-              style: const TextStyle(
-                  color: Colors.white, fontSize: 13, fontWeight: FontWeight.w800)),
+              style: TextStyle(
+                  color: AppThemeService.instance.ivoire, fontSize: 13, fontWeight: FontWeight.w800)),
           Text(region.name,
               style: const TextStyle(color: Color(0xFFF0BD4A), fontSize: 11)),
         ],
@@ -398,7 +399,7 @@ class _MapPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.0
       ..strokeJoin = StrokeJoin.round
-      ..color = Colors.white;
+      ..color = AppThemeService.instance.ivoire;
 
     // Pays
     for (final c in geo.countries) {
@@ -408,7 +409,7 @@ class _MapPainter extends CustomPainter {
       final isHover = c.id == hover && !dim;
       var col = base.withOpacity(isSel ? 1.0 : (dim ? 0.14 : 0.86));
       if (isHover && !isSel) {
-        col = Color.lerp(base, Colors.white, 0.22)!.withOpacity(0.95);
+        col = Color.lerp(base, AppThemeService.instance.ivoire, 0.22)!.withOpacity(0.95);
       }
       fill.color = col;
       canvas.drawPath(c.path, fill);
@@ -476,7 +477,7 @@ class _MapPainter extends CustomPainter {
       final dotRing = Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1
-        ..color = Colors.white;
+        ..color = AppThemeService.instance.ivoire;
       for (final c in geo.countries) {
         if (region != null && c.region != region) continue;
         dot.color = kRegions[c.region]!.color;
@@ -492,9 +493,9 @@ class _MapPainter extends CustomPainter {
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2
-            ..color = Colors.white,
+            ..color = AppThemeService.instance.ivoire,
         );
-        _text(canvas, 'OLA', a, 9, Colors.white, FontWeight.w800);
+        _text(canvas, 'OLA', a, 9, AppThemeService.instance.ivoire, FontWeight.w800);
       });
       _star(canvas, geo.mansa, 24, 10);
       _text(canvas, 'MANSA', geo.mansa + const Offset(0, 40), 12, _gold, FontWeight.w800,
@@ -564,7 +565,7 @@ class _MapPainter extends CustomPainter {
               ..style = PaintingStyle.stroke
               ..strokeWidth = fontSize * 0.28
               ..strokeJoin = StrokeJoin.round
-              ..color = Colors.white.withOpacity(0.92),
+              ..color = AppThemeService.instance.ivoire.withOpacity(0.92),
           ),
         ),
         textDirection: TextDirection.ltr,
@@ -597,7 +598,7 @@ void showCountrySheet(BuildContext context, CountryShape c) {
     fontFamily: 'Georgia',
     fontFamilyFallback: ['Times New Roman', 'serif'],
     fontSize: 28,
-    color: Colors.white,
+    color: AppThemeService.instance.ivoire,
     fontWeight: FontWeight.w700,
   );
   Widget pill(String text, Color color) => Container(
@@ -608,8 +609,8 @@ void showCountrySheet(BuildContext context, CountryShape c) {
           border: Border.all(color: color),
         ),
         child: Text(text,
-            style: const TextStyle(
-                color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
+            style: TextStyle(
+                color: AppThemeService.instance.ivoire, fontSize: 12, fontWeight: FontWeight.w600)),
       );
   showModalBottomSheet<void>(
     context: context,
@@ -632,7 +633,7 @@ void showCountrySheet(BuildContext context, CountryShape c) {
               height: 4,
               margin: const EdgeInsets.only(bottom: 18),
               decoration: BoxDecoration(
-                color: Colors.white24,
+                color: AppThemeService.instance.ivoire.withOpacity(0.24),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -644,12 +645,12 @@ void showCountrySheet(BuildContext context, CountryShape c) {
           const SizedBox(height: 16),
           Wrap(spacing: 8, runSpacing: 8, children: [
             pill(region.name, region.color),
-            pill(pilot ? 'Cité pilote' : 'Cité à constituer', pilot ? _gold : Colors.white38),
+            pill(pilot ? 'Cité pilote' : 'Cité à constituer', pilot ? _gold : AppThemeService.instance.ivoire.withOpacity(0.38)),
           ]),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             'Dirigeant de la Cité : le Mwalimu, élu par le Forum de la Cité. Région : un Ola. Ligue : le Mansa.',
-            style: TextStyle(color: Colors.white70, height: 1.5),
+            style: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.70), height: 1.5),
           ),
           const SizedBox(height: 22),
           SizedBox(

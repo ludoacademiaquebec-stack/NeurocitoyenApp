@@ -15,12 +15,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -112,12 +112,12 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
 
                 // Titre
                 Text('Administration',
-                    style: _serif(26, color: Colors.white)),
+                    style: _serif(26, color: _C.ivoire)),
                 const SizedBox(height: 6),
-                const Text(
+                Text(
                   'Accès réservé aux Super Admins de la Ligue',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white54, fontSize: 12),
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 12),
                 ),
 
                 const SizedBox(height: 32),
@@ -154,21 +154,21 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
                   enabled: !_loading,
-                  style: const TextStyle(color: Colors.white),
+                  style: TextStyle(color: _C.ivoire),
                   decoration: InputDecoration(
                     labelText: 'Email',
-                    labelStyle: const TextStyle(color: Colors.white54),
+                    labelStyle: TextStyle(color: _C.ivoire.withOpacity(0.54)),
                     prefixIcon: Icon(Icons.email_outlined,
                         color: _C.or, size: 20),
                     filled: true,
                     fillColor: _C.nuit3,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Colors.white12),
+                      borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Colors.white12),
+                      borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -184,10 +184,10 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
                   obscureText: _obscure,
                   enabled: !_loading,
                   onSubmitted: (_) => _login(),
-                  style: const TextStyle(color: Colors.white),
+                  style: TextStyle(color: _C.ivoire),
                   decoration: InputDecoration(
                     labelText: 'Mot de passe',
-                    labelStyle: const TextStyle(color: Colors.white54),
+                    labelStyle: TextStyle(color: _C.ivoire.withOpacity(0.54)),
                     prefixIcon: Icon(Icons.lock_outline,
                         color: _C.or, size: 20),
                     suffixIcon: IconButton(
@@ -195,7 +195,7 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
                         _obscure
                             ? Icons.visibility_off
                             : Icons.visibility,
-                        color: Colors.white54,
+                        color: _C.ivoire.withOpacity(0.54),
                         size: 20,
                       ),
                       onPressed: () => setState(() => _obscure = !_obscure),
@@ -204,11 +204,11 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
                     fillColor: _C.nuit3,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Colors.white12),
+                      borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Colors.white12),
+                      borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -249,9 +249,9 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
                 // Retour accueil
                 TextButton(
                   onPressed: () => context.go('/'),
-                  child: const Text(
+                  child: Text(
                     '← Retour à l\'accueil',
-                    style: TextStyle(color: Colors.white54, fontSize: 12),
+                    style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 12),
                   ),
                 ),
 
@@ -263,18 +263,18 @@ class _LoginAdminScreenState extends State<LoginAdminScreen> {
                   decoration: BoxDecoration(
                     color: _C.nuit2,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: Colors.white12),
+                    border: Border.all(color: _C.ivoire.withOpacity(0.12)),
                   ),
                   child: Row(
                     children: [
                       Icon(Icons.security,
                           color: _C.orClair, size: 16),
                       const SizedBox(width: 8),
-                      const Expanded(
+                      Expanded(
                         child: Text(
                           'Connexion sécurisée par Supabase Auth. Toutes les actions sont enregistrées.',
                           style: TextStyle(
-                              color: Colors.white54,
+                              color: _C.ivoire.withOpacity(0.54),
                               fontSize: 10,
                               height: 1.4),
                         ),

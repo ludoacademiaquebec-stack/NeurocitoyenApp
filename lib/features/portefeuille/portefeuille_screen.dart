@@ -13,12 +13,12 @@ class _C {
   static Color get orClair => AppThemeService.instance.orClair;
 }
 
-TextStyle _serif(double size, {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+TextStyle _serif(double size, {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -183,7 +183,7 @@ class _PortefeuilleScreenState extends State<PortefeuilleScreen> {
           children: [
             Icon(icon, color: _C.or, size: 24),
             const SizedBox(height: 6),
-            Text(label, style: const TextStyle(color: Colors.white, fontSize: 11)),
+            Text(label, style: TextStyle(color: _C.ivoire, fontSize: 11)),
           ],
         ),
       ),
@@ -206,17 +206,17 @@ class _PortefeuilleScreenState extends State<PortefeuilleScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
-      child: const Column(
+      child: Column(
         children: [
-          Icon(Icons.receipt_long, color: Colors.white38, size: 40),
+          Icon(Icons.receipt_long, color: _C.ivoire.withOpacity(0.38), size: 40),
           SizedBox(height: 10),
           Text('Aucune transaction pour l\'instant',
-              style: TextStyle(color: Colors.white54, fontSize: 13)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13)),
           SizedBox(height: 4),
           Text('Tes gains apparaîtront ici',
-              style: TextStyle(color: Colors.white38, fontSize: 11)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 11)),
         ],
       ),
     );
@@ -232,7 +232,7 @@ class _PortefeuilleScreenState extends State<PortefeuilleScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white10),
+        border: Border.all(color: _C.ivoire.withOpacity(0.10)),
       ),
       child: Row(
         children: [
@@ -255,11 +255,11 @@ class _PortefeuilleScreenState extends State<PortefeuilleScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(tx['description'] ?? 'Transaction',
-                    style: const TextStyle(color: Colors.white, fontSize: 13)),
+                    style: TextStyle(color: _C.ivoire, fontSize: 13)),
                 const SizedBox(height: 2),
                 Text(
                   date.length >= 10 ? date.substring(0, 10) : date,
-                  style: const TextStyle(color: Colors.white38, fontSize: 10),
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 10),
                 ),
               ],
             ),

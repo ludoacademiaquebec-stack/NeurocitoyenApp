@@ -35,7 +35,7 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white,
+    {Color? color,
     FontWeight weight = FontWeight.w700,
     double? height,
     double? spacing}) {
@@ -43,7 +43,7 @@ TextStyle _serif(double size,
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
     height: height,
     letterSpacing: spacing,
@@ -108,7 +108,7 @@ class _LandingScreenState extends State<LandingScreen> {
                 Text('🧠', style: TextStyle(fontSize: 32)),
                 SizedBox(height: 8),
                 Text('Ligue Panafricaine de la Neurocitoyenneté',
-                    style: TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
+                    style: TextStyle(color: _C.ivoire, fontSize: 13, fontWeight: FontWeight.bold)),
               ],
             ),
           ),
@@ -119,17 +119,17 @@ class _LandingScreenState extends State<LandingScreen> {
           _drawerItem(context, Icons.description, 'Charte', '/charte'),
           _drawerItem(context, Icons.attach_money, 'Modèle économique', '/modele-eco'),
           _drawerItem(context, Icons.account_balance, 'Institutions', '/institutions'),
-          const Divider(color: Colors.white12),
+          Divider(color: _C.ivoire.withOpacity(0.12)),
           ListTile(
             leading: Icon(Icons.event, color: _C.or),
             title: Text('BIIC 2027',
                 style: TextStyle(color: _C.or, fontWeight: FontWeight.bold, fontSize: 13)),
-            subtitle: const Text('Biennale Panafricaine',
-                style: TextStyle(color: Colors.white54, fontSize: 10)),
+            subtitle: Text('Biennale Panafricaine',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
             trailing: Icon(Icons.open_in_new, color: _C.or, size: 16),
             onTap: () => _openBiic(context),
           ),
-          const Divider(color: Colors.white12),
+          Divider(color: _C.ivoire.withOpacity(0.12)),
           _drawerItem(context, Icons.login, 'Se connecter', '/connexion'),
           _drawerItem(context, Icons.person, 'Profil', '/profil'),
           _drawerItem(context, Icons.smart_toy, 'IA Guide', '/ia-guide'),
@@ -140,8 +140,8 @@ class _LandingScreenState extends State<LandingScreen> {
 
   Widget _drawerItem(BuildContext context, IconData icon, String label, String route) {
     return ListTile(
-      leading: Icon(icon, color: Colors.white70, size: 20),
-      title: Text(label, style: const TextStyle(color: Colors.white70, fontSize: 13)),
+      leading: Icon(icon, color: _C.ivoire.withOpacity(0.70), size: 20),
+      title: Text(label, style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 13)),
       onTap: () {
         Navigator.of(context).pop();
         context.go(route);
@@ -170,7 +170,7 @@ class _LandingScreenState extends State<LandingScreen> {
       backgroundColor: _C.nuit,
       appBar: AppBar(
         backgroundColor: _C.nuit,
-        foregroundColor: Colors.white,
+        foregroundColor: _C.ivoire,
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
@@ -179,7 +179,7 @@ class _LandingScreenState extends State<LandingScreen> {
           Container(
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
-                color: Colors.white, borderRadius: BorderRadius.circular(8)),
+                color: _C.ivoire, borderRadius: BorderRadius.circular(8)),
             child: Image.asset('assets/logo_ligue.jpg',
                 width: 26, height: 26, fit: BoxFit.contain),
           ),
@@ -188,11 +188,11 @@ class _LandingScreenState extends State<LandingScreen> {
             child: Text(L10n.t('ligue'),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.8,
-                    color: Colors.white)),
+                    color: _C.ivoire)),
           ),
         ]),
         actions: [
@@ -219,7 +219,7 @@ class _LandingScreenState extends State<LandingScreen> {
             backgroundColor: _C.nuit,
             elevation: 0,
             selectedItemColor: _C.or,
-            unselectedItemColor: Colors.white54,
+            unselectedItemColor: _C.ivoire.withOpacity(0.54),
             selectedFontSize: 12,
             unselectedFontSize: 12,
             type: BottomNavigationBarType.fixed,
@@ -348,12 +348,12 @@ class _Btn extends StatelessWidget {
         break;
       case _BtnKind.navy:
         bg = _C.nuit;
-        fg = Colors.white;
+        fg = _C.ivoire;
         break;
       case _BtnKind.outlineLight:
         bg = Colors.transparent;
-        fg = Colors.white;
-        side = const BorderSide(color: Colors.white54, width: 1.5);
+        fg = _C.ivoire;
+        side = BorderSide(color: _C.ivoire.withOpacity(0.54), width: 1.5);
         break;
       case _BtnKind.outlineDark:
         bg = Colors.transparent;
@@ -440,7 +440,7 @@ class _Hero extends StatelessWidget {
                     'substituer l’intégrité, l’intelligence émotionnelle et la coopération, puis '
                     'les traduire en coopératives, en emplois et en autonomie.',
                     style: TextStyle(
-                        color: Colors.white.withOpacity(0.84),
+                        color: _C.ivoire.withOpacity(0.84),
                         fontSize: wide ? 19 : 16.5,
                         height: 1.65),
                   ),
@@ -531,7 +531,7 @@ class _MapSection extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: _C.ivoire,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: _C.ivoire2),
                 boxShadow: const [
@@ -619,15 +619,15 @@ class _RegionChip extends StatelessWidget {
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           decoration: BoxDecoration(
-            color: selected ? color : Colors.white,
+            color: selected ? color : _C.ivoire,
             borderRadius: BorderRadius.circular(22),
             border: Border.all(color: color, width: 1.5),
           ),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             if (selected)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(right: 6),
-                child: Icon(Icons.check, size: 15, color: Colors.white),
+                child: Icon(Icons.check, size: 15, color: _C.ivoire),
               )
             else
               Container(
@@ -638,7 +638,7 @@ class _RegionChip extends StatelessWidget {
               ),
             Text(label,
                 style: TextStyle(
-                    color: selected ? Colors.white : _C.encre,
+                    color: selected ? _C.ivoire : _C.encre,
                     fontSize: 13,
                     fontWeight: FontWeight.w700)),
           ]),
@@ -661,8 +661,8 @@ class _ConstatSection extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _Kicker('LE CONSTAT', color: _C.or),
         const SizedBox(height: 14),
-        const _H2('Avant de reconstruire la Cité, brisons les murs invisibles de nos esprits.',
-            color: Colors.white),
+        _H2('Avant de reconstruire la Cité, brisons les murs invisibles de nos esprits.',
+            color: _C.ivoire),
         const SizedBox(height: 38),
         _grid(context, const [
           _InfoCard(
@@ -709,7 +709,7 @@ class _InfoCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.05),
+          color: _C.ivoire.withOpacity(0.05),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: _C.or.withOpacity(0.28)),
         ),
@@ -725,7 +725,7 @@ class _InfoCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(text,
               style: TextStyle(
-                  color: Colors.white.withOpacity(0.78), height: 1.6, fontSize: 15)),
+                  color: _C.ivoire.withOpacity(0.78), height: 1.6, fontSize: 15)),
         ]),
       );
 }
@@ -791,7 +791,7 @@ class _StepCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(26),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: _C.ivoire,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: _C.ivoire2),
           boxShadow: const [
@@ -832,8 +832,8 @@ class _EconomieSection extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             _Kicker('ÉCONOMIE SOCIALE ET SOLIDAIRE', color: _C.or),
             const SizedBox(height: 14),
-            const _H2('AFRIKA COOP : l’entreprise collective de la Cité.',
-                color: Colors.white),
+            _H2('AFRIKA COOP : l’entreprise collective de la Cité.',
+                color: _C.ivoire),
             const SizedBox(height: 10),
             Text(
               'C’est la coopérative de base de la Ligue.',
@@ -849,7 +849,7 @@ class _EconomieSection extends StatelessWidget {
                 'par leurs membres, portent le leadership économique local, créent de l’emploi et '
                 'font circuler la richesse au sein de la communauté.',
                 style: TextStyle(
-                    color: Colors.white.withOpacity(0.86), fontSize: 16.5, height: 1.7),
+                    color: _C.ivoire.withOpacity(0.86), fontSize: 16.5, height: 1.7),
               ),
             ),
             const SizedBox(height: 36),
@@ -896,9 +896,9 @@ class _EcoTile extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.08),
+          color: _C.ivoire.withOpacity(0.08),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.white.withOpacity(0.16)),
+          border: Border.all(color: _C.ivoire.withOpacity(0.16)),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Container(width: 36, height: 3, color: _C.or),
@@ -907,7 +907,7 @@ class _EcoTile extends StatelessWidget {
           const SizedBox(height: 8),
           Text(text,
               style: TextStyle(
-                  color: Colors.white.withOpacity(0.82), fontSize: 14.5, height: 1.55)),
+                  color: _C.ivoire.withOpacity(0.82), fontSize: 14.5, height: 1.55)),
         ]),
       );
 }
@@ -955,13 +955,13 @@ class _ChainNode extends StatelessWidget {
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
         decoration: BoxDecoration(
-          color: last ? _C.or : Colors.white.withOpacity(0.07),
+          color: last ? _C.or : _C.ivoire.withOpacity(0.07),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _C.or.withOpacity(last ? 1 : 0.5)),
         ),
         child: Text(label,
             textAlign: TextAlign.center,
-            style: _serif(18, color: last ? _C.nuit : Colors.white)),
+            style: _serif(18, color: last ? _C.nuit : _C.ivoire)),
       );
 }
 
@@ -1020,8 +1020,8 @@ class _Stat extends StatelessWidget {
         Text(text ?? '', style: _serif(44, color: _C.or, weight: FontWeight.w900)),
       const SizedBox(height: 6),
       Text(label.toUpperCase(),
-          style: const TextStyle(
-              color: Colors.white70, fontSize: 11.5, letterSpacing: 2.2)),
+          style: TextStyle(
+              color: _C.ivoire.withOpacity(0.70), fontSize: 11.5, letterSpacing: 2.2)),
     ]);
   }
 }
@@ -1080,11 +1080,11 @@ class _Footer extends StatelessWidget {
             style: TextStyle(
                 color: _C.or, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2.2)),
         const SizedBox(height: 16),
-        const Text(
+        Text(
           'La Ligue forme, accompagne et structure des projets collectifs. '
           'Aucun gain individuel n’est garanti.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.white54, fontSize: 11.5, height: 1.5),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11.5, height: 1.5),
         ),
       ]),
     );

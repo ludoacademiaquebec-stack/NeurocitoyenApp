@@ -14,12 +14,12 @@ class _C {
   static Color get orClair => AppThemeService.instance.orClair;
 }
 
-TextStyle _serif(double size, {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+TextStyle _serif(double size, {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -156,9 +156,9 @@ class _AgoraScreenState extends State<AgoraScreen> {
             ],
           ),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             'La plateforme Agora du Bénin est déjà active sur 2asinternational.org. Ouvre-la pour rejoindre les échanges.',
-            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
           ),
           const SizedBox(height: 14),
           SizedBox(
@@ -204,7 +204,7 @@ class _AgoraScreenState extends State<AgoraScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white24),
+        border: Border.all(color: _C.ivoire.withOpacity(0.24)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -218,10 +218,10 @@ class _AgoraScreenState extends State<AgoraScreen> {
             ],
           ),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             'L\'Agora de ton pays est en cours de création. Nous cherchons des ambassadeurs pour la lancer. '
             'Contacte-nous si tu veux être le premier Agoranome de ta Cité.',
-            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
           ),
         ],
       ),
@@ -244,20 +244,20 @@ class _AgoraScreenState extends State<AgoraScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Column(
         children: [
-          const Icon(Icons.chat_bubble_outline, color: Colors.white38, size: 40),
+          Icon(Icons.chat_bubble_outline, color: _C.ivoire.withOpacity(0.38), size: 40),
           const SizedBox(height: 10),
           Text(
             'Aucune discussion dans l\'Agora de $_paysNom',
-            style: const TextStyle(color: Colors.white54, fontSize: 13),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4),
-          const Text('Sois le premier à publier !',
-              style: TextStyle(color: Colors.white38, fontSize: 11)),
+          Text('Sois le premier à publier !',
+              style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 11)),
         ],
       ),
     );
@@ -271,22 +271,22 @@ class _AgoraScreenState extends State<AgoraScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white10),
+        border: Border.all(color: _C.ivoire.withOpacity(0.10)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(p['titre'] ?? 'Sans titre',
-              style: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),
+              style: TextStyle(
+                  color: _C.ivoire, fontWeight: FontWeight.bold, fontSize: 14)),
           const SizedBox(height: 4),
           Text(p['contenu'] ?? '',
-              style: const TextStyle(color: Colors.white70, fontSize: 12, height: 1.5)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5)),
           if (date.isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(
               date.length >= 10 ? date.substring(0, 10) : date,
-              style: const TextStyle(color: Colors.white38, fontSize: 10),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 10),
             ),
           ],
         ],

@@ -14,12 +14,12 @@ class _C {
   static Color get orClair => AppThemeService.instance.orClair;
 }
 
-TextStyle _serif(double size, {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+TextStyle _serif(double size, {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -112,18 +112,18 @@ class _CertificatsScreenState extends State<CertificatsScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
-      child: const Column(
+      child: Column(
         children: [
-          Icon(Icons.workspace_premium, color: Colors.white38, size: 48),
+          Icon(Icons.workspace_premium, color: _C.ivoire.withOpacity(0.38), size: 48),
           SizedBox(height: 12),
           Text('Aucun certificat pour l\'instant',
-              style: TextStyle(color: Colors.white54, fontSize: 14)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 14)),
           SizedBox(height: 6),
           Text(
             'Commence ton parcours à l\'Université Baobab\npour obtenir ton premier certificat',
-            style: TextStyle(color: Colors.white38, fontSize: 12, height: 1.5),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 12, height: 1.5),
             textAlign: TextAlign.center,
           ),
         ],
@@ -144,7 +144,7 @@ class _CertificatsScreenState extends State<CertificatsScreen> {
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: valide ? _C.or.withOpacity(0.5) : Colors.white24,
+          color: valide ? _C.or.withOpacity(0.5) : _C.ivoire.withOpacity(0.24),
           width: 2,
         ),
       ),
@@ -161,7 +161,7 @@ class _CertificatsScreenState extends State<CertificatsScreen> {
                 ),
                 child: Icon(
                   valide ? Icons.verified : Icons.help_outline,
-                  color: valide ? _C.or : Colors.white38,
+                  color: valide ? _C.or : _C.ivoire.withOpacity(0.38),
                   size: 24,
                 ),
               ),
@@ -186,10 +186,10 @@ class _CertificatsScreenState extends State<CertificatsScreen> {
           const SizedBox(height: 12),
           Row(
             children: [
-              const Icon(Icons.calendar_today, color: Colors.white38, size: 14),
+              Icon(Icons.calendar_today, color: _C.ivoire.withOpacity(0.38), size: 14),
               const SizedBox(width: 6),
               Text(dateShort,
-                  style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
               const Spacer(),
               TextButton(
                 onPressed: () {

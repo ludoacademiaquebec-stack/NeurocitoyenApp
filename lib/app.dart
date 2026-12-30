@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -108,4 +109,4 @@ GoRoute(path: '/centrale-achat', builder: (c,s) => const CentraleAchatScreen()),
   ]
 );
 
-class App extends StatelessWidget { const App({super.key}); @override Widget build(BuildContext context)=> MaterialApp.router(routerConfig: router, theme: ThemeData(scaffoldBackgroundColor: const Color(0xFF0B2B2F), useMaterial3: true), debugShowCheckedModeBanner: false); }
+class App extends StatelessWidget { const App({super.key}); @override Widget build(BuildContext context)=> MaterialApp.router(routerConfig: router, theme: ThemeData(scaffoldBackgroundColor: const AppThemeService.instance.nuit, useMaterial3: true), debugShowCheckedModeBanner: false); }

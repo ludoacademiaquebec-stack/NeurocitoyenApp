@@ -15,12 +15,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -105,7 +105,7 @@ class _AdminEcoTabState extends State<AdminEcoTab>
             isScrollable: true,
             indicatorColor: _C.vert,
             labelColor: _C.vert,
-            unselectedLabelColor: Colors.white54,
+            unselectedLabelColor: _C.ivoire.withOpacity(0.54),
             labelStyle: const TextStyle(
                 fontSize: 11, fontWeight: FontWeight.bold),
             tabs: const [
@@ -156,8 +156,8 @@ class _AdminEcoTabState extends State<AdminEcoTab>
                 Text('Modèle économique', style: _serif(18)),
                 Text(
                   '${_sections.length} sections · ${_sources.length} sources · ${_flux.length} flux · ${_previsions.length} prévisions',
-                  style: const TextStyle(
-                      color: Colors.white54, fontSize: 11),
+                  style: TextStyle(
+                      color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                 ),
               ],
             ),
@@ -314,7 +314,7 @@ class _AdminEcoTabState extends State<AdminEcoTab>
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: actif ? badgeColor.withOpacity(0.3) : Colors.white12,
+          color: actif ? badgeColor.withOpacity(0.3) : _C.ivoire.withOpacity(0.12),
         ),
       ),
       child: Column(
@@ -342,8 +342,8 @@ class _AdminEcoTabState extends State<AdminEcoTab>
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: _C.ivoire,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
@@ -372,8 +372,8 @@ class _AdminEcoTabState extends State<AdminEcoTab>
           const SizedBox(height: 6),
           Text(
             subtitle,
-            style: const TextStyle(
-              color: Colors.white54,
+            style: TextStyle(
+              color: _C.ivoire.withOpacity(0.54),
               fontSize: 11,
               height: 1.3,
             ),
@@ -388,7 +388,7 @@ class _AdminEcoTabState extends State<AdminEcoTab>
               _actionBtn(
                 actif ? Icons.visibility_off : Icons.visibility,
                 actif ? 'Désactiver' : 'Activer',
-                Colors.white70,
+                _C.ivoire.withOpacity(0.70),
                 onToggle,
               ),
               const Spacer(),
@@ -600,7 +600,7 @@ class _AdminEcoTabState extends State<AdminEcoTab>
         backgroundColor: _C.nuit2,
         titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 10),
         contentPadding: const EdgeInsets.all(20),
-        title: Text(title, style: _serif(16, color: Colors.white)),
+        title: Text(title, style: _serif(16, color: _C.ivoire)),
         content: SizedBox(
           width: 500,
           child: SingleChildScrollView(
@@ -614,8 +614,8 @@ class _AdminEcoTabState extends State<AdminEcoTab>
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Annuler',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -647,8 +647,8 @@ class _AdminEcoTabState extends State<AdminEcoTab>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
-              style: const TextStyle(
-                  color: Colors.white54, fontSize: 11)),
+              style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
           const SizedBox(height: 6),
           TextField(
             controller: ctrl,
@@ -656,7 +656,7 @@ class _AdminEcoTabState extends State<AdminEcoTab>
             maxLines: maxLines,
             enabled: enabled,
             style: TextStyle(
-                color: enabled ? Colors.white : Colors.white38,
+                color: enabled ? _C.ivoire : _C.ivoire.withOpacity(0.38),
                 fontSize: 13),
             decoration: InputDecoration(
               filled: true,
@@ -728,16 +728,16 @@ class _AdminEcoTabState extends State<AdminEcoTab>
       builder: (ctx) => AlertDialog(
         backgroundColor: _C.nuit2,
         title: Text('Désactiver ce $label ?',
-            style: _serif(16, color: Colors.white)),
+            style: _serif(16, color: _C.ivoire)),
         content: Text(
           'L\'élément sera désactivé (soft delete). Tu pourras le réactiver plus tard.',
-          style: const TextStyle(color: Colors.white70, fontSize: 13),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Annuler',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -746,7 +746,7 @@ class _AdminEcoTabState extends State<AdminEcoTab>
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: _C.rouge,
-              foregroundColor: Colors.white,
+              foregroundColor: _C.ivoire,
             ),
             child: const Text('Désactiver'),
           ),
@@ -787,7 +787,7 @@ class _AdminEcoTabState extends State<AdminEcoTab>
       backgroundColor: rouge ? _C.rouge : _C.nuit2,
       content: Text(msg,
           style: TextStyle(
-              color: rouge ? Colors.white : _C.or, fontSize: 12)),
+              color: rouge ? _C.ivoire : _C.or, fontSize: 12)),
       duration: const Duration(seconds: 2),
     ));
   }

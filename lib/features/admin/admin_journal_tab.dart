@@ -15,12 +15,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -126,7 +126,7 @@ class _AdminJournalTabState extends State<AdminJournalTab>
             controller: _subTabCtrl,
             indicatorColor: _C.or,
             labelColor: _C.or,
-            unselectedLabelColor: Colors.white54,
+            unselectedLabelColor: _C.ivoire.withOpacity(0.54),
             labelStyle: const TextStyle(
                 fontSize: 11, fontWeight: FontWeight.bold),
             tabs: [
@@ -177,8 +177,8 @@ class _AdminJournalTabState extends State<AdminJournalTab>
                 Text('Journal d\'édition', style: _serif(18)),
                 Text(
                   '${_edits.length} éditions · ${_sessions.length} connexions',
-                  style: const TextStyle(
-                      color: Colors.white54, fontSize: 11),
+                  style: TextStyle(
+                      color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                 ),
               ],
             ),
@@ -212,15 +212,15 @@ class _AdminJournalTabState extends State<AdminJournalTab>
       child: Column(
         children: [
           TextField(
-            style: const TextStyle(color: Colors.white, fontSize: 13),
+            style: TextStyle(color: _C.ivoire, fontSize: 13),
             decoration: InputDecoration(
               hintText: 'Rechercher par table, email, action...',
-              hintStyle: const TextStyle(
-                  color: Colors.white38, fontSize: 12),
-              prefixIcon: const Icon(Icons.search,
-                  color: Colors.white38, size: 18),
+              hintStyle: TextStyle(
+                  color: _C.ivoire.withOpacity(0.38), fontSize: 12),
+              prefixIcon: Icon(Icons.search,
+                  color: _C.ivoire.withOpacity(0.38), size: 18),
               filled: true,
-              fillColor: Colors.white.withOpacity(0.05),
+              fillColor: _C.ivoire.withOpacity(0.05),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
@@ -253,7 +253,7 @@ class _AdminJournalTabState extends State<AdminJournalTab>
         label: Text(
           label,
           style: TextStyle(
-            color: sel ? Colors.black : Colors.white70,
+            color: sel ? Colors.black : _C.ivoire.withOpacity(0.70),
             fontSize: 10,
             fontWeight: FontWeight.w600,
           ),
@@ -262,7 +262,7 @@ class _AdminJournalTabState extends State<AdminJournalTab>
         onSelected: (_) =>
             setState(() => _filtreTable = sel ? null : table),
         selectedColor: _C.or,
-        backgroundColor: Colors.white10,
+        backgroundColor: _C.ivoire.withOpacity(0.10),
         side: BorderSide(color: _C.or.withOpacity(0.3)),
         showCheckmark: false,
       ),
@@ -273,10 +273,10 @@ class _AdminJournalTabState extends State<AdminJournalTab>
     final list = _editsFiltres;
 
     if (list.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
           'Aucune édition enregistrée',
-          style: TextStyle(color: Colors.white54, fontSize: 13),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13),
         ),
       );
     }
@@ -337,8 +337,8 @@ class _AdminJournalTabState extends State<AdminJournalTab>
                     Expanded(
                       child: Text(
                         table,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: _C.ivoire,
                           fontSize: 12,
                           fontFamily: 'monospace',
                           fontWeight: FontWeight.w600,
@@ -351,15 +351,15 @@ class _AdminJournalTabState extends State<AdminJournalTab>
                 const SizedBox(height: 4),
                 Text(
                   email,
-                  style: const TextStyle(
-                    color: Colors.white54,
+                  style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.54),
                     fontSize: 10,
                   ),
                 ),
                 Text(
                   date,
-                  style: const TextStyle(
-                    color: Colors.white38,
+                  style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.38),
                     fontSize: 9,
                   ),
                 ),
@@ -380,7 +380,7 @@ class _AdminJournalTabState extends State<AdminJournalTab>
       case 'delete':
         return _C.rouge;
       default:
-        return Colors.white54;
+        return _C.ivoire.withOpacity(0.54);
     }
   }
 
@@ -402,10 +402,10 @@ class _AdminJournalTabState extends State<AdminJournalTab>
   // ===========================================================================
   Widget _journalSessions() {
     if (_sessions.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
           'Aucune session enregistrée',
-          style: TextStyle(color: Colors.white54, fontSize: 13),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13),
         ),
       );
     }
@@ -427,7 +427,7 @@ class _AdminJournalTabState extends State<AdminJournalTab>
         ? logoutStr.substring(0, 19)
         : null;
 
-    final color = statut == 'active' ? _C.vert : Colors.white54;
+    final color = statut == 'active' ? _C.vert : _C.ivoire.withOpacity(0.54);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 6),
@@ -453,8 +453,8 @@ class _AdminJournalTabState extends State<AdminJournalTab>
               children: [
                 Text(
                   email,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: _C.ivoire,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -462,16 +462,16 @@ class _AdminJournalTabState extends State<AdminJournalTab>
                 const SizedBox(height: 2),
                 Text(
                   'Connexion : $login',
-                  style: const TextStyle(
-                    color: Colors.white54,
+                  style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.54),
                     fontSize: 10,
                   ),
                 ),
                 if (logout != null)
                   Text(
                     'Déconnexion : $logout',
-                    style: const TextStyle(
-                      color: Colors.white38,
+                    style: TextStyle(
+                      color: _C.ivoire.withOpacity(0.38),
                       fontSize: 10,
                     ),
                   ),
@@ -508,7 +508,7 @@ class _AdminJournalTabState extends State<AdminJournalTab>
       backgroundColor: rouge ? _C.rouge : _C.nuit2,
       content: Text(msg,
           style: TextStyle(
-              color: rouge ? Colors.white : _C.or, fontSize: 12)),
+              color: rouge ? _C.ivoire : _C.or, fontSize: 12)),
       duration: const Duration(seconds: 2),
     ));
   }

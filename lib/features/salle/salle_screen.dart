@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class SalleScreen extends StatelessWidget {
@@ -43,7 +44,7 @@ class SalleScreen extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(28),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppThemeService.instance.ivoire,
                     border: Border.all(color: const Color(0xFFEFE8DF)),
                     borderRadius: BorderRadius.circular(20),
                   ),
@@ -54,8 +55,8 @@ class SalleScreen extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
                             color: teal, borderRadius: BorderRadius.circular(999)),
-                        child: const Text('● Session IANEL',
-                            style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
+                        child: Text('● Session IANEL',
+                            style: TextStyle(color: AppThemeService.instance.ivoire, fontSize: 11, fontWeight: FontWeight.w600)),
                       ),
                       const SizedBox(height: 14),
                       Text(titre.isEmpty ? 'Salle virtuelle IANEL' : titre,
@@ -71,7 +72,7 @@ class SalleScreen extends StatelessWidget {
                           await launchUrl(uri, mode: LaunchMode.externalApplication);
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: teal, foregroundColor: Colors.white,
+                          backgroundColor: teal, foregroundColor: AppThemeService.instance.ivoire,
                           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         ),

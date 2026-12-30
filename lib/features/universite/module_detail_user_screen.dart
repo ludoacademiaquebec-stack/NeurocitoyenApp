@@ -20,12 +20,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -383,11 +383,11 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
           ),
           child: Column(
             children: [
-              Icon(icon, color: sel ? _C.or : Colors.white54, size: 20),
+              Icon(icon, color: sel ? _C.or : _C.ivoire.withOpacity(0.54), size: 20),
               const SizedBox(height: 4),
               Text(label,
                   style: TextStyle(
-                      color: sel ? _C.or : Colors.white54,
+                      color: sel ? _C.or : _C.ivoire.withOpacity(0.54),
                       fontSize: 10,
                       fontWeight: FontWeight.w700)),
             ],
@@ -435,14 +435,14 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: _C.ivoire.withOpacity(0.24),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Center(
                   child: Text(
                     '${_module['numero'] ?? '1'}',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 20,
                         fontWeight: FontWeight.w900),
                   ),
@@ -453,15 +453,15 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('MODULE',
+                    Text('MODULE',
                         style: TextStyle(
-                            color: Colors.white70,
+                            color: _C.ivoire.withOpacity(0.70),
                             fontSize: 10,
                             letterSpacing: 2,
                             fontWeight: FontWeight.bold)),
                     Text('${_module['titre']}',
                         style: _serif(20,
-                            color: Colors.white, weight: FontWeight.w900)),
+                            color: _C.ivoire, weight: FontWeight.w900)),
                   ],
                 ),
               ),
@@ -470,26 +470,26 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
           if (_module['sous_titre'] != null) ...[
             const SizedBox(height: 10),
             Text('${_module['sous_titre']}',
-                style: const TextStyle(
-                    color: Colors.white70,
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70),
                     fontSize: 13,
                     fontStyle: FontStyle.italic)),
           ],
           const SizedBox(height: 14),
           Row(
             children: [
-              const Icon(Icons.schedule, color: Colors.white70, size: 14),
+              Icon(Icons.schedule, color: _C.ivoire.withOpacity(0.70), size: 14),
               const SizedBox(width: 4),
               Text('${_module['duree_heures'] ?? 0} h',
-                  style: const TextStyle(
-                      color: Colors.white70, fontSize: 12)),
-              const SizedBox(width: 16),
-              const Icon(Icons.psychology,
-                  color: Colors.white70, size: 14),
-              const SizedBox(width: 4),
-              const Text('Coach IA personnel',
                   style: TextStyle(
-                      color: Colors.white70, fontSize: 12)),
+                      color: _C.ivoire.withOpacity(0.70), fontSize: 12)),
+              const SizedBox(width: 16),
+              Icon(Icons.psychology,
+                  color: _C.ivoire.withOpacity(0.70), size: 14),
+              const SizedBox(width: 4),
+              Text('Coach IA personnel',
+                  style: TextStyle(
+                      color: _C.ivoire.withOpacity(0.70), fontSize: 12)),
             ],
           ),
         ],
@@ -523,11 +523,11 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
           const SizedBox(height: 20),
           Text(message,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                  color: Colors.white70, fontSize: 13)),
+              style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.70), fontSize: 13)),
           const SizedBox(height: 8),
-          const Text('Cela peut prendre 10-20 secondes',
-              style: TextStyle(color: Colors.white38, fontSize: 11)),
+          Text('Cela peut prendre 10-20 secondes',
+              style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 11)),
         ],
       ),
     );
@@ -554,13 +554,13 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
           ),
           const SizedBox(height: 16),
           Text('Coach Baobab t\'attend',
-              style: _serif(18, color: Colors.white)),
+              style: _serif(18, color: _C.ivoire)),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             'Ton coach IA va te présenter ce module de manière personnalisée.',
             textAlign: TextAlign.center,
             style: TextStyle(
-                color: Colors.white70, fontSize: 13, height: 1.5),
+                color: _C.ivoire.withOpacity(0.70), fontSize: 13, height: 1.5),
           ),
           const SizedBox(height: 20),
           SizedBox(
@@ -573,7 +573,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                       fontWeight: FontWeight.w900, fontSize: 12)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _C.violet,
-                foregroundColor: Colors.white,
+                foregroundColor: _C.ivoire,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10)),
@@ -626,7 +626,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Coach Baobab', style: _serif(14, color: Colors.white)),
+                Text('Coach Baobab', style: _serif(14, color: _C.ivoire)),
                 Text('En ligne · Réponds à tes questions',
                     style: TextStyle(color: _C.vert, fontSize: 10)),
               ],
@@ -714,7 +714,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
               child: SelectableText(
                 contenu,
                 style: TextStyle(
-                  color: estUser ? Colors.white : Colors.white70,
+                  color: estUser ? _C.ivoire : _C.ivoire.withOpacity(0.70),
                   fontSize: 13,
                   height: 1.6,
                 ),
@@ -769,7 +769,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                 const SizedBox(width: 8),
                 Text('Coach Baobab écrit...',
                     style: TextStyle(
-                        color: Colors.white54,
+                        color: _C.ivoire.withOpacity(0.54),
                         fontSize: 11,
                         fontStyle: FontStyle.italic)),
               ],
@@ -800,10 +800,10 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
               enabled: !_envoiEnCours,
               maxLines: 3,
               minLines: 1,
-              style: const TextStyle(color: Colors.white, fontSize: 13),
-              decoration: const InputDecoration(
+              style: TextStyle(color: _C.ivoire, fontSize: 13),
+              decoration: InputDecoration(
                 hintText: 'Tape ton message à Coach Baobab...',
-                hintStyle: TextStyle(color: Colors.white38, fontSize: 12),
+                hintStyle: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 12),
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.symmetric(vertical: 10),
               ),
@@ -817,13 +817,13 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
           ),
           Container(
             decoration: BoxDecoration(
-              color: _envoiEnCours ? Colors.white10 : _C.or,
+              color: _envoiEnCours ? _C.ivoire.withOpacity(0.10) : _C.or,
               shape: BoxShape.circle,
             ),
             child: IconButton(
               icon: Icon(
                 Icons.send,
-                color: _envoiEnCours ? Colors.white38 : Colors.black,
+                color: _envoiEnCours ? _C.ivoire.withOpacity(0.38) : Colors.black,
                 size: 20,
               ),
               onPressed: _envoiEnCours ? null : _envoyerMessage,
@@ -891,21 +891,21 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
 
   Widget _tabRessources() {
     if (_ressources.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
           padding: EdgeInsets.all(40),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.inbox, color: Colors.white38, size: 48),
+              Icon(Icons.inbox, color: _C.ivoire.withOpacity(0.38), size: 48),
               SizedBox(height: 12),
               Text('Aucune ressource pour ce module',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white54, fontSize: 13)),
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13)),
               SizedBox(height: 6),
               Text('Le coach IA te fournit tout le contenu nécessaire.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white38, fontSize: 11)),
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 11)),
             ],
           ),
         ),
@@ -972,14 +972,14 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('${r['titre']}',
-                      style: const TextStyle(
-                          color: Colors.white,
+                      style: TextStyle(
+                          color: _C.ivoire,
                           fontSize: 14,
                           fontWeight: FontWeight.w700)),
                   if (r['description'] != null)
                     Text('${r['description']}',
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 11),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis),
                 ],
@@ -1045,13 +1045,13 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
             ),
             const SizedBox(height: 20),
             Text('Évaluation par Coach IA',
-                style: _serif(20, color: Colors.white)),
+                style: _serif(20, color: _C.ivoire)),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Ton coach va générer un quiz UNIQUE, adapté à ton niveau.\n\nLes questions sont différentes à chaque tentative.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  color: Colors.white70, fontSize: 13, height: 1.5),
+                  color: _C.ivoire.withOpacity(0.70), fontSize: 13, height: 1.5),
             ),
             const SizedBox(height: 8),
             Container(
@@ -1124,13 +1124,13 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
             ),
             const SizedBox(height: 20),
             Text('Quiz verrouillé',
-                style: _serif(20, color: Colors.white)),
+                style: _serif(20, color: _C.ivoire)),
             const SizedBox(height: 12),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                  color: Colors.white70, fontSize: 13, height: 1.5),
+              style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.70), fontSize: 13, height: 1.5),
             ),
             const SizedBox(height: 24),
             SizedBox(
@@ -1143,7 +1143,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                         fontWeight: FontWeight.w900, fontSize: 12)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _C.violet,
-                  foregroundColor: Colors.white,
+                  foregroundColor: _C.ivoire,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
@@ -1181,7 +1181,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                       color: _C.violet, size: 18),
                   const SizedBox(width: 8),
                   Text('Coach Baobab te questionne',
-                      style: _serif(13, color: Colors.white)),
+                      style: _serif(13, color: _C.ivoire)),
                   const Spacer(),
                   Text('${_questionIndex + 1}/${questions.length}',
                       style: TextStyle(
@@ -1196,7 +1196,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                 child: LinearProgressIndicator(
                   value: progression,
                   minHeight: 6,
-                  backgroundColor: Colors.white10,
+                  backgroundColor: _C.ivoire.withOpacity(0.10),
                   valueColor:
                       AlwaysStoppedAnimation(_C.or),
                 ),
@@ -1213,7 +1213,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
             border: Border.all(color: _C.or.withOpacity(0.4)),
           ),
           child: Text('${q['question']}',
-              style: _serif(16, color: Colors.white)),
+              style: _serif(16, color: _C.ivoire)),
         ),
         const SizedBox(height: 20),
         ...options.map((opt) {
@@ -1254,8 +1254,8 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(optTexte,
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 14)),
+                          style: TextStyle(
+                              color: _C.ivoire, fontSize: 14)),
                     ),
                   ],
                 ),
@@ -1293,25 +1293,25 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
             children: [
               Icon(
                 valide ? Icons.check_circle : Icons.cancel,
-                color: Colors.white,
+                color: _C.ivoire,
                 size: 60,
               ),
               const SizedBox(height: 16),
               Text('$score%',
                   style: _serif(48,
-                      color: Colors.white, weight: FontWeight.w900)),
+                      color: _C.ivoire, weight: FontWeight.w900)),
               const SizedBox(height: 4),
               Text(
                 valide
                     ? 'Module validé !'
                     : 'Presque... (seuil $seuil%)',
-                style: _serif(18, color: Colors.white),
+                style: _serif(18, color: _C.ivoire),
               ),
               const SizedBox(height: 8),
               Text(
                 '${r['bonnes_reponses']} / ${r['total']} bonnes réponses',
-                style: const TextStyle(
-                    color: Colors.white70, fontSize: 13),
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70), fontSize: 13),
               ),
             ],
           ),
@@ -1340,13 +1340,13 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                   ),
                   const SizedBox(width: 10),
                   Text('Feedback de Coach Baobab',
-                      style: _serif(14, color: Colors.white)),
+                      style: _serif(14, color: _C.ivoire)),
                 ],
               ),
               const SizedBox(height: 12),
               Text(feedback,
-                  style: const TextStyle(
-                      color: Colors.white70,
+                  style: TextStyle(
+                      color: _C.ivoire.withOpacity(0.70),
                       fontSize: 13,
                       height: 1.6)),
             ],
@@ -1366,7 +1366,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                       fontWeight: FontWeight.w900, fontSize: 13)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _C.vert,
-                foregroundColor: Colors.white,
+                foregroundColor: _C.ivoire,
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10)),
@@ -1394,10 +1394,10 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
                 ),
               ),
               const SizedBox(height: 10),
-              const Text(
+              Text(
                 'Le nouveau quiz sera différent du précédent.',
                 style: TextStyle(
-                    color: Colors.white54, fontSize: 11),
+                    color: _C.ivoire.withOpacity(0.54), fontSize: 11),
               ),
             ],
           ),
@@ -1449,13 +1449,13 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
           Icon(Icons.info_outline, color: _C.or, size: 28),
           const SizedBox(height: 10),
           Text('Prêt pour l\'évaluation ?',
-              style: _serif(16, color: Colors.white)),
+              style: _serif(16, color: _C.ivoire)),
           const SizedBox(height: 6),
           Text(
             'Passe le quiz pour valider ce module (seuil : ${_module['ia_seuil'] ?? 85}%)',
             textAlign: TextAlign.center,
-            style: const TextStyle(
-                color: Colors.white70, fontSize: 12, height: 1.5),
+            style: TextStyle(
+                color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
           ),
           const SizedBox(height: 12),
           TextButton.icon(
@@ -1478,7 +1478,7 @@ class _ModuleDetailUserScreenState extends State<ModuleDetailUserScreen> {
       backgroundColor: rouge ? _C.rouge : _C.nuit2,
       content: Text(msg,
           style: TextStyle(
-              color: rouge ? Colors.white : _C.or, fontSize: 12)),
+              color: rouge ? _C.ivoire : _C.or, fontSize: 12)),
       duration: const Duration(seconds: 2),
     ));
   }

@@ -15,12 +15,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -162,7 +162,7 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
             icon: const Icon(Icons.light_mode, size: 18),
             label: const Text('Charte claire IANEL'),
             style: ElevatedButton.styleFrom(
-                backgroundColor: _C.vert, foregroundColor: Colors.white,
+                backgroundColor: _C.vert, foregroundColor: _C.ivoire,
                 padding: const EdgeInsets.symmetric(vertical: 14)),
             onPressed: () => _appliquerPreset(_presetClair, 'Charte claire IANEL'),
           )),
@@ -226,7 +226,7 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: rouge ? _C.rouge : _C.vert,
-      content: Text(msg, style: const TextStyle(color: Colors.white)),
+      content: Text(msg, style: TextStyle(color: _C.ivoire)),
       duration: const Duration(seconds: 2),
     ));
   }
@@ -258,7 +258,7 @@ class _ColorTileState extends State<_ColorTile> {
       decoration: BoxDecoration(
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: modifie ? _C.or : Colors.white12),
+        border: Border.all(color: modifie ? _C.or : _C.ivoire.withOpacity(0.12)),
       ),
       child: Row(
         children: [
@@ -267,7 +267,7 @@ class _ColorTileState extends State<_ColorTile> {
             decoration: BoxDecoration(
               color: c,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.white24, width: 2),
+              border: Border.all(color: _C.ivoire.withOpacity(0.24), width: 2),
             ),
           ),
           const SizedBox(width: 14),
@@ -288,7 +288,7 @@ class _ColorTileState extends State<_ColorTile> {
             child: TextField(
               controller: _ctrl,
               onChanged: (_) => setState(() {}),
-              style: const TextStyle(color: Colors.white, fontSize: 12, fontFamily: 'monospace'),
+              style: TextStyle(color: _C.ivoire, fontSize: 12, fontFamily: 'monospace'),
               decoration: InputDecoration(
                 isDense: true,
                 contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
@@ -296,7 +296,7 @@ class _ColorTileState extends State<_ColorTile> {
                 fillColor: _C.nuit3,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(6),
-                  borderSide: const BorderSide(color: Colors.white12),
+                  borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
                 ),
               ),
               onSubmitted: (v) {
@@ -311,9 +311,9 @@ class _ColorTileState extends State<_ColorTile> {
                 : null,
             style: ElevatedButton.styleFrom(
               backgroundColor: _C.vert,
-              foregroundColor: Colors.white,
-              disabledBackgroundColor: Colors.white12,
-              disabledForegroundColor: Colors.white38,
+              foregroundColor: _C.ivoire,
+              disabledBackgroundColor: _C.ivoire.withOpacity(0.12),
+              disabledForegroundColor: _C.ivoire.withOpacity(0.38),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8)),
             ),

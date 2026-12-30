@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 
 class ResponsiveScaffold extends StatelessWidget {
@@ -9,12 +10,12 @@ class ResponsiveScaffold extends StatelessWidget {
   @override Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true,
-      appBar: AppBar(title: Text(title), backgroundColor: const Color(0xFF0B2B2F)),
+      appBar: AppBar(title: Text(title), backgroundColor: const AppThemeService.instance.nuit),
       body: SafeArea(bottom: false, child: Padding(padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 80), child: child)),
       bottomNavigationBar: SafeArea(
         child: Container(height: 70 + MediaQuery.of(context).padding.bottom, padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
-          decoration: const BoxDecoration(color: Color(0xFF0E3A3D), border: Border(top: BorderSide(color: Colors.white12))),
-          child: BottomNavigationBar(backgroundColor: Colors.transparent, elevation: 0, selectedItemColor: const Color(0xFFE0A82E), unselectedItemColor: Colors.white54, selectedFontSize: 10, unselectedFontSize: 9, iconSize: 22, type: BottomNavigationBarType.fixed,
+          decoration: BoxDecoration(color: AppThemeService.instance.nuit2, border: Border(top: BorderSide(color: AppThemeService.instance.ivoire.withOpacity(0.12)))),
+          child: BottomNavigationBar(backgroundColor: Colors.transparent, elevation: 0, selectedItemColor: const Color(0xFFE0A82E), unselectedItemColor: AppThemeService.instance.ivoire.withOpacity(0.54), selectedFontSize: 10, unselectedFontSize: 9, iconSize: 22, type: BottomNavigationBarType.fixed,
             onTap: (i) => context.go(['/', '/carte', '/dashboard', '/profil'][i]),
             items: const [BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Accueil'), BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Cités'), BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: 'Board'), BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profil')],
           ),

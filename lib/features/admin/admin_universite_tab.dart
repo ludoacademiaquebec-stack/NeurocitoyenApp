@@ -20,12 +20,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -149,17 +149,17 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                   color: Colors.black.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.school, color: Colors.white, size: 24),
+                child: Icon(Icons.school, color: _C.ivoire, size: 24),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'UNIVERSITÉ BAOBAB',
                       style: TextStyle(
-                        color: Colors.white70,
+                        color: _C.ivoire.withOpacity(0.70),
                         fontSize: 10,
                         letterSpacing: 2,
                         fontWeight: FontWeight.bold,
@@ -167,21 +167,21 @@ class _AdminUniversiteTabState extends State<AdminUniversiteTab> {
                     ),
                     Text('Gestion complète',
                         style: _serif(22,
-                            color: Colors.white, weight: FontWeight.w900)),
+                            color: _C.ivoire, weight: FontWeight.w900)),
                   ],
                 ),
               ),
               IconButton(
-                icon: const Icon(Icons.refresh, color: Colors.white),
+                icon: Icon(Icons.refresh, color: _C.ivoire),
                 onPressed: _load,
               ),
             ],
           ),
           const SizedBox(height: 10),
-          const Text(
+          Text(
             'Écoles → Cursus → Modules · Formations indépendantes · Parcours 7 étapes · Webinaires',
             style:
-                TextStyle(color: Colors.white70, fontSize: 11, height: 1.4),
+                TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 11, height: 1.4),
           ),
         ],
       ),

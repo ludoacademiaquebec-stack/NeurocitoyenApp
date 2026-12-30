@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../core/l10n.dart';
@@ -15,9 +16,9 @@ class _AppScaffoldState extends State<AppScaffold> {
   @override
   Widget build(BuildContext context){
     return Scaffold(
-      backgroundColor: const Color(0xFF0B2B2F),
+      backgroundColor: const AppThemeService.instance.nuit,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0B2B2F),
+        backgroundColor: const AppThemeService.instance.nuit,
         title: Text(widget.title, style: const TextStyle(fontSize:13)),
         actions: [
           IconButton(icon: const Icon(Icons.smart_toy, color: Color(0xFFE0A82E)), tooltip: 'IA Guide', onPressed: ()=>context.go('/ia-guide')),
@@ -25,9 +26,9 @@ class _AppScaffoldState extends State<AppScaffold> {
         ],
       ),
       drawer: Drawer(
-        backgroundColor: const Color(0xFF0E3A3D),
+        backgroundColor: const AppThemeService.instance.nuit2,
         child: ListView(children:[
-          DrawerHeader(decoration: const BoxDecoration(color: Color(0xFF0B2B2F)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children:[const Text('🧠', style: TextStyle(fontSize:30)), const SizedBox(height:8), Text(L10n.t('ligue'), style: const TextStyle(color: Colors.white, fontSize:11, fontWeight: FontWeight.bold)) ])),
+          DrawerHeader(decoration: BoxDecoration(color: AppThemeService.instance.nuit), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children:[const Text('🧠', style: TextStyle(fontSize:30)), const SizedBox(height:8), Text(L10n.t('ligue'), style: TextStyle(color: AppThemeService.instance.ivoire, fontSize:11, fontWeight: FontWeight.bold)) ])),
           _item(context, Icons.home, 'Accueil', '/'),
           _item(context, Icons.map, L10n.t('carte'), '/carte'),
           _item(context, Icons.dashboard, L10n.t('dashboard'), '/dashboard'),
@@ -39,13 +40,13 @@ class _AppScaffoldState extends State<AppScaffold> {
           _item(context, Icons.description, L10n.t('charte'), '/charte'),
           _item(context, Icons.attach_money, L10n.t('modele'), '/modele-eco'),
           _item(context, Icons.admin_panel_settings, L10n.t('admin'), '/admin'),
-          const Divider(color: Colors.white10),
+          Divider(color: AppThemeService.instance.ivoire.withOpacity(0.10)),
           ListTile(
             leading: const Icon(Icons.event, color: Color(0xFFE0A82E)),
             title: const Text('BIIC 2027',
                 style: TextStyle(color: Color(0xFFE0A82E), fontSize: 12, fontWeight: FontWeight.bold)),
-            subtitle: const Text('Biennale Panafricaine',
-                style: TextStyle(color: Colors.white54, fontSize: 10)),
+            subtitle: Text('Biennale Panafricaine',
+                style: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.54), fontSize: 10)),
             trailing: const Icon(Icons.open_in_new, color: Color(0xFFE0A82E), size: 14),
             onTap: () async {
               Navigator.of(context).pop();
@@ -57,14 +58,14 @@ class _AppScaffoldState extends State<AppScaffold> {
               } catch (_) {}
             },
           ),
-          const Divider(color: Colors.white10),
+          Divider(color: AppThemeService.instance.ivoire.withOpacity(0.10)),
           ListTile(leading: const Icon(Icons.smart_toy, color: Color(0xFFE0A82E)), title: const Text('IA Guide - Charte & Modele', style: TextStyle(color: Color(0xFFE0A82E), fontSize:12)), onTap: ()=>context.go('/ia-guide')),
         ]),
       ),
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: const Color(0xFF0E3A3D),
+        backgroundColor: const AppThemeService.instance.nuit2,
         selectedItemColor: const Color(0xFFE0A82E),
-        unselectedItemColor: Colors.white54,
+        unselectedItemColor: AppThemeService.instance.ivoire.withOpacity(0.54),
         type: BottomNavigationBarType.fixed,
         onTap: (i){
           var routes=['/', '/carte', '/dashboard', '/profil'];
@@ -83,5 +84,5 @@ class _AppScaffoldState extends State<AppScaffold> {
       ]),
     );
   }
-  Widget _item(BuildContext c, IconData ic, String label, String route)=> ListTile(leading: Icon(ic, color: Colors.white70, size:18), title: Text(label, style: const TextStyle(color: Colors.white70, fontSize:12)), onTap: ()=>c.go(route));
+  Widget _item(BuildContext c, IconData ic, String label, String route)=> ListTile(leading: Icon(ic, color: AppThemeService.instance.ivoire.withOpacity(0.70), size:18), title: Text(label, style: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.70), fontSize:12)), onTap: ()=>c.go(route));
 }

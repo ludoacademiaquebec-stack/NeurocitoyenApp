@@ -18,10 +18,10 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.light,
-    systemNavigationBarColor: Color(0xFF0B2B2F),
+    systemNavigationBarColor: AppThemeService.instance.nuit,
     systemNavigationBarIconBrightness: Brightness.light,
   ));
 
@@ -57,7 +57,7 @@ class _BootstrapError extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
-        backgroundColor: const Color(0xFF0B2B2F),
+        backgroundColor: const AppThemeService.instance.nuit,
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -68,24 +68,24 @@ class _BootstrapError extends StatelessWidget {
                 const Icon(Icons.warning_amber_rounded,
                     color: Color(0xFFE0A82E), size: 64),
                 const SizedBox(height: 20),
-                const Text(
+                Text(
                   'Initialisation Supabase échouée',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppThemeService.instance.ivoire,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
+                Text(
                   'Vérifie que la clé anon est bien renseignée dans supabase_config.dart',
-                  style: TextStyle(color: Colors.white70, height: 1.5),
+                  style: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.70), height: 1.5),
                 ),
                 const SizedBox(height: 24),
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Colors.white10,
+                    color: AppThemeService.instance.ivoire.withOpacity(0.10),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: SelectableText(

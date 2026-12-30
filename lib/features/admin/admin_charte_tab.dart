@@ -14,12 +14,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -101,10 +101,10 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
     if (_loading) {
       return Container(
         color: Colors.red,  // ROUGE VIF pour test
-        child: const Center(
+        child: Center(
           child: Text(
             'CHARGEMENT CHARTE...',
-            style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+            style: TextStyle(color: _C.ivoire, fontSize: 24, fontWeight: FontWeight.bold),
           ),
         ),
       );
@@ -145,8 +145,8 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
                     style: _serif(18)),
                 Text(
                   '${_titres.length} titres · ${_articles.where((a) => a['actif'] == true).length} articles · ${_annexes.length} annexes',
-                  style: const TextStyle(
-                      color: Colors.white54, fontSize: 11),
+                  style: TextStyle(
+                      color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                 ),
               ],
             ),
@@ -177,15 +177,15 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
         children: [
           // Recherche
           TextField(
-            style: const TextStyle(color: Colors.white, fontSize: 13),
+            style: TextStyle(color: _C.ivoire, fontSize: 13),
             decoration: InputDecoration(
               hintText: 'Rechercher un article...',
-              hintStyle: const TextStyle(
-                  color: Colors.white38, fontSize: 12),
-              prefixIcon: const Icon(Icons.search,
-                  color: Colors.white38, size: 18),
+              hintStyle: TextStyle(
+                  color: _C.ivoire.withOpacity(0.38), fontSize: 12),
+              prefixIcon: Icon(Icons.search,
+                  color: _C.ivoire.withOpacity(0.38), size: 18),
               filled: true,
-              fillColor: Colors.white.withOpacity(0.05),
+              fillColor: _C.ivoire.withOpacity(0.05),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
@@ -225,7 +225,7 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
         label: Text(
           label,
           style: TextStyle(
-            color: sel ? Colors.black : Colors.white70,
+            color: sel ? Colors.black : _C.ivoire.withOpacity(0.70),
             fontSize: 10,
             fontWeight: FontWeight.w600,
           ),
@@ -233,7 +233,7 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
         selected: sel,
         onSelected: (_) => setState(() => _filtreTitreId = sel ? null : id),
         selectedColor: _C.or,
-        backgroundColor: Colors.white10,
+        backgroundColor: _C.ivoire.withOpacity(0.10),
         side: BorderSide(color: _C.or.withOpacity(0.3)),
         showCheckmark: false,
       ),
@@ -247,10 +247,10 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
     final list = _articlesFiltres;
 
     if (list.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
           'Aucun article trouvé',
-          style: TextStyle(color: Colors.white54, fontSize: 13),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13),
         ),
       );
     }
@@ -283,7 +283,7 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: actif ? _C.or.withOpacity(0.3) : Colors.white12,
+          color: actif ? _C.or.withOpacity(0.3) : _C.ivoire.withOpacity(0.12),
         ),
       ),
       child: Column(
@@ -311,8 +311,8 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
               Expanded(
                 child: Text(
                   titreLabel,
-                  style: const TextStyle(
-                    color: Colors.white54,
+                  style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.54),
                     fontSize: 10,
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -342,8 +342,8 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
             contenu.length > 180
                 ? '${contenu.substring(0, 180)}...'
                 : contenu,
-            style: const TextStyle(
-              color: Colors.white70,
+            style: TextStyle(
+              color: _C.ivoire.withOpacity(0.70),
               fontSize: 12,
               height: 1.4,
             ),
@@ -356,7 +356,7 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
               _actionBtn(
                 actif ? Icons.visibility_off : Icons.visibility,
                 actif ? 'Désactiver' : 'Activer',
-                Colors.white70,
+                _C.ivoire.withOpacity(0.70),
                 () => _toggleActif(a),
               ),
               const Spacer(),
@@ -454,7 +454,7 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
               const SizedBox(width: 10),
               Text(
                 isNew ? 'Nouvel article' : 'Éditer l\'article ${article['numero']}',
-                style: _serif(16, color: Colors.white),
+                style: _serif(16, color: _C.ivoire),
               ),
             ],
           ),
@@ -466,15 +466,15 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Titre parent
-                  const Text('Titre parent',
+                  Text('Titre parent',
                       style: TextStyle(
-                          color: Colors.white54, fontSize: 11)),
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                   const SizedBox(height: 6),
                   DropdownButtonFormField<String>(
                     value: titreId,
                     dropdownColor: _C.nuit3,
-                    style: const TextStyle(
-                        color: Colors.white, fontSize: 13),
+                    style: TextStyle(
+                        color: _C.ivoire, fontSize: 13),
                     decoration: InputDecoration(
                       filled: true,
                       fillColor: _C.nuit3,
@@ -491,8 +491,8 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
                               value: t['id'] as String,
                               child: Text(
                                 '${t['numero_romain']} · ${t['titre']}',
-                                style: const TextStyle(
-                                    color: Colors.white, fontSize: 12),
+                                style: TextStyle(
+                                    color: _C.ivoire, fontSize: 12),
                               ),
                             ))
                         .toList(),
@@ -501,19 +501,19 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
                   const SizedBox(height: 14),
 
                   // Numéro
-                  const Text('Numéro',
+                  Text('Numéro',
                       style: TextStyle(
-                          color: Colors.white54, fontSize: 11)),
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                   const SizedBox(height: 6),
                   TextField(
                     controller: numCtrl,
                     keyboardType: TextInputType.number,
-                    style: const TextStyle(
-                        color: Colors.white, fontSize: 13),
+                    style: TextStyle(
+                        color: _C.ivoire, fontSize: 13),
                     decoration: InputDecoration(
                       hintText: 'Ex: 12',
-                      hintStyle: const TextStyle(
-                          color: Colors.white38, fontSize: 12),
+                      hintStyle: TextStyle(
+                          color: _C.ivoire.withOpacity(0.38), fontSize: 12),
                       filled: true,
                       fillColor: _C.nuit3,
                       border: OutlineInputBorder(
@@ -527,20 +527,20 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
                   const SizedBox(height: 14),
 
                   // Contenu
-                  const Text('Contenu (texte complet)',
+                  Text('Contenu (texte complet)',
                       style: TextStyle(
-                          color: Colors.white54, fontSize: 11)),
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                   const SizedBox(height: 6),
                   TextField(
                     controller: contenuCtrl,
                     maxLines: 8,
-                    style: const TextStyle(
-                        color: Colors.white, fontSize: 12, height: 1.5),
+                    style: TextStyle(
+                        color: _C.ivoire, fontSize: 12, height: 1.5),
                     decoration: InputDecoration(
                       hintText:
                           'TitreCourt. Contenu complet de l\'article...',
-                      hintStyle: const TextStyle(
-                          color: Colors.white38, fontSize: 12),
+                      hintStyle: TextStyle(
+                          color: _C.ivoire.withOpacity(0.38), fontSize: 12),
                       filled: true,
                       fillColor: _C.nuit3,
                       border: OutlineInputBorder(
@@ -557,8 +557,8 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Annuler',
-                  style: TextStyle(color: Colors.white54)),
+              child: Text('Annuler',
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
             ),
             ElevatedButton(
               onPressed: () async {
@@ -645,16 +645,16 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
       builder: (ctx) => AlertDialog(
         backgroundColor: _C.nuit2,
         title: Text('Supprimer l\'article ${a['numero']} ?',
-            style: _serif(16, color: Colors.white)),
-        content: const Text(
+            style: _serif(16, color: _C.ivoire)),
+        content: Text(
           'L\'article sera désactivé (soft delete). Tu pourras le réactiver plus tard.',
-          style: TextStyle(color: Colors.white70, fontSize: 13),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Annuler',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -663,7 +663,7 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: _C.rouge,
-              foregroundColor: Colors.white,
+              foregroundColor: _C.ivoire,
             ),
             child: const Text('Désactiver'),
           ),
@@ -704,7 +704,7 @@ class _AdminCharteTabState extends State<AdminCharteTab> {
       backgroundColor: rouge ? _C.rouge : _C.nuit2,
       content: Text(msg,
           style: TextStyle(
-              color: rouge ? Colors.white : _C.or, fontSize: 12)),
+              color: rouge ? _C.ivoire : _C.or, fontSize: 12)),
       duration: const Duration(seconds: 2),
     ));
   }

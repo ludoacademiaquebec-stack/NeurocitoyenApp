@@ -1,4 +1,5 @@
 import 'dart:math';
+import '../../core/app_theme_service.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -62,12 +63,12 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
               LinearProgressIndicator(
                 value: (step + 1) / 4,
                 color: const Color(0xFFE0A82E),
-                backgroundColor: Colors.white10,
+                backgroundColor: AppThemeService.instance.ivoire.withOpacity(0.10),
               ),
               const SizedBox(height: 12),
               Text(
                 'Étape ${step + 1}/4 — ${['Identité', 'Territoire', 'Pôles', 'Récap'][step]}',
-                style: const TextStyle(color: Colors.white38, fontSize: 11),
+                style: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.38), fontSize: 11),
               ),
               const SizedBox(height: 16),
               if (_error != null)
@@ -123,8 +124,8 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
                             _error = null;
                             step--;
                           }),
-                  child: const Text('← Retour',
-                      style: TextStyle(color: Colors.white54)),
+                  child: Text('← Retour',
+                      style: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.54))),
                 ),
             ],
           ),
@@ -240,9 +241,9 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
                 style: const TextStyle(color: Colors.green, fontSize: 11),
               ),
             ),
-          const Text('Identité',
+          Text('Identité',
               style: TextStyle(
-                  color: Colors.white,
+                  color: AppThemeService.instance.ivoire,
                   fontWeight: FontWeight.bold,
                   fontSize: 16)),
           const SizedBox(height: 12),
@@ -258,9 +259,9 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Territoire',
+          Text('Territoire',
               style: TextStyle(
-                  color: Colors.white,
+                  color: AppThemeService.instance.ivoire,
                   fontWeight: FontWeight.bold,
                   fontSize: 16)),
           const SizedBox(height: 12),
@@ -275,9 +276,9 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Pôles d\'intérêt (max 2)',
+          Text('Pôles d\'intérêt (max 2)',
               style: TextStyle(
-                  color: Colors.white,
+                  color: AppThemeService.instance.ivoire,
                   fontWeight: FontWeight.bold,
                   fontSize: 14)),
           const SizedBox(height: 10),
@@ -289,11 +290,11 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
               return FilterChip(
                 label: Text('${p.numero}. ${p.nom}',
                     style: TextStyle(
-                        color: sel ? Colors.black : Colors.white70,
+                        color: sel ? Colors.black : AppThemeService.instance.ivoire.withOpacity(0.70),
                         fontSize: 9)),
                 selected: sel,
                 selectedColor: const Color(0xFFE0A82E),
-                backgroundColor: Colors.white.withOpacity(0.06),
+                backgroundColor: AppThemeService.instance.ivoire.withOpacity(0.06),
                 onSelected: (v) {
                   setState(() {
                     if (v) {
@@ -308,12 +309,12 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
           ),
           const SizedBox(height: 12),
           TextField(
-            style: const TextStyle(color: Colors.white, fontSize: 11),
+            style: TextStyle(color: AppThemeService.instance.ivoire, fontSize: 11),
             decoration: InputDecoration(
               hintText: 'Autres intérêts (séparés par virgule)',
-              hintStyle: const TextStyle(color: Colors.white38, fontSize: 10),
+              hintStyle: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.38), fontSize: 10),
               filled: true,
-              fillColor: Colors.white.withOpacity(0.06),
+              fillColor: AppThemeService.instance.ivoire.withOpacity(0.06),
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide: BorderSide.none),
@@ -331,9 +332,9 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Récapitulatif',
+        Text('Récapitulatif',
             style: TextStyle(
-                color: Colors.white,
+                color: AppThemeService.instance.ivoire,
                 fontWeight: FontWeight.bold,
                 fontSize: 14)),
         const SizedBox(height: 12),
@@ -346,7 +347,7 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
           'Commune : $commune\n'
           'Quartier : $quartier\n'
           'Pôles : ${polesChoisis.join(', ')}',
-          style: const TextStyle(color: Colors.white70, fontSize: 11, height: 1.6),
+          style: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.70), fontSize: 11, height: 1.6),
         ),
         const SizedBox(height: 14),
         Container(
@@ -370,12 +371,12 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
       padding: const EdgeInsets.only(bottom: 10),
       child: TextField(
         onChanged: onChanged,
-        style: const TextStyle(color: Colors.white, fontSize: 12),
+        style: TextStyle(color: AppThemeService.instance.ivoire, fontSize: 12),
         decoration: InputDecoration(
           labelText: label,
-          labelStyle: const TextStyle(color: Colors.white38, fontSize: 11),
+          labelStyle: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.38), fontSize: 11),
           filled: true,
-          fillColor: Colors.white.withOpacity(0.06),
+          fillColor: AppThemeService.instance.ivoire.withOpacity(0.06),
           border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide.none),

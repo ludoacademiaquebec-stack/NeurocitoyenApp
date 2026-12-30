@@ -19,12 +19,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700, double? height}) {
+    {Color? color, FontWeight weight = FontWeight.w700, double? height}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
     height: height,
   );
@@ -152,10 +152,10 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'DOCUMENT INSTITUTIONNEL · VERSION 1.0 · OCTOBRE 2026',
             style: TextStyle(
-              color: Colors.white70,
+              color: _C.ivoire.withOpacity(0.70),
               fontSize: 10,
               letterSpacing: 2,
               fontWeight: FontWeight.bold,
@@ -163,10 +163,10 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           ),
           const SizedBox(height: 10),
           Text('Architecture institutionnelle',
-              style: _serif(28, color: Colors.white, weight: FontWeight.w900)),
+              style: _serif(28, color: _C.ivoire, weight: FontWeight.w900)),
           const SizedBox(height: 4),
-          const Text('De la Ligue jusqu\'au quartier',
-              style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.4)),
+          Text('De la Ligue jusqu\'au quartier',
+              style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 14, height: 1.4)),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -174,10 +174,10 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
               color: Colors.black.withOpacity(0.25),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: const Text(
+            child: Text(
               '6 niveaux · 5 régions · 21 pôles · 7 grades',
               style: TextStyle(
-                  color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
+                  color: _C.ivoire, fontSize: 11, fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -228,8 +228,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
             const SizedBox(width: 8),
             Flexible(
               child: Text(label,
-                  style: const TextStyle(
-                      color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                      color: _C.ivoire, fontSize: 11, fontWeight: FontWeight.w600),
                   overflow: TextOverflow.ellipsis),
             ),
           ],
@@ -274,8 +274,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(titre,
-                          style: const TextStyle(
-                              color: Colors.white70, fontSize: 12)),
+                          style: TextStyle(
+                              color: _C.ivoire.withOpacity(0.70), fontSize: 12)),
                     ),
                   ],
                 ),
@@ -304,7 +304,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: estOuvert ? _C.violet.withOpacity(0.6) : Colors.white12,
+          color: estOuvert ? _C.violet.withOpacity(0.6) : _C.ivoire.withOpacity(0.12),
           width: estOuvert ? 1.5 : 1,
         ),
       ),
@@ -327,7 +327,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                     ),
                     child: Icon(
                       _iconeForCode(code),
-                      color: estOuvert ? Colors.white : _C.violet,
+                      color: estOuvert ? _C.ivoire : _C.violet,
                       size: 20,
                     ),
                   ),
@@ -340,8 +340,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                             style: _serif(15)),
                         if (sousTitre.isNotEmpty)
                           Text(sousTitre,
-                              style: const TextStyle(
-                                  color: Colors.white54, fontSize: 11)),
+                              style: TextStyle(
+                                  color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                       ],
                     ),
                   ),
@@ -354,7 +354,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
             ),
           ),
           if (estOuvert) ...[
-            const Divider(color: Colors.white12, height: 1),
+            Divider(color: _C.ivoire.withOpacity(0.12), height: 1),
             Padding(
               padding: const EdgeInsets.all(16),
               child: _buildContenu(code, contenu.toString(), type),
@@ -373,8 +373,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
         children: [
           if (contenu.isNotEmpty)
             Text(contenu,
-                style: const TextStyle(
-                    color: Colors.white70, fontSize: 12.5, height: 1.6)),
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70), fontSize: 12.5, height: 1.6)),
           const SizedBox(height: 12),
           if (code == 'organigramme') _organigrammeVisuel(),
           if (code == 'fonctions') _tableauFonctions(),
@@ -408,7 +408,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
     }
 
     return Text(contenu,
-        style: const TextStyle(color: Colors.white70, fontSize: 12.5, height: 1.6));
+        style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12.5, height: 1.6));
   }
 
   // ===========================================================================
@@ -443,8 +443,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 ),
                 child: Center(
                   child: Text('$num',
-                      style: const TextStyle(
-                          color: Colors.white,
+                      style: TextStyle(
+                          color: _C.ivoire,
                           fontWeight: FontWeight.w900,
                           fontSize: 13)),
                 ),
@@ -455,12 +455,12 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('$territoire · $instance',
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 10)),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
                     const SizedBox(height: 2),
                     Text(titre,
-                        style: const TextStyle(
-                            color: Colors.white,
+                        style: TextStyle(
+                            color: _C.ivoire,
                             fontSize: 13,
                             fontWeight: FontWeight.w700)),
                     if (forme.isNotEmpty)
@@ -493,7 +493,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
             decoration: BoxDecoration(
               color: _C.nuit2,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Colors.white12),
+              border: Border.all(color: _C.ivoire.withOpacity(0.12)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -503,8 +503,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                         color: _C.or, fontSize: 14, fontWeight: FontWeight.w900)),
                 const SizedBox(height: 4),
                 Text(f['attribution'] as String,
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 12, height: 1.4)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.4)),
                 const SizedBox(height: 6),
                 Row(
                   children: [
@@ -515,8 +515,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                             color: _C.orClair, fontSize: 10)),
                     const Spacer(),
                     Text(f['designation'] as String,
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 10)),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
                   ],
                 ),
               ],
@@ -533,7 +533,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
             decoration: BoxDecoration(
               color: _C.nuit2,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.white10),
+              border: Border.all(color: _C.ivoire.withOpacity(0.10)),
             ),
             child: Row(
               children: [
@@ -556,15 +556,15 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('${p['nom']}',
-                          style: const TextStyle(
-                              color: Colors.white,
+                          style: TextStyle(
+                              color: _C.ivoire,
                               fontSize: 12,
                               fontWeight: FontWeight.w600)),
                       if (p['institutions_rattachees'] != null &&
                           (p['institutions_rattachees'] as String).isNotEmpty)
                         Text('${p['institutions_rattachees']}',
-                            style: const TextStyle(
-                                color: Colors.white54, fontSize: 10)),
+                            style: TextStyle(
+                                color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
                     ],
                   ),
                 ),
@@ -593,8 +593,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                       color: _C.vert, shape: BoxShape.circle),
                   child: Center(
                     child: Text('${g['numero']}',
-                        style: const TextStyle(
-                            color: Colors.white,
+                        style: TextStyle(
+                            color: _C.ivoire,
                             fontWeight: FontWeight.w900,
                             fontSize: 13)),
                   ),
@@ -605,14 +605,14 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('${g['grade']}',
-                          style: const TextStyle(
-                              color: Colors.white,
+                          style: TextStyle(
+                              color: _C.ivoire,
                               fontSize: 14,
                               fontWeight: FontWeight.w700)),
                       const SizedBox(height: 2),
                       Text('${g['etape_parcours'] ?? ""}',
-                          style: const TextStyle(
-                              color: Colors.white70, fontSize: 11)),
+                          style: TextStyle(
+                              color: _C.ivoire.withOpacity(0.70), fontSize: 11)),
                       if (g['fonctions_accessibles'] != null)
                         Text('Fonctions : ${g['fonctions_accessibles']}',
                             style: TextStyle(
@@ -639,14 +639,14 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
             decoration: BoxDecoration(
               color: _C.nuit2,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Colors.white12),
+              border: Border.all(color: _C.ivoire.withOpacity(0.12)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(parts[0],
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 13,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
@@ -667,8 +667,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(parts[2],
-                          style: const TextStyle(
-                              color: Colors.white70, fontSize: 11)),
+                          style: TextStyle(
+                              color: _C.ivoire.withOpacity(0.70), fontSize: 11)),
                     ),
                   ],
                 ),
@@ -679,8 +679,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
         return Padding(
           padding: const EdgeInsets.only(bottom: 6),
           child: Text(l,
-              style: const TextStyle(
-                  color: Colors.white70, fontSize: 12, height: 1.5)),
+              style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5)),
         );
       }).toList(),
     );
@@ -699,8 +699,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
             border: Border(left: BorderSide(color: _C.teal, width: 4)),
           ),
           child: Text(p,
-              style: const TextStyle(
-                  color: Colors.white70, fontSize: 12, height: 1.6)),
+              style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.6)),
         );
       }).toList(),
     );
@@ -724,23 +724,23 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 child: parts.length >= 2
                     ? RichText(
                         text: TextSpan(
-                          style: const TextStyle(
-                              color: Colors.white70,
+                          style: TextStyle(
+                              color: _C.ivoire.withOpacity(0.70),
                               fontSize: 12,
                               height: 1.5),
                           children: [
                             TextSpan(
                                 text: '${parts[0]} : ',
-                                style: const TextStyle(
-                                    color: Colors.white,
+                                style: TextStyle(
+                                    color: _C.ivoire,
                                     fontWeight: FontWeight.w700)),
                             TextSpan(text: parts.sublist(1).join(' : ')),
                           ],
                         ),
                       )
                     : Text(l,
-                        style: const TextStyle(
-                            color: Colors.white70,
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.70),
                             fontSize: 12,
                             height: 1.5)),
               ),
@@ -803,7 +803,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Column(
         children: [
@@ -812,15 +812,15 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           Text('Adoption',
               style: _serif(14, color: _C.orClair)),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Document adopté par le Forum constituant.\nLe Mansa · Le Grammate · Le Président de séance',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
           ),
           const SizedBox(height: 12),
           Text(
             'Version 1.0 · Octobre 2026',
-            style: const TextStyle(color: Colors.white38, fontSize: 10),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 10),
           ),
         ],
       ),
@@ -926,17 +926,17 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
       decoration: BoxDecoration(
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Row(
         children: [
           Icon(Icons.image, color: _C.or, size: 18),
           const SizedBox(width: 10),
-          const Expanded(
+          Expanded(
             child: Text(
               'Image haute résolution bientôt disponible. Le schéma ci-dessus est interactif.',
               style: TextStyle(
-                  color: Colors.white54, fontSize: 11, height: 1.4),
+                  color: _C.ivoire.withOpacity(0.54), fontSize: 11, height: 1.4),
             ),
           ),
         ],
@@ -1019,8 +1019,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                   child: Center(
                     child: Text(
                       '$numero',
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: _C.ivoire,
                         fontWeight: FontWeight.w900,
                         fontSize: 18,
                       ),
@@ -1035,7 +1035,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                       Text(
                         '$territoire · $instance',
                         style: TextStyle(
-                          color: Colors.white.withOpacity(0.7),
+                          color: _C.ivoire.withOpacity(0.7),
                           fontSize: 10,
                           letterSpacing: 1.2,
                           fontWeight: FontWeight.bold,
@@ -1044,8 +1044,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                       const SizedBox(height: 3),
                       Text(
                         titre,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: _C.ivoire,
                           fontSize: 17,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0.5,
@@ -1073,8 +1073,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 ? Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.subdirectory_arrow_right,
-                          color: Colors.white38, size: 16),
+                      Icon(Icons.subdirectory_arrow_right,
+                          color: _C.ivoire.withOpacity(0.38), size: 16),
                       const SizedBox(width: 8),
                       Expanded(child: _instancesDuNiveau(numero)),
                     ],
@@ -1082,15 +1082,15 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Row(
+                      Row(
                         children: [
                           Icon(Icons.subdirectory_arrow_right,
-                              color: Colors.white38, size: 14),
+                              color: _C.ivoire.withOpacity(0.38), size: 14),
                           SizedBox(width: 6),
                           Text(
                             'INSTANCES',
                             style: TextStyle(
-                              color: Colors.white54,
+                              color: _C.ivoire.withOpacity(0.54),
                               fontSize: 9,
                               letterSpacing: 1.5,
                               fontWeight: FontWeight.bold,
@@ -1172,14 +1172,14 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.06),
+                  color: _C.ivoire.withOpacity(0.06),
                   borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: Colors.white12),
+                  border: Border.all(color: _C.ivoire.withOpacity(0.12)),
                 ),
                 child: Text(
                   inst,
-                  style: const TextStyle(
-                    color: Colors.white70,
+                  style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70),
                     fontSize: 10,
                     fontWeight: FontWeight.w500,
                   ),
@@ -1220,7 +1220,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                   color: _C.violet,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.public, color: Colors.white, size: 22),
+                child: Icon(Icons.public, color: _C.ivoire, size: 22),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -1230,10 +1230,10 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                     Text('Carte de la Ligue',
                         style: _serif(20)),
                     const SizedBox(height: 2),
-                    const Text(
+                    Text(
                       '5 régions · 55 Cités · Organigramme sur le continent',
                       style: TextStyle(
-                          color: Colors.white54, fontSize: 11),
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                     ),
                   ],
                 ),
@@ -1248,17 +1248,17 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
             decoration: BoxDecoration(
               color: _C.nuit3,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Colors.white12),
+              border: Border.all(color: _C.ivoire.withOpacity(0.12)),
             ),
             child: Row(
               children: [
                 Icon(Icons.account_tree, color: _C.or, size: 18),
                 const SizedBox(width: 10),
-                const Expanded(
+                Expanded(
                   child: Text(
                     'Afficher l\'organigramme',
                     style: TextStyle(
-                        color: Colors.white70,
+                        color: _C.ivoire.withOpacity(0.70),
                         fontSize: 12,
                         fontWeight: FontWeight.w600),
                   ),
@@ -1341,7 +1341,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
       label: Text(
         label,
         style: TextStyle(
-          color: sel ? Colors.white : Colors.white70,
+          color: sel ? _C.ivoire : _C.ivoire.withOpacity(0.70),
           fontSize: 11,
           fontWeight: FontWeight.w600,
         ),
@@ -1350,7 +1350,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
       onSelected: (_) =>
           setState(() => _carteRegion = sel ? null : code),
       selectedColor: color,
-      backgroundColor: Colors.white10,
+      backgroundColor: _C.ivoire.withOpacity(0.10),
       side: BorderSide(color: color.withOpacity(0.7)),
       showCheckmark: false,
     );
@@ -1397,7 +1397,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           ),
           _legendeIcone(
             icon: Icons.circle,
-            color: Colors.white,
+            color: _C.ivoire,
             label: 'Mwalimu de la Cité',
             count: '1 par pays',
             small: true,
@@ -1478,8 +1478,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(
-                color: Colors.white70,
+              style: TextStyle(
+                color: _C.ivoire.withOpacity(0.70),
                 fontSize: 11.5,
               ),
             ),
@@ -1487,7 +1487,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           Text(
             '($count)',
             style: TextStyle(
-              color: Colors.white38,
+              color: _C.ivoire.withOpacity(0.38),
               fontSize: 10.5,
             ),
           ),
@@ -1514,8 +1514,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(
-                color: Colors.white70,
+              style: TextStyle(
+                color: _C.ivoire.withOpacity(0.70),
                 fontSize: 11,
               ),
             ),
@@ -1543,8 +1543,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           Expanded(
             child: Text(
               nom,
-              style: const TextStyle(
-                color: Colors.white70,
+              style: TextStyle(
+                color: _C.ivoire.withOpacity(0.70),
                 fontSize: 11.5,
               ),
             ),
@@ -1552,13 +1552,13 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.08),
+              color: _C.ivoire.withOpacity(0.08),
               borderRadius: BorderRadius.circular(4),
             ),
             child: Text(
               '$nbCites Cités',
-              style: const TextStyle(
-                color: Colors.white54,
+              style: TextStyle(
+                color: _C.ivoire.withOpacity(0.54),
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
               ),
@@ -1589,20 +1589,20 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           Expanded(
             child: RichText(
               text: TextSpan(
-                style: const TextStyle(
-                  color: Colors.white70,
+                style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.70),
                   fontSize: 11,
                 ),
                 children: [
                   TextSpan(text: nom),
-                  const TextSpan(
+                  TextSpan(
                     text: ' → ',
-                    style: TextStyle(color: Colors.white38),
+                    style: TextStyle(color: _C.ivoire.withOpacity(0.38)),
                   ),
                   TextSpan(
                     text: titre,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: _C.ivoire,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -1669,7 +1669,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Colors.white24,
+                    color: _C.ivoire.withOpacity(0.24),
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -1689,8 +1689,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                     child: Center(
                       child: Text(
                         '3',
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: _C.ivoire,
                           fontWeight: FontWeight.w900,
                           fontSize: 18,
                         ),
@@ -1704,7 +1704,7 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                       children: [
                         Text(
                           c.name,
-                          style: _serif(22, color: Colors.white),
+                          style: _serif(22, color: _C.ivoire),
                         ),
                         const SizedBox(height: 2),
                         Text(
@@ -1738,8 +1738,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                     ),
                     child: Text(
                       region.name,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),
@@ -1755,8 +1755,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                     ),
                     child: Text(
                       'Niveau 3 · $titre',
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                       ),
@@ -1793,8 +1793,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                       'Préside le Forum de la Cité, désigne l\'Épistate, '
                       'promulgue les Résolutions et représente la Cité. '
                       'Rend compte chaque année à l\'Aréopage.',
-                      style: const TextStyle(
-                        color: Colors.white70,
+                      style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.70),
                         fontSize: 12.5,
                         height: 1.6,
                       ),
@@ -1832,14 +1832,14 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.06),
+                            color: _C.ivoire.withOpacity(0.06),
                             borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: Colors.white12),
+                            border: Border.all(color: _C.ivoire.withOpacity(0.12)),
                           ),
                           child: Text(
                             inst,
-                            style: const TextStyle(
-                              color: Colors.white70,
+                            style: TextStyle(
+                              color: _C.ivoire.withOpacity(0.70),
                               fontSize: 11,
                             ),
                           ),
@@ -1866,8 +1866,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                       child: Text(
                         'Chaque Cité reproduit l\'architecture complète de la Ligue '
                         '(Mansa → Ola → Mwalimu) avec en plus la Boulé, les Logistes et le Tamias.',
-                        style: const TextStyle(
-                          color: Colors.white70,
+                        style: TextStyle(
+                          color: _C.ivoire.withOpacity(0.70),
                           fontSize: 11,
                           height: 1.5,
                         ),
@@ -1888,13 +1888,13 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
-                      side: BorderSide(color: Colors.white24),
+                      side: BorderSide(color: _C.ivoire.withOpacity(0.24)),
                     ),
                   ),
-                  child: const Text(
+                  child: Text(
                     'Fermer',
                     style: TextStyle(
-                      color: Colors.white70,
+                      color: _C.ivoire.withOpacity(0.70),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -1917,8 +1917,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
             width: 110,
             child: Text(
               '$label :',
-              style: const TextStyle(
-                color: Colors.white54,
+              style: TextStyle(
+                color: _C.ivoire.withOpacity(0.54),
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
               ),
@@ -1927,8 +1927,8 @@ class _InstitutionsScreenState extends State<InstitutionsScreen> {
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(
-                color: Colors.white70,
+              style: TextStyle(
+                color: _C.ivoire.withOpacity(0.70),
                 fontSize: 11.5,
                 height: 1.4,
               ),

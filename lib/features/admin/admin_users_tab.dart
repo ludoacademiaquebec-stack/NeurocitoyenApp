@@ -14,12 +14,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -150,8 +150,8 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                 Text('Gestion des utilisateurs', style: _serif(18)),
                 Text(
                   '$total utilisateurs · $admins superadmin(s)',
-                  style: const TextStyle(
-                      color: Colors.white54, fontSize: 11),
+                  style: TextStyle(
+                      color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                 ),
               ],
             ),
@@ -176,15 +176,15 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
       child: Column(
         children: [
           TextField(
-            style: const TextStyle(color: Colors.white, fontSize: 13),
+            style: TextStyle(color: _C.ivoire, fontSize: 13),
             decoration: InputDecoration(
               hintText: 'Rechercher pseudo, nom, email, code...',
-              hintStyle: const TextStyle(
-                  color: Colors.white38, fontSize: 12),
-              prefixIcon: const Icon(Icons.search,
-                  color: Colors.white38, size: 18),
+              hintStyle: TextStyle(
+                  color: _C.ivoire.withOpacity(0.38), fontSize: 12),
+              prefixIcon: Icon(Icons.search,
+                  color: _C.ivoire.withOpacity(0.38), size: 18),
               filled: true,
-              fillColor: Colors.white.withOpacity(0.05),
+              fillColor: _C.ivoire.withOpacity(0.05),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
                 borderSide: BorderSide.none,
@@ -218,7 +218,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
         label: Text(
           label,
           style: TextStyle(
-            color: sel ? Colors.black : Colors.white70,
+            color: sel ? Colors.black : _C.ivoire.withOpacity(0.70),
             fontSize: 10,
             fontWeight: FontWeight.w600,
           ),
@@ -226,7 +226,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
         selected: sel,
         onSelected: (_) => setState(() => _filtreRole = code),
         selectedColor: _C.or,
-        backgroundColor: Colors.white10,
+        backgroundColor: _C.ivoire.withOpacity(0.10),
         side: BorderSide(color: _C.or.withOpacity(0.3)),
         showCheckmark: false,
       ),
@@ -240,10 +240,10 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
     final list = _usersFiltres;
 
     if (list.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
           'Aucun utilisateur trouvé',
-          style: TextStyle(color: Colors.white54, fontSize: 13),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13),
         ),
       );
     }
@@ -272,7 +272,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: isAdmin ? _C.or.withOpacity(0.6) : Colors.white12,
+          color: isAdmin ? _C.or.withOpacity(0.6) : _C.ivoire.withOpacity(0.12),
           width: isAdmin ? 2 : 1,
         ),
       ),
@@ -292,7 +292,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                   child: Text(
                     pseudo.isNotEmpty ? pseudo[0].toUpperCase() : '?',
                     style: TextStyle(
-                      color: isAdmin ? Colors.black : Colors.white,
+                      color: isAdmin ? Colors.black : _C.ivoire,
                       fontWeight: FontWeight.w900,
                       fontSize: 16,
                     ),
@@ -309,8 +309,8 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                         Flexible(
                           child: Text(
                             pseudo,
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: _C.ivoire,
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
                             ),
@@ -341,15 +341,15 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                     if (nomComplet.isNotEmpty)
                       Text(
                         nomComplet,
-                        style: const TextStyle(
-                          color: Colors.white70,
+                        style: TextStyle(
+                          color: _C.ivoire.withOpacity(0.70),
                           fontSize: 12,
                         ),
                       ),
                     Text(
                       email,
-                      style: const TextStyle(
-                        color: Colors.white54,
+                      style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.54),
                         fontSize: 10,
                       ),
                     ),
@@ -366,7 +366,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
               _pill(Icons.school, grade, _C.vert),
               _pill(Icons.public, 'Cité $paysId', _C.violet),
               _pill(Icons.attach_money, '$nd ND', _C.or),
-              _pill(Icons.qr_code, code, Colors.white54),
+              _pill(Icons.qr_code, code, _C.ivoire.withOpacity(0.54)),
             ],
           ),
           const SizedBox(height: 12),
@@ -472,7 +472,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
       builder: (ctx) => AlertDialog(
         backgroundColor: _C.nuit2,
         title: Text('Éditer ${u['pseudo']}',
-            style: _serif(16, color: Colors.white)),
+            style: _serif(16, color: _C.ivoire)),
         content: SizedBox(
           width: 500,
           child: SingleChildScrollView(
@@ -492,8 +492,8 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Annuler',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -529,7 +529,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
         builder: (ctx, setS) => AlertDialog(
           backgroundColor: _C.nuit2,
           title: Text('Grade de ${u['pseudo']}',
-              style: _serif(16, color: Colors.white)),
+              style: _serif(16, color: _C.ivoire)),
           content: SizedBox(
             width: 400,
             child: DropdownButtonFormField<String>(
@@ -537,7 +537,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                   ? gradeSel
                   : null,
               dropdownColor: _C.nuit3,
-              style: const TextStyle(color: Colors.white, fontSize: 14),
+              style: TextStyle(color: _C.ivoire, fontSize: 14),
               decoration: InputDecoration(
                 filled: true,
                 fillColor: _C.nuit3,
@@ -551,8 +551,8 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                         value: g['grade'] as String,
                         child: Text(
                           '${g['numero']}. ${g['grade']}',
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 13),
+                          style: TextStyle(
+                              color: _C.ivoire, fontSize: 13),
                         ),
                       ))
                   .toList(),
@@ -562,8 +562,8 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Annuler',
-                  style: TextStyle(color: Colors.white54)),
+              child: Text('Annuler',
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
             ),
             ElevatedButton(
               onPressed: () async {
@@ -574,7 +574,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: _C.vert,
-                foregroundColor: Colors.white,
+                foregroundColor: _C.ivoire,
               ),
               child: const Text('Enregistrer',
                   style: TextStyle(fontWeight: FontWeight.w900)),
@@ -596,13 +596,13 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
       builder: (ctx) => AlertDialog(
         backgroundColor: _C.nuit2,
         title: Text('Neuro-dollars de ${u['pseudo']}',
-            style: _serif(16, color: Colors.white)),
+            style: _serif(16, color: _C.ivoire)),
         content: SizedBox(
           width: 400,
           child: TextField(
             controller: ctrl,
             keyboardType: TextInputType.number,
-            style: const TextStyle(color: Colors.white, fontSize: 18),
+            style: TextStyle(color: _C.ivoire, fontSize: 18),
             decoration: InputDecoration(
               filled: true,
               fillColor: _C.nuit3,
@@ -619,8 +619,8 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Annuler',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -630,7 +630,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: _C.violet,
-              foregroundColor: Colors.white,
+              foregroundColor: _C.ivoire,
             ),
             child: const Text('Enregistrer',
                 style: TextStyle(fontWeight: FontWeight.w900)),
@@ -649,16 +649,16 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
       builder: (ctx) => AlertDialog(
         backgroundColor: _C.nuit2,
         title: Text('Bannir ${u['pseudo']} ?',
-            style: _serif(16, color: Colors.white)),
-        content: const Text(
+            style: _serif(16, color: _C.ivoire)),
+        content: Text(
           'L\'utilisateur sera désactivé (statut = banni). Tu pourras le réactiver plus tard.',
-          style: TextStyle(color: Colors.white70, fontSize: 13),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Annuler',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -667,7 +667,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: _C.rouge,
-              foregroundColor: Colors.white,
+              foregroundColor: _C.ivoire,
             ),
             child: const Text('Bannir'),
           ),
@@ -716,14 +716,14 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
-              style: const TextStyle(
-                  color: Colors.white54, fontSize: 11)),
+              style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
           const SizedBox(height: 6),
           TextField(
             controller: ctrl,
             keyboardType: keyboardType,
             maxLines: maxLines,
-            style: const TextStyle(color: Colors.white, fontSize: 13),
+            style: TextStyle(color: _C.ivoire, fontSize: 13),
             decoration: InputDecoration(
               filled: true,
               fillColor: _C.nuit3,
@@ -795,7 +795,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                     initialValue: pays,
                     decoration: _inputDeco('Pays'),
                     dropdownColor: _C.nuit2,
-                    style: const TextStyle(color: Colors.white),
+                    style: TextStyle(color: _C.ivoire),
                     items: const [
                       DropdownMenuItem(value: 'BJ', child: Text('Bénin')),
                       DropdownMenuItem(value: 'TG', child: Text('Togo')),
@@ -812,7 +812,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                     initialValue: role,
                     decoration: _inputDeco('Rôle'),
                     dropdownColor: _C.nuit2,
-                    style: const TextStyle(color: Colors.white),
+                    style: TextStyle(color: _C.ivoire),
                     items: const [
                       DropdownMenuItem(value: 'membre', child: Text('Membre')),
                       DropdownMenuItem(value: 'admin', child: Text('Admin')),
@@ -827,7 +827,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
           actions: [
             TextButton(
               onPressed: loading ? null : () => Navigator.pop(ctx),
-              child: const Text('Annuler', style: TextStyle(color: Colors.white54)),
+              child: Text('Annuler', style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
             ),
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: _C.or),
@@ -900,7 +900,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
       controller: ctrl,
       obscureText: obscure,
       keyboardType: keyboardType,
-      style: const TextStyle(color: Colors.white),
+      style: TextStyle(color: _C.ivoire),
       decoration: _inputDeco(hint),
     );
   }
@@ -908,11 +908,11 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
   InputDecoration _inputDeco(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
+      hintStyle: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 12),
       filled: true,
       fillColor: _C.nuit3,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Colors.white12)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Colors.white12)),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12))),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12))),
       focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: _C.or)),
     );
   }
@@ -923,7 +923,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
       backgroundColor: rouge ? _C.rouge : _C.nuit2,
       content: Text(msg,
           style: TextStyle(
-              color: rouge ? Colors.white : _C.or, fontSize: 12)),
+              color: rouge ? _C.ivoire : _C.or, fontSize: 12)),
       duration: const Duration(seconds: 2),
     ));
   }

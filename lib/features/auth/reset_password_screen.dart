@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -63,10 +64,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     return TextField(
       controller: c,
       obscureText: true,
-      style: const TextStyle(color: Colors.white),
+      style: TextStyle(color: AppThemeService.instance.ivoire),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: const TextStyle(color: Colors.white54),
+        labelStyle: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.54)),
         filled: true,
         fillColor: const Color(0xFF071D20),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
@@ -90,17 +91,17 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 const Icon(Icons.lock_reset,
                     color: Color(0xFFE0A82E), size: 56),
                 const SizedBox(height: 16),
-                const Text('Choisir un nouveau mot de passe',
+                Text('Choisir un nouveau mot de passe',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                        color: Colors.white,
+                        color: AppThemeService.instance.ivoire,
                         fontSize: 20,
                         fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
                 Text(email ?? 'Session de récupération en cours...',
                     textAlign: TextAlign.center,
                     style:
-                        const TextStyle(color: Colors.white54, fontSize: 12)),
+                        TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.54), fontSize: 12)),
                 const SizedBox(height: 24),
                 if (_error != null) ...[
                   Text(_error!,

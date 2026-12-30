@@ -15,12 +15,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -90,14 +90,14 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: _C.nuit2,
-        title: const Text('Supprimer cette coopérative ?', style: TextStyle(color: Colors.white)),
-        content: Text('La coopérative "${coop['nom']}" sera définitivement supprimée.', style: const TextStyle(color: Colors.white70)),
+        title: Text('Supprimer cette coopérative ?', style: TextStyle(color: _C.ivoire)),
+        content: Text('La coopérative "${coop['nom']}" sera définitivement supprimée.', style: TextStyle(color: _C.ivoire.withOpacity(0.70))),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annuler', style: TextStyle(color: Colors.white70))),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text('Annuler', style: TextStyle(color: _C.ivoire.withOpacity(0.70)))),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: _C.rouge),
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Supprimer', style: TextStyle(color: Colors.white)),
+            child: Text('Supprimer', style: TextStyle(color: _C.ivoire)),
           ),
         ],
       ),
@@ -139,7 +139,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
                     initialValue: niveau,
                     decoration: _inputDeco('Niveau'),
                     dropdownColor: _C.nuit2,
-                    style: const TextStyle(color: Colors.white),
+                    style: TextStyle(color: _C.ivoire),
                     items: ['1', '2', '3', '4', '5'].map((n) => DropdownMenuItem(value: n, child: Text('Niveau $n'))).toList(),
                     onChanged: (v) => setDialogState(() => niveau = v),
                   ),
@@ -148,7 +148,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
                     initialValue: statut,
                     decoration: _inputDeco('Statut'),
                     dropdownColor: _C.nuit2,
-                    style: const TextStyle(color: Colors.white),
+                    style: TextStyle(color: _C.ivoire),
                     items: ['projet', 'comite', 'operationnelle', 'archive'].map((s) => DropdownMenuItem(value: s, child: Text(s.toUpperCase()))).toList(),
                     onChanged: (v) => setDialogState(() => statut = v),
                   ),
@@ -157,7 +157,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
                     initialValue: uniteId,
                     decoration: _inputDeco('Unité territoriale (Quartier / Commune)'),
                     dropdownColor: _C.nuit2,
-                    style: const TextStyle(color: Colors.white),
+                    style: TextStyle(color: _C.ivoire),
                     isExpanded: true,
                     items: _unites
                         .where((u) => u['niveau'] == 1 || u['niveau'] == 3)
@@ -170,7 +170,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Annuler', style: TextStyle(color: Colors.white54))),
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text('Annuler', style: TextStyle(color: _C.ivoire.withOpacity(0.54)))),
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: _C.or),
               onPressed: () {
@@ -222,7 +222,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Coopératives', style: _serif(20, color: _C.orClair)),
-                Text('${_coops.length} coopérative(s) enregistrée(s)', style: const TextStyle(color: Colors.white54, fontSize: 12)),
+                Text('${_coops.length} coopérative(s) enregistrée(s)', style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 12)),
               ],
             ),
           ),
@@ -254,8 +254,8 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
                 selected: sel,
                 onSelected: (_) => setState(() => _filtreStatut = s),
                 selectedColor: _C.or,
-                backgroundColor: Colors.white10,
-                labelStyle: TextStyle(color: sel ? Colors.black : Colors.white70, fontSize: 10, fontWeight: FontWeight.bold),
+                backgroundColor: _C.ivoire.withOpacity(0.10),
+                labelStyle: TextStyle(color: sel ? Colors.black : _C.ivoire.withOpacity(0.70), fontSize: 10, fontWeight: FontWeight.bold),
               ),
             );
           }).toList(),
@@ -271,9 +271,9 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.handshake_outlined, size: 48, color: Colors.white24),
+            Icon(Icons.handshake_outlined, size: 48, color: _C.ivoire.withOpacity(0.24)),
             const SizedBox(height: 12),
-            const Text('Aucune coopérative pour ce filtre', style: TextStyle(color: Colors.white54)),
+            Text('Aucune coopérative pour ce filtre', style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
             const SizedBox(height: 12),
             OutlinedButton(onPressed: () => _showForm(), child: Text('Créer la première coopérative', style: TextStyle(color: _C.or))),
           ],
@@ -291,7 +291,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
           (u) => u['id'] == coop['unite_territoriale_id'],
           orElse: () => {},
         );
-        final colorStatut = statut == 'operationnelle' ? _C.vert : (statut == 'comite' ? _C.or : (statut == 'archive' ? Colors.white24 : _C.violet));
+        final colorStatut = statut == 'operationnelle' ? _C.vert : (statut == 'comite' ? _C.or : (statut == 'archive' ? _C.ivoire.withOpacity(0.24) : _C.violet));
 
         return Container(
           margin: const EdgeInsets.only(bottom: 8),
@@ -321,9 +321,9 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
               const SizedBox(height: 6),
               Row(
                 children: [
-                  Text('Code: ${coop['code'] ?? '—'}', style: const TextStyle(color: Colors.white38, fontSize: 10, fontFamily: 'monospace')),
+                  Text('Code: ${coop['code'] ?? '—'}', style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 10, fontFamily: 'monospace')),
                   const SizedBox(width: 16),
-                  Text('Niv. ${coop['niveau']}', style: const TextStyle(color: Colors.white54, fontSize: 10)),
+                  Text('Niv. ${coop['niveau']}', style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
                   if (unite.isNotEmpty) ...[
                     const SizedBox(width: 16),
                     Icon(Icons.location_on, size: 12, color: _C.teal),
@@ -335,9 +335,9 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
               const SizedBox(height: 6),
               Row(
                 children: [
-                  const Icon(Icons.people, size: 14, color: Colors.white38),
+                  Icon(Icons.people, size: 14, color: _C.ivoire.withOpacity(0.38)),
                   const SizedBox(width: 4),
-                  Text('$nb membre(s)', style: const TextStyle(color: Colors.white70, fontSize: 11)),
+                  Text('$nb membre(s)', style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 11)),
                   const Spacer(),
                   _actionBtn(Icons.edit, 'Éditer', _C.or, () => _showForm(coop: coop)),
                   const SizedBox(width: 6),
@@ -354,7 +354,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
   Widget _field(TextEditingController ctrl, String hint) {
     return TextField(
       controller: ctrl,
-      style: const TextStyle(color: Colors.white),
+      style: TextStyle(color: _C.ivoire),
       decoration: _inputDeco(hint),
     );
   }
@@ -362,11 +362,11 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
   InputDecoration _inputDeco(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
+      hintStyle: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 12),
       filled: true,
       fillColor: _C.nuit3,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Colors.white12)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: const BorderSide(color: Colors.white12)),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12))),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12))),
       focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(8), borderSide: BorderSide(color: _C.or)),
     );
   }
@@ -398,7 +398,7 @@ class _AdminCooperativesTabState extends State<AdminCooperativesTab> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: rouge ? _C.rouge : _C.vert,
-      content: Text(msg, style: const TextStyle(color: Colors.white)),
+      content: Text(msg, style: TextStyle(color: _C.ivoire)),
       duration: const Duration(seconds: 2),
     ));
   }

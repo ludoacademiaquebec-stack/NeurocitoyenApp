@@ -201,9 +201,9 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
                 const SizedBox(height: 10),
                 if (_arrondissement != null) ...[
                   if (_quartiers.isNotEmpty) ...[
-                    const Text(
+                    Text(
                       'Quartier existant (optionnel)',
-                      style: TextStyle(color: Colors.white54, fontSize: 11),
+                      style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                     ),
                     const SizedBox(height: 6),
                     _dropdown(
@@ -215,18 +215,18 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
                     const SizedBox(height: 12),
                   ],
                   if (_quartierExistant == null) ...[
-                    const Text(
+                    Text(
                       'Ou crée ton quartier',
-                      style: TextStyle(color: Colors.white54, fontSize: 11),
+                      style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                     ),
                     const SizedBox(height: 6),
                     _field(_quartierCtrl,
                         'Ex : Djègan-Kpèvi, Agla, Fidjrossè...'),
                     const SizedBox(height: 6),
-                    const Text(
+                    Text(
                       '⚠️ Ce quartier sera activé après validation par la Cité.',
                       style: TextStyle(
-                          color: Colors.white38,
+                          color: _C.ivoire.withOpacity(0.38),
                           fontSize: 10,
                           fontStyle: FontStyle.italic),
                     ),
@@ -259,8 +259,8 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
                 const SizedBox(height: 12),
                 TextButton(
                   onPressed: () => context.pop(),
-                  child: const Text('Annuler',
-                      style: TextStyle(color: Colors.white54)),
+                  child: Text('Annuler',
+                      style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
                 ),
               ],
             ),
@@ -296,7 +296,7 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
             '3. À 5 membres, la coopérative devient "comité".\n'
             '4. Vous démarrez la phase pré-commerce (marketing, AGORA).\n'
             '5. Après validation, vous démarrez le commerce.',
-            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.6),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.6),
           ),
           SizedBox(height: 8),
           Text(
@@ -315,7 +315,7 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -332,7 +332,7 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
             '• La part sociale est de 5 000 FCFA.\n'
             '• Un membre, une voix.\n'
             '• Pas de rémunération liée au recrutement.',
-            style: TextStyle(color: Colors.white54, fontSize: 11, height: 1.6),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11, height: 1.6),
           ),
         ],
       ),
@@ -353,19 +353,19 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
     return TextField(
       controller: ctrl,
       maxLines: maxLines,
-      style: const TextStyle(color: Colors.white, fontSize: 13),
+      style: TextStyle(color: _C.ivoire, fontSize: 13),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
+        hintStyle: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 12),
         filled: true,
         fillColor: _C.nuit3,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Colors.white12),
+          borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Colors.white12),
+          borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
@@ -386,19 +386,19 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
       initialValue: value,
       isExpanded: true,
       dropdownColor: _C.nuit2,
-      style: const TextStyle(color: Colors.white, fontSize: 13),
+      style: TextStyle(color: _C.ivoire, fontSize: 13),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
+        hintStyle: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 12),
         filled: true,
         fillColor: disabled ? _C.nuit3.withValues(alpha: 0.5) : _C.nuit3,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Colors.white12),
+          borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Colors.white12),
+          borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
@@ -409,7 +409,7 @@ class _CreerCoopScreenState extends State<CreerCoopScreen> {
           .map((e) => DropdownMenuItem<Map<String, dynamic>>(
                 value: e,
                 child: Text(e['nom'] as String? ?? '—',
-                    style: const TextStyle(color: Colors.white, fontSize: 13)),
+                    style: TextStyle(color: _C.ivoire, fontSize: 13)),
               ))
           .toList(),
       onChanged: disabled ? null : onChanged,

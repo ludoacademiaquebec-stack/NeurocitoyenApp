@@ -21,12 +21,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -278,7 +278,7 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
     if (isInstitut) {
       borderColor = _C.or;
     } else if (estVerrouille) {
-      borderColor = Colors.white24;
+      borderColor = _C.ivoire.withOpacity(0.24);
     } else {
       borderColor = _C.teal;
     }
@@ -310,18 +310,18 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
                     decoration: BoxDecoration(
                       color: isInstitut
                           ? _C.or
-                          : (estVerrouille ? Colors.white10 : _C.teal),
+                          : (estVerrouille ? _C.ivoire.withOpacity(0.10) : _C.teal),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Center(
                       child: estVerrouille
-                          ? const Icon(Icons.lock,
-                              color: Colors.white54, size: 22)
+                          ? Icon(Icons.lock,
+                              color: _C.ivoire.withOpacity(0.54), size: 22)
                           : Icon(
                               isInstitut
                                   ? Icons.self_improvement
                                   : Icons.school,
-                              color: isInstitut ? Colors.black : Colors.white,
+                              color: isInstitut ? Colors.black : _C.ivoire,
                               size: 24,
                             ),
                     ),
@@ -340,7 +340,7 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
                                 color: isInstitut
                                     ? _C.or.withOpacity(0.2)
                                     : (estVerrouille
-                                        ? Colors.white10
+                                        ? _C.ivoire.withOpacity(0.10)
                                         : _C.teal.withOpacity(0.2)),
                                 borderRadius: BorderRadius.circular(4),
                               ),
@@ -350,7 +350,7 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
                                     color: isInstitut
                                         ? _C.or
                                         : (estVerrouille
-                                            ? Colors.white38
+                                            ? _C.ivoire.withOpacity(0.38)
                                             : _C.teal),
                                     fontSize: 10,
                                     fontWeight: FontWeight.w900),
@@ -376,8 +376,8 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
                             const SizedBox(width: 6),
                             Text(
                               '${cursusEcole.length} cursus',
-                              style: const TextStyle(
-                                  color: Colors.white54, fontSize: 10),
+                              style: TextStyle(
+                                  color: _C.ivoire.withOpacity(0.54), fontSize: 10),
                             ),
                           ],
                         ),
@@ -386,8 +386,8 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
                           '${e['nom']}',
                           style: TextStyle(
                               color: estVerrouille
-                                  ? Colors.white54
-                                  : Colors.white,
+                                  ? _C.ivoire.withOpacity(0.54)
+                                  : _C.ivoire,
                               fontSize: 15,
                               fontWeight: FontWeight.w900),
                         ),
@@ -396,8 +396,8 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
                             '${e['sous_titre']}',
                             style: TextStyle(
                                 color: estVerrouille
-                                    ? Colors.white38
-                                    : Colors.white54,
+                                    ? _C.ivoire.withOpacity(0.38)
+                                    : _C.ivoire.withOpacity(0.54),
                                 fontSize: 11),
                           ),
                       ],
@@ -405,7 +405,7 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
                   ),
                   Icon(
                     estVerrouille ? Icons.lock : Icons.arrow_forward,
-                    color: estVerrouille ? Colors.white38 : borderColor,
+                    color: estVerrouille ? _C.ivoire.withOpacity(0.38) : borderColor,
                     size: 20,
                   ),
                 ],
@@ -448,14 +448,14 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('${cu['nom']}',
-                      style: const TextStyle(
-                          color: Colors.white,
+                      style: TextStyle(
+                          color: _C.ivoire,
                           fontSize: 12,
                           fontWeight: FontWeight.w700)),
                   if (cu['sous_titre'] != null)
                     Text('${cu['sous_titre']}',
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 10)),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
                 ],
               ),
             ),
@@ -494,7 +494,7 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: estVerrouille
-                ? Colors.white24
+                ? _C.ivoire.withOpacity(0.24)
                 : _C.or.withOpacity(0.4),
           ),
         ),
@@ -505,12 +505,12 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
               height: 42,
               decoration: BoxDecoration(
                 color: estVerrouille
-                    ? Colors.white10
+                    ? _C.ivoire.withOpacity(0.10)
                     : _C.or.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: estVerrouille
-                  ? const Icon(Icons.lock, color: Colors.white54, size: 20)
+                  ? Icon(Icons.lock, color: _C.ivoire.withOpacity(0.54), size: 20)
                   : Icon(Icons.school, color: _C.or, size: 20),
             ),
             const SizedBox(width: 12),
@@ -522,16 +522,16 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
                     '${f['titre']}',
                     style: TextStyle(
                         color: estVerrouille
-                            ? Colors.white54
-                            : Colors.white,
+                            ? _C.ivoire.withOpacity(0.54)
+                            : _C.ivoire,
                         fontSize: 13,
                         fontWeight: FontWeight.w700),
                   ),
                   if (f['sous_titre'] != null)
                     Text(
                       '${f['sous_titre']}',
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 11),
+                      style: TextStyle(
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                     ),
                 ],
               ),
@@ -542,14 +542,14 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
                 Text('${f['prix_fcfa'] ?? 5000} F',
                     style: TextStyle(
                         color: estVerrouille
-                            ? Colors.white38
+                            ? _C.ivoire.withOpacity(0.38)
                             : _C.orClair,
                         fontSize: 11,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 4),
                 Icon(
                   estVerrouille ? Icons.lock : Icons.chevron_right,
-                  color: estVerrouille ? Colors.white38 : _C.or,
+                  color: estVerrouille ? _C.ivoire.withOpacity(0.38) : _C.or,
                   size: 18,
                 ),
               ],
@@ -594,13 +594,13 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('${w['titre']}',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 13,
                         fontWeight: FontWeight.w700)),
                 Text('$date · $heure · ${w['formateur'] ?? '—'}',
-                    style: const TextStyle(
-                        color: Colors.white54, fontSize: 10)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
               ],
             ),
           ),
@@ -615,15 +615,15 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
       decoration: BoxDecoration(
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Row(
         children: [
-          Icon(icon, color: Colors.white38, size: 24),
+          Icon(icon, color: _C.ivoire.withOpacity(0.38), size: 24),
           const SizedBox(width: 12),
           Text(text,
               style:
-                  const TextStyle(color: Colors.white54, fontSize: 13)),
+                  TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13)),
         ],
       ),
     );
@@ -642,18 +642,18 @@ class _UniversiteScreenState extends State<UniversiteScreen> {
             Icon(Icons.lock, color: _C.or, size: 24),
             const SizedBox(width: 10),
             Text('Accès verrouillé',
-                style: _serif(16, color: Colors.white)),
+                style: _serif(16, color: _C.ivoire)),
           ],
         ),
-        content: const Text(
+        content: Text(
           'Tu dois d\'abord valider les 5 modules du Mur Invisible dans l\'Institut de la Neurocitoyenneté.',
-          style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.5),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 13, height: 1.5),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Plus tard',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Plus tard',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () {

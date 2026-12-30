@@ -17,12 +17,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -204,13 +204,13 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
             child: LinearProgressIndicator(
               value: _progression,
               minHeight: 10,
-              backgroundColor: Colors.white10,
+              backgroundColor: _C.ivoire.withOpacity(0.10),
               valueColor: AlwaysStoppedAnimation(_C.or),
             ),
           ),
           const SizedBox(height: 8),
           Text('${(_progression * 100).round()}% du parcours complété',
-              style: const TextStyle(color: Colors.white54, fontSize: 11)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
         ],
       ),
     );
@@ -260,7 +260,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
               : estEnCours
                   ? _C.or.withOpacity(0.6)
                   : estVerrouille
-                      ? Colors.white12
+                      ? _C.ivoire.withOpacity(0.12)
                       : couleur.withOpacity(0.5),
           width: estValide || estEnCours ? 2 : 1,
         ),
@@ -277,18 +277,18 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
                   height: 44,
                   decoration: BoxDecoration(
                     color: estVerrouille
-                        ? Colors.white10
+                        ? _C.ivoire.withOpacity(0.10)
                         : (estValide ? _C.vert : couleur),
                     shape: BoxShape.circle,
                   ),
                   child: Center(
                     child: estVerrouille
-                        ? const Icon(Icons.lock, color: Colors.white54, size: 20)
+                        ? Icon(Icons.lock, color: _C.ivoire.withOpacity(0.54), size: 20)
                         : estValide
-                            ? const Icon(Icons.check, color: Colors.white, size: 24)
+                            ? Icon(Icons.check, color: _C.ivoire, size: 24)
                             : Text('$numero',
-                                style: const TextStyle(
-                                    color: Colors.white,
+                                style: TextStyle(
+                                    color: _C.ivoire,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 18)),
                   ),
@@ -300,20 +300,20 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
                     children: [
                       Text('Étape $numero',
                           style: TextStyle(
-                              color: estVerrouille ? Colors.white38 : _C.or,
+                              color: estVerrouille ? _C.ivoire.withOpacity(0.38) : _C.or,
                               fontSize: 10,
                               letterSpacing: 2,
                               fontWeight: FontWeight.bold)),
                       const SizedBox(height: 2),
                       Text(titre,
                           style: TextStyle(
-                              color: estVerrouille ? Colors.white54 : Colors.white,
+                              color: estVerrouille ? _C.ivoire.withOpacity(0.54) : _C.ivoire,
                               fontSize: 16,
                               fontWeight: FontWeight.w700)),
                       if (sousTitre.isNotEmpty)
                         Text(sousTitre,
-                            style: const TextStyle(
-                                color: Colors.white54, fontSize: 11)),
+                            style: TextStyle(
+                                color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                     ],
                   ),
                 ),
@@ -354,8 +354,8 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(description,
-                  style: const TextStyle(
-                      color: Colors.white70, fontSize: 12, height: 1.5)),
+                  style: TextStyle(
+                      color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5)),
             ),
           if (estVerrouille && prerequisDesc.isNotEmpty)
             Padding(
@@ -363,19 +363,19 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
               child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.04),
+                  color: _C.ivoire.withOpacity(0.04),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.white12),
+                  border: Border.all(color: _C.ivoire.withOpacity(0.12)),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.info_outline,
-                        color: Colors.white54, size: 16),
+                    Icon(Icons.info_outline,
+                        color: _C.ivoire.withOpacity(0.54), size: 16),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text('Pour débloquer : $prerequisDesc',
-                          style: const TextStyle(
-                              color: Colors.white54,
+                          style: TextStyle(
+                              color: _C.ivoire.withOpacity(0.54),
                               fontSize: 11,
                               height: 1.4)),
                     ),
@@ -432,10 +432,10 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
                     onPressed: () => _onEtapeTap(numero),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: estValide
-                          ? Colors.white10
+                          ? _C.ivoire.withOpacity(0.10)
                           : (estEnCours ? _C.orClair : _C.or),
                       foregroundColor:
-                          estValide ? Colors.white : Colors.black,
+                          estValide ? _C.ivoire : Colors.black,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 18, vertical: 10),
                       shape: RoundedRectangleBorder(
@@ -464,9 +464,9 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.06),
+        color: _C.ivoire.withOpacity(0.06),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -474,7 +474,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
           Icon(icon, color: _C.orClair, size: 11),
           const SizedBox(width: 4),
           Text(label,
-              style: const TextStyle(color: Colors.white70, fontSize: 10)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 10)),
         ],
       ),
     );
@@ -524,14 +524,14 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
             ],
           ),
           const SizedBox(height: 4),
-          const Text('Ce que tu obtiens dès l\'adhésion',
-              style: TextStyle(color: Colors.white54, fontSize: 11)),
+          Text('Ce que tu obtiens dès l\'adhésion',
+              style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
           const SizedBox(height: 14),
           ...avantages.map((a) => Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Text(a,
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 12, height: 1.5)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5)),
               )),
         ],
       ),
@@ -626,13 +626,13 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(label,
-                  style: const TextStyle(
-                      color: Colors.white,
+                  style: TextStyle(
+                      color: _C.ivoire,
                       fontSize: 13,
                       fontWeight: FontWeight.w600)),
               const SizedBox(height: 2),
               Text(sousLabel,
-                  style: const TextStyle(color: Colors.white54, fontSize: 11)),
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
             ],
           ),
         ),
@@ -669,15 +669,15 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
             Text('Montant : ${ConfigService.formatPrix(prixPart)}',
                 style: TextStyle(color: _C.orClair, fontSize: 13)),
             const SizedBox(height: 16),
-            const Text('Choisis ton mode de paiement :',
-                style: TextStyle(color: Colors.white70, fontSize: 12)),
+            Text('Choisis ton mode de paiement :',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12)),
             const SizedBox(height: 12),
             ...modes.map((m) => Container(
                   margin: const EdgeInsets.only(bottom: 8),
                   child: ListTile(
                     leading: Icon(m['icone'] as IconData, color: _C.or),
                     title: Text(m['nom'] as String,
-                        style: const TextStyle(color: Colors.white)),
+                        style: TextStyle(color: _C.ivoire)),
                     trailing:
                         Icon(Icons.chevron_right, color: _C.or),
                     onTap: () {
@@ -686,7 +686,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
                     },
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
-                        side: const BorderSide(color: Colors.white12)),
+                        side: BorderSide(color: _C.ivoire.withOpacity(0.12))),
                     tileColor: _C.nuit3,
                   ),
                 )),
@@ -705,7 +705,7 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Column(
         children: [
@@ -714,13 +714,13 @@ class _MonCheminementScreenState extends State<MonCheminementScreen> {
           Text(
             'Aucune rémunération pour avoir invité quelqu\'un.\nTa part sociale est remboursable à la sortie.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
           ),
           SizedBox(height: 8),
           Text(
             'Les montants sont en FCFA et seront adaptés dans les pays hors zone CFA.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white38, fontSize: 10, height: 1.5),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 10, height: 1.5),
           ),
         ],
       ),

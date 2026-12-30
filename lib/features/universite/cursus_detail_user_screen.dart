@@ -21,12 +21,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -250,7 +250,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: rouge ? _C.rouge : _C.nuit2,
       content: Text(msg,
-          style: TextStyle(color: rouge ? Colors.white : _C.or, fontSize: 12)),
+          style: TextStyle(color: rouge ? _C.ivoire : _C.or, fontSize: 12)),
       duration: const Duration(seconds: 3),
     ));
   }
@@ -299,7 +299,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text('${s['nom_cohorte']}',
-                    style: _serif(16, color: Colors.white)),
+                    style: _serif(16, color: _C.ivoire)),
               ),
               if (inscrit)
                 Container(
@@ -318,9 +318,9 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
             ],
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
               'Une séance en groupe par module. Après chaque séance, reviens ici échanger avec le professeur IA du module et passer ton évaluation.',
-              style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5)),
           const SizedBox(height: 12),
           ...seances.map((x) {
             final mod = _modules.firstWhere((m) => m['id'] == x['module_id'],
@@ -340,14 +340,14 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Module ${x['numero']} · ${mod['titre'] ?? ''}',
-                            style: const TextStyle(
-                                color: Colors.white,
+                            style: TextStyle(
+                                color: _C.ivoire,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700)),
                         const SizedBox(height: 3),
                         Text(_fmtDate(x['date_seance']),
-                            style: const TextStyle(
-                                color: Colors.white54, fontSize: 11)),
+                            style: TextStyle(
+                                color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                       ],
                     ),
                   ),
@@ -366,7 +366,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                               fontWeight: FontWeight.w900, fontSize: 12)),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: _C.teal,
-                        foregroundColor: Colors.white,
+                        foregroundColor: _C.ivoire,
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10)),
                       ),
@@ -386,7 +386,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                 onPressed: () => _inscrire(s),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _C.vert,
-                  foregroundColor: Colors.white,
+                  foregroundColor: _C.ivoire,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
@@ -422,10 +422,10 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                 width: 50,
                 height: 50,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: _C.ivoire.withOpacity(0.24),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(Icons.book, color: Colors.white, size: 24),
+                child: Icon(Icons.book, color: _C.ivoire, size: 24),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -434,8 +434,8 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                   children: [
                     Text(
                       '${_cursus['ecole_code'] ?? 'CURSUS'}',
-                      style: const TextStyle(
-                        color: Colors.white70,
+                      style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.70),
                         fontSize: 10,
                         letterSpacing: 2,
                         fontWeight: FontWeight.bold,
@@ -444,7 +444,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                     Text(
                       '${_cursus['nom'] ?? ''}',
                       style: _serif(22,
-                          color: Colors.white, weight: FontWeight.w900),
+                          color: _C.ivoire, weight: FontWeight.w900),
                     ),
                   ],
                 ),
@@ -455,8 +455,8 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
           if (_cursus['description'] != null)
             Text(
               '${_cursus['description']}',
-              style: const TextStyle(
-                  color: Colors.white70, fontSize: 12, height: 1.5),
+              style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
             ),
           const SizedBox(height: 14),
           Wrap(
@@ -464,8 +464,8 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
             runSpacing: 8,
             children: [
               _badge(Icons.schedule, '${_cursus['duree_semaines'] ?? 4} sem.',
-                  Colors.white),
-              _badge(Icons.book, '${_modules.length} modules', Colors.white),
+                  _C.ivoire),
+              _badge(Icons.book, '${_modules.length} modules', _C.ivoire),
               if (_cursus['prix_fcfa'] == 0)
                 _badge(Icons.money_off, 'GRATUIT', _C.vert)
               else
@@ -482,7 +482,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.15),
+        color: _C.ivoire.withOpacity(0.15),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -542,14 +542,14 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
             child: LinearProgressIndicator(
               value: _progressionCursus,
               minHeight: 10,
-              backgroundColor: Colors.white10,
+              backgroundColor: _C.ivoire.withOpacity(0.10),
               valueColor: AlwaysStoppedAnimation(_C.or),
             ),
           ),
           const SizedBox(height: 8),
           Text('${(_progressionCursus * 100).round()}% complété',
               style:
-                  const TextStyle(color: Colors.white54, fontSize: 11)),
+                  TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
         ],
       ),
     );
@@ -579,7 +579,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
     } else if (estEnCours) {
       borderColor = _C.or;
     } else if (estVerrouille) {
-      borderColor = Colors.white24;
+      borderColor = _C.ivoire.withOpacity(0.24);
     } else {
       borderColor = _C.violet;
     }
@@ -607,20 +607,20 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                   height: 42,
                   decoration: BoxDecoration(
                     color: estVerrouille
-                        ? Colors.white10
+                        ? _C.ivoire.withOpacity(0.10)
                         : (estValide ? _C.vert : borderColor),
                     shape: BoxShape.circle,
                   ),
                   child: Center(
                     child: estVerrouille
-                        ? const Icon(Icons.lock,
-                            color: Colors.white54, size: 18)
+                        ? Icon(Icons.lock,
+                            color: _C.ivoire.withOpacity(0.54), size: 18)
                         : estValide
-                            ? const Icon(Icons.check,
-                                color: Colors.white, size: 22)
+                            ? Icon(Icons.check,
+                                color: _C.ivoire, size: 22)
                             : Text('$numero',
-                                style: const TextStyle(
-                                    color: Colors.white,
+                                style: TextStyle(
+                                    color: _C.ivoire,
                                     fontWeight: FontWeight.w900,
                                     fontSize: 16)),
                   ),
@@ -633,7 +633,7 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                       Text(
                         'Module $numero',
                         style: TextStyle(
-                            color: estVerrouille ? Colors.white38 : _C.or,
+                            color: estVerrouille ? _C.ivoire.withOpacity(0.38) : _C.or,
                             fontSize: 10,
                             letterSpacing: 2,
                             fontWeight: FontWeight.bold),
@@ -643,15 +643,15 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
                         titre,
                         style: TextStyle(
                             color: estVerrouille
-                                ? Colors.white54
-                                : Colors.white,
+                                ? _C.ivoire.withOpacity(0.54)
+                                : _C.ivoire,
                             fontSize: 15,
                             fontWeight: FontWeight.w700),
                       ),
                       if (sousTitre.isNotEmpty)
                         Text(sousTitre,
-                            style: const TextStyle(
-                                color: Colors.white54, fontSize: 11)),
+                            style: TextStyle(
+                                color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                     ],
                   ),
                 ),
@@ -690,11 +690,11 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
             const SizedBox(height: 10),
             Row(
               children: [
-                const Icon(Icons.schedule, color: Colors.white38, size: 12),
+                Icon(Icons.schedule, color: _C.ivoire.withOpacity(0.38), size: 12),
                 const SizedBox(width: 4),
                 Text('$duree h',
-                    style: const TextStyle(
-                        color: Colors.white54, fontSize: 11)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                 const Spacer(),
                 if (!estVerrouille)
                   Row(
@@ -737,17 +737,17 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
       ),
       child: Column(
         children: [
-          const Icon(Icons.workspace_premium, color: Colors.white, size: 48),
+          Icon(Icons.workspace_premium, color: _C.ivoire, size: 48),
           const SizedBox(height: 10),
           Text('Félicitations !',
-              style: _serif(22, color: Colors.white,
+              style: _serif(22, color: _C.ivoire,
                   weight: FontWeight.w900)),
           const SizedBox(height: 6),
           Text(
             'Tu as validé les 5 premiers modules du Parcours Neurocitoyen.',
             textAlign: TextAlign.center,
-            style: const TextStyle(
-                color: Colors.white70, fontSize: 13, height: 1.5),
+            style: TextStyle(
+                color: _C.ivoire.withOpacity(0.70), fontSize: 13, height: 1.5),
           ),
           const SizedBox(height: 12),
           const SizedBox(height: 16),
@@ -755,14 +755,14 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
             onPressed: () => GoRouter.of(context).go('/certificats'),
             icon: const Icon(Icons.workspace_premium, size: 18),
             label: const Text('Voir mon certificat'),
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Color(0xFF0F4A2F)),
+            style: ElevatedButton.styleFrom(backgroundColor: _C.ivoire, foregroundColor: Color(0xFF0F4A2F)),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             onPressed: () => GoRouter.of(context).go('/universite'),
             icon: const Icon(Icons.groups, size: 18),
             label: const Text('Continuer - Etapes 6 et 7 : Ecole de l\'Entrepreneuriat Collectif'),
-            style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Colors.white)),
+            style: OutlinedButton.styleFrom(foregroundColor: _C.ivoire, side: BorderSide(color: _C.ivoire)),
           ),
           const SizedBox(height: 12),
           if (_cursus['certification_titre'] != null)
@@ -770,13 +770,13 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
               padding:
                   const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               decoration: BoxDecoration(
-                color: Colors.white24,
+                color: _C.ivoire.withOpacity(0.24),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
                 '${_cursus['certification_titre']}',
-                style: const TextStyle(
-                    color: Colors.white,
+                style: TextStyle(
+                    color: _C.ivoire,
                     fontSize: 12,
                     fontWeight: FontWeight.bold),
               ),
@@ -801,13 +801,13 @@ class _CursusDetailUserScreenState extends State<CursusDetailUserScreen> {
             Icon(Icons.lock, color: _C.or, size: 22),
             const SizedBox(width: 10),
             Text('Module verrouillé',
-                style: _serif(16, color: Colors.white)),
+                style: _serif(16, color: _C.ivoire)),
           ],
         ),
         content: Text(
           'Tu dois d\'abord valider le module précédent : "$prevTitre".\n\nLe seuil de validation est de 85%.',
-          style: const TextStyle(
-              color: Colors.white70, fontSize: 13, height: 1.5),
+          style: TextStyle(
+              color: _C.ivoire.withOpacity(0.70), fontSize: 13, height: 1.5),
         ),
         actions: [
           TextButton(

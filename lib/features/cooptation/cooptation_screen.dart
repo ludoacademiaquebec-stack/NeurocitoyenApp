@@ -15,12 +15,12 @@ class _C {
   static Color get vert => AppThemeService.instance.vert;
 }
 
-TextStyle _serif(double size, {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+TextStyle _serif(double size, {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -123,10 +123,10 @@ class _CooptationScreenState extends State<CooptationScreen> {
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: _codeParrain));
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
+                    SnackBar(
                       backgroundColor: Colors.black87,
                       content: Text('Code copié !',
-                          style: TextStyle(color: Colors.white)),
+                          style: TextStyle(color: _C.ivoire)),
                     ),
                   );
                 },
@@ -162,7 +162,7 @@ class _CooptationScreenState extends State<CooptationScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Column(
         children: [
@@ -171,7 +171,7 @@ class _CooptationScreenState extends State<CooptationScreen> {
           Text(value, style: _serif(20)),
           const SizedBox(height: 2),
           Text(label,
-              style: const TextStyle(color: Colors.white54, fontSize: 10)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
         ],
       ),
     );
@@ -193,17 +193,17 @@ class _CooptationScreenState extends State<CooptationScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
-      child: const Column(
+      child: Column(
         children: [
-          Icon(Icons.account_tree, color: Colors.white38, size: 40),
+          Icon(Icons.account_tree, color: _C.ivoire.withOpacity(0.38), size: 40),
           SizedBox(height: 10),
           Text('Aucun filleul pour l\'instant',
-              style: TextStyle(color: Colors.white54, fontSize: 13)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13)),
           SizedBox(height: 4),
           Text('Partage ton code de cooptation pour commencer',
-              style: TextStyle(color: Colors.white38, fontSize: 11),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 11),
               textAlign: TextAlign.center),
         ],
       ),
@@ -238,14 +238,14 @@ class _CooptationScreenState extends State<CooptationScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Membre $shortId',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 13,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 2),
                 Text(
                   'Génération $gen${date.length >= 10 ? ' · ${date.substring(0, 10)}' : ''}',
-                  style: const TextStyle(color: Colors.white54, fontSize: 11),
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                 ),
               ],
             ),

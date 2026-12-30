@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/app_theme_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class VerifierScreen extends StatefulWidget {
@@ -29,6 +30,6 @@ class _VerifierScreenState extends State<VerifierScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(backgroundColor: const Color(0xFF0B2B2F), appBar: AppBar(title: const Text('Vérifier un certificat'), backgroundColor: const Color(0xFF0B2B2F)), body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [const Text('LIGUE PANAFRICAINE DE LA NEUROCITOYENNETÉ', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFE0A82E), fontWeight: FontWeight.bold)), const SizedBox(height: 20), Text(_etat, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold)), const SizedBox(height: 12), Text(_detail, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70))]))));
+    return Scaffold(backgroundColor: const AppThemeService.instance.nuit, appBar: AppBar(title: const Text('Vérifier un certificat'), backgroundColor: const AppThemeService.instance.nuit), body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [const Text('LIGUE PANAFRICAINE DE LA NEUROCITOYENNETÉ', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFFE0A82E), fontWeight: FontWeight.bold)), const SizedBox(height: 20), Text(_etat, textAlign: TextAlign.center, style: TextStyle(color: AppThemeService.instance.ivoire, fontSize: 22, fontWeight: FontWeight.bold)), const SizedBox(height: 12), Text(_detail, textAlign: TextAlign.center, style: TextStyle(color: AppThemeService.instance.ivoire.withOpacity(0.70)))]))));
   }
 }

@@ -135,21 +135,21 @@ class _AdminEtapeDetailScreenState extends State<AdminEtapeDetailScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: _C.nuit2,
-        title: const Text('Supprimer cette étape ?',
-            style: TextStyle(color: Colors.white)),
+        title: Text('Supprimer cette étape ?',
+            style: TextStyle(color: _C.ivoire)),
         content: Text(
             'L\'étape "${widget.etape!['titre']}" sera supprimée définitivement.',
-            style: const TextStyle(color: Colors.white70)),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70))),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
-              child: const Text('Annuler',
-                  style: TextStyle(color: Colors.white70))),
+              child: Text('Annuler',
+                  style: TextStyle(color: _C.ivoire.withOpacity(0.70)))),
           FilledButton(
               style: FilledButton.styleFrom(backgroundColor: _C.rouge),
               onPressed: () => Navigator.pop(ctx, true),
-              child: const Text('Supprimer',
-                  style: TextStyle(color: Colors.white))),
+              child: Text('Supprimer',
+                  style: TextStyle(color: _C.ivoire))),
         ],
       ),
     );
@@ -188,7 +188,7 @@ class _AdminEtapeDetailScreenState extends State<AdminEtapeDetailScreen> {
       backgroundColor: _C.nuit,
       appBar: AppBar(
         backgroundColor: _C.nuit,
-        foregroundColor: Colors.white,
+        foregroundColor: _C.ivoire,
         title: Text(_isNew ? 'Nouvelle étape' : 'Étape ${widget.etape!['numero']}'),
         actions: [
           if (!_isNew)
@@ -246,8 +246,8 @@ class _AdminEtapeDetailScreenState extends State<AdminEtapeDetailScreen> {
                 const SizedBox(height: 12),
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Annuler',
-                      style: TextStyle(color: Colors.white54)),
+                  child: Text('Annuler',
+                      style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
                 ),
               ],
             ),
@@ -269,19 +269,19 @@ class _AdminEtapeDetailScreenState extends State<AdminEtapeDetailScreen> {
       controller: ctrl,
       maxLines: maxLines,
       keyboardType: keyboardType,
-      style: const TextStyle(color: Colors.white, fontSize: 13),
+      style: TextStyle(color: _C.ivoire, fontSize: 13),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
+        hintStyle: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 12),
         filled: true,
         fillColor: _C.nuit3,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Colors.white12),
+          borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Colors.white12),
+          borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
@@ -303,7 +303,7 @@ class _AdminEtapeDetailScreenState extends State<AdminEtapeDetailScreen> {
   Widget _switchTile(String label, bool val, Function(bool) onChanged) {
     return SwitchListTile(
       title: Text(label,
-          style: const TextStyle(color: Colors.white, fontSize: 13)),
+          style: TextStyle(color: _C.ivoire, fontSize: 13)),
       value: val,
       onChanged: onChanged,
       activeThumbColor: _C.or,
@@ -315,7 +315,7 @@ class _AdminEtapeDetailScreenState extends State<AdminEtapeDetailScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: rouge ? _C.rouge : _C.vert,
-      content: Text(msg, style: const TextStyle(color: Colors.white)),
+      content: Text(msg, style: TextStyle(color: _C.ivoire)),
       duration: const Duration(seconds: 2),
     ));
   }

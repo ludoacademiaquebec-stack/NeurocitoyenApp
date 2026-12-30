@@ -14,12 +14,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -153,13 +153,13 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
             label: Text(
               cat == 'tous' ? 'Tous' : cat,
               style: TextStyle(
-                color: sel ? Colors.black : Colors.white70,
+                color: sel ? Colors.black : _C.ivoire.withOpacity(0.70),
                 fontSize: 11,
               ),
             ),
             selected: sel,
             selectedColor: _C.or,
-            backgroundColor: Colors.white10,
+            backgroundColor: _C.ivoire.withOpacity(0.10),
             side: BorderSide(color: _C.or.withOpacity(0.3)),
             onSelected: (_) => setState(() => _filtre = cat),
             showCheckmark: false,
@@ -175,18 +175,18 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
-      child: const Column(
+      child: Column(
         children: [
-          Icon(Icons.inventory_2, color: Colors.white38, size: 48),
+          Icon(Icons.inventory_2, color: _C.ivoire.withOpacity(0.38), size: 48),
           SizedBox(height: 12),
           Text('Aucun produit disponible',
-              style: TextStyle(color: Colors.white54, fontSize: 14)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 14)),
           SizedBox(height: 6),
           Text(
             'Le catalogue sera bientôt rempli.\nReviens plus tard !',
-            style: TextStyle(color: Colors.white38, fontSize: 12, height: 1.5),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 12, height: 1.5),
             textAlign: TextAlign.center,
           ),
         ],
@@ -214,7 +214,7 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Row(
         children: [
@@ -233,15 +233,15 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(p['nom'] ?? 'Produit',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 14,
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 2),
                 if (p['description'] != null)
                   Text(p['description'],
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 11),
+                      style: TextStyle(
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis),
                 const SizedBox(height: 4),
@@ -281,7 +281,7 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white10),
+        border: Border.all(color: _C.ivoire.withOpacity(0.10)),
       ),
       child: Row(
         children: [
@@ -292,9 +292,9 @@ class _CentraleAchatScreenState extends State<CentraleAchatScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Commande × $qte',
-                    style: const TextStyle(color: Colors.white, fontSize: 13)),
+                    style: TextStyle(color: _C.ivoire, fontSize: 13)),
                 Text('$dateShort · $statut',
-                    style: const TextStyle(color: Colors.white54, fontSize: 10)),
+                    style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
               ],
             ),
           ),

@@ -15,12 +15,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700, double? height}) {
+    {Color? color, FontWeight weight = FontWeight.w700, double? height}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
     height: height,
   );
@@ -200,8 +200,8 @@ class _CharteScreenState extends State<CharteScreen> {
             const SizedBox(width: 8),
             Flexible(
               child: Text(label,
-                  style: const TextStyle(
-                      color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                      color: _C.ivoire, fontSize: 11, fontWeight: FontWeight.w600),
                   overflow: TextOverflow.ellipsis),
             ),
           ],
@@ -250,7 +250,7 @@ class _CharteScreenState extends State<CharteScreen> {
                     ),
                     Expanded(
                       child: Text('$titre${st.isNotEmpty ? " · $st" : ""}',
-                          style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                          style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12)),
                     ),
                     Icon(
                       _ouverts.contains(code)
@@ -286,7 +286,7 @@ class _CharteScreenState extends State<CharteScreen> {
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: estOuvert ? _C.or.withOpacity(0.6) : Colors.white12,
+          color: estOuvert ? _C.or.withOpacity(0.6) : _C.ivoire.withOpacity(0.12),
           width: estOuvert ? 1.5 : 1,
         ),
       ),
@@ -338,8 +338,8 @@ class _CharteScreenState extends State<CharteScreen> {
                             style: _serif(16)),
                         if (sousTitre.isNotEmpty)
                           Text(sousTitre,
-                              style: const TextStyle(
-                                  color: Colors.white54, fontSize: 11)),
+                              style: TextStyle(
+                                  color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                       ],
                     ),
                   ),
@@ -354,13 +354,13 @@ class _CharteScreenState extends State<CharteScreen> {
 
           // CONTENU (chapeau + articles)
           if (estOuvert) ...[
-            const Divider(color: Colors.white12, height: 1),
+            Divider(color: _C.ivoire.withOpacity(0.12), height: 1),
             if (chapeau.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                 child: Text(chapeau,
-                    style: const TextStyle(
-                        color: Colors.white70,
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.70),
                         fontSize: 13,
                         height: 1.6,
                         fontStyle: FontStyle.italic)),
@@ -390,7 +390,7 @@ class _CharteScreenState extends State<CharteScreen> {
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.03),
+        color: _C.ivoire.withOpacity(0.03),
         borderRadius: BorderRadius.circular(10),
         border: Border(left: BorderSide(color: _C.or.withOpacity(0.6), width: 3)),
       ),
@@ -408,23 +408,23 @@ class _CharteScreenState extends State<CharteScreen> {
               const Spacer(),
               InkWell(
                 onTap: () => _scrollTo(numero is int ? numero : 0),
-                child: const Icon(Icons.share, color: Colors.white38, size: 14),
+                child: Icon(Icons.share, color: _C.ivoire.withOpacity(0.38), size: 14),
               ),
             ],
           ),
           const SizedBox(height: 6),
           if (titreArt.isNotEmpty)
             Text(titreArt,
-                style: const TextStyle(
-                    color: Colors.white,
+                style: TextStyle(
+                    color: _C.ivoire,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     height: 1.3)),
           if (corps.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text(corps,
-                style: const TextStyle(
-                    color: Colors.white70, fontSize: 12.5, height: 1.6)),
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70), fontSize: 12.5, height: 1.6)),
           ],
         ],
       ),
@@ -456,7 +456,7 @@ class _CharteScreenState extends State<CharteScreen> {
           ),
           const SizedBox(height: 4),
           Text('${_annexes.length} annexe(s)',
-              style: const TextStyle(color: Colors.white54, fontSize: 11)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
           const SizedBox(height: 14),
           ..._annexes.map((a) => Container(
                 margin: const EdgeInsets.only(bottom: 10),
@@ -464,7 +464,7 @@ class _CharteScreenState extends State<CharteScreen> {
                 decoration: BoxDecoration(
                   color: _C.nuit3,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.white12),
+                  border: Border.all(color: _C.ivoire.withOpacity(0.12)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -489,8 +489,8 @@ class _CharteScreenState extends State<CharteScreen> {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text('${a['titre']}',
-                              style: const TextStyle(
-                                  color: Colors.white,
+                              style: TextStyle(
+                                  color: _C.ivoire,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700)),
                         ),
@@ -498,8 +498,8 @@ class _CharteScreenState extends State<CharteScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text('${a['contenu']}',
-                        style: const TextStyle(
-                            color: Colors.white70, fontSize: 12, height: 1.6)),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.6)),
                   ],
                 ),
               )),
@@ -517,7 +517,7 @@ class _CharteScreenState extends State<CharteScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Column(
         children: [
@@ -526,18 +526,18 @@ class _CharteScreenState extends State<CharteScreen> {
           Text('Adoption',
               style: _serif(14, color: _C.orClair)),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Charte adoptée par le Forum constituant.\nLe Mansa · Le Grammate · Le Président de séance',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
           ),
           if (_historique.isNotEmpty) ...[
             const SizedBox(height: 14),
-            const Divider(color: Colors.white12),
+            Divider(color: _C.ivoire.withOpacity(0.12)),
             const SizedBox(height: 8),
-            const Text('Historique des versions',
+            Text('Historique des versions',
                 style: TextStyle(
-                    color: Colors.white54,
+                    color: _C.ivoire.withOpacity(0.54),
                     fontSize: 10,
                     letterSpacing: 1,
                     fontWeight: FontWeight.bold)),
@@ -551,7 +551,7 @@ class _CharteScreenState extends State<CharteScreen> {
                         width: 6,
                         height: 6,
                         decoration: BoxDecoration(
-                          color: h['actif'] == true ? _C.vert : Colors.white38,
+                          color: h['actif'] == true ? _C.vert : _C.ivoire.withOpacity(0.38),
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -559,7 +559,7 @@ class _CharteScreenState extends State<CharteScreen> {
                       Text(
                         'v${h['version']} · ${h['date_adoption']?.toString().substring(0, 10) ?? ""}',
                         style: TextStyle(
-                            color: h['actif'] == true ? Colors.white : Colors.white54,
+                            color: h['actif'] == true ? _C.ivoire : _C.ivoire.withOpacity(0.54),
                             fontSize: 11),
                       ),
                     ],

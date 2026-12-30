@@ -27,24 +27,24 @@ class _CarteAfriqueScreenState extends State<CarteAfriqueScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
         children: [
-          const Text(
+          Text(
             'Choisissez votre Cité',
             style: TextStyle(
               fontFamily: 'Georgia',
               fontFamilyFallback: ['Times New Roman', 'serif'],
-              color: Colors.white,
+              color: _C.ivoire,
               fontSize: 26,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Touchez un pays pour ouvrir sa fiche et rejoindre sa Cité. Pincez pour zoomer.',
-            style: TextStyle(color: Colors.white70, height: 1.5),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70), height: 1.5),
           ),
           const SizedBox(height: 12),
           Row(children: [
-            const Expanded(child: Text('Afficher l’organigramme (Mansa, Ola, Cités)', style: TextStyle(color: Colors.white70, fontSize: 12))),
+            Expanded(child: Text('Afficher l’organigramme (Mansa, Ola, Cités)', style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12))),
             Switch(value: _org, activeColor: _gold, onChanged: (v) => setState(() => _org = v)),
           ]),
           Container(
@@ -85,7 +85,7 @@ class _CarteAfriqueScreenState extends State<CarteAfriqueScreen> {
                     for (final c in list)
                       ActionChip(
                         label: Text(c.name),
-                        labelStyle: const TextStyle(color: Colors.white, fontSize: 12),
+                        labelStyle: TextStyle(color: _C.ivoire, fontSize: 12),
                         backgroundColor: kRegions[c.region]!.color.withOpacity(0.35),
                         side: BorderSide(color: kRegions[c.region]!.color),
                         onPressed: () {
@@ -110,9 +110,9 @@ class _CarteAfriqueScreenState extends State<CarteAfriqueScreen> {
       selected: selected,
       showCheckmark: false,
       selectedColor: color,
-      backgroundColor: Colors.white10,
+      backgroundColor: _C.ivoire.withOpacity(0.10),
       side: BorderSide(color: color.withOpacity(0.7)),
-      labelStyle: TextStyle(color: selected ? Colors.white : Colors.white70, fontSize: 12, fontWeight: FontWeight.w600),
+      labelStyle: TextStyle(color: selected ? _C.ivoire : _C.ivoire.withOpacity(0.70), fontSize: 12, fontWeight: FontWeight.w600),
       onSelected: (_) => setState(() => _region = selected ? null : code),
     );
   }

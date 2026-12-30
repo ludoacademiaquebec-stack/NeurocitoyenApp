@@ -28,12 +28,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -96,21 +96,21 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: _C.nuit2,
-        title: const Text('Déconnexion',
-            style: TextStyle(color: Colors.white)),
-        content: const Text('Veux-tu vraiment te déconnecter ?',
-            style: TextStyle(color: Colors.white70)),
+        title: Text('Déconnexion',
+            style: TextStyle(color: _C.ivoire)),
+        content: Text('Veux-tu vraiment te déconnecter ?',
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70))),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Annuler',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
               backgroundColor: _C.rouge,
-              foregroundColor: Colors.white,
+              foregroundColor: _C.ivoire,
             ),
             child: const Text('Se déconnecter'),
           ),
@@ -160,8 +160,8 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
                         fontWeight: FontWeight.bold)),
                 Text(
                   _profile?['email'] ?? 'SuperAdmin',
-                  style: const TextStyle(
-                      fontSize: 10, color: Colors.white54),
+                  style: TextStyle(
+                      fontSize: 10, color: _C.ivoire.withOpacity(0.54)),
                 ),
               ],
             ),
@@ -169,7 +169,7 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.home, color: Colors.white70),
+            icon: Icon(Icons.home, color: _C.ivoire.withOpacity(0.70)),
             onPressed: () => context.go('/'),
             tooltip: 'Accueil',
           ),
@@ -185,7 +185,7 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
           isScrollable: true,
           indicatorColor: _C.or,
           labelColor: _C.or,
-          unselectedLabelColor: Colors.white54,
+          unselectedLabelColor: _C.ivoire.withOpacity(0.54),
           labelStyle: const TextStyle(
               fontSize: 11, fontWeight: FontWeight.bold),
           tabs: const [
@@ -333,11 +333,11 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(value,
-                  style: _serif(24, color: Colors.white,
+                  style: _serif(24, color: _C.ivoire,
                       weight: FontWeight.w900)),
               Text(label,
-                  style: const TextStyle(
-                      color: Colors.white54, fontSize: 10)),
+                  style: TextStyle(
+                      color: _C.ivoire.withOpacity(0.54), fontSize: 10)),
             ],
           ),
         ],
@@ -391,8 +391,8 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
             Icon(icon, color: _C.or, size: 16),
             const SizedBox(width: 8),
             Text(label,
-                style: const TextStyle(
-                    color: Colors.white70,
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70),
                     fontSize: 12,
                     fontWeight: FontWeight.w600)),
           ],
@@ -407,7 +407,7 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
       decoration: BoxDecoration(
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -417,7 +417,7 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
               Icon(Icons.info_outline, color: _C.or, size: 16),
               const SizedBox(width: 8),
               Text('Informations',
-                  style: _serif(14, color: Colors.white)),
+                  style: _serif(14, color: _C.ivoire)),
             ],
           ),
           const SizedBox(height: 12),
@@ -439,13 +439,13 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
           SizedBox(
             width: 140,
             child: Text('$label :',
-                style: const TextStyle(
-                    color: Colors.white54, fontSize: 11)),
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
           ),
           Expanded(
             child: Text(value,
-                style: const TextStyle(
-                    color: Colors.white70,
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70),
                     fontSize: 11,
                     fontWeight: FontWeight.w600)),
           ),
@@ -476,13 +476,13 @@ class _AdminSuperScreenState extends State<AdminSuperScreen>
               child: Icon(icon, color: color, size: 40),
             ),
             const SizedBox(height: 24),
-            Text(titre, style: _serif(24, color: Colors.white)),
+            Text(titre, style: _serif(24, color: _C.ivoire)),
             const SizedBox(height: 12),
             Text(
               description,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                  color: Colors.white54, fontSize: 13, height: 1.5),
+              style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.54), fontSize: 13, height: 1.5),
             ),
             const SizedBox(height: 24),
             Container(

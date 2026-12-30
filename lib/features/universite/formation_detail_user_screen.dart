@@ -19,12 +19,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -150,11 +150,11 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
           ),
           child: Column(
             children: [
-              Icon(icon, color: sel ? _C.or : Colors.white54, size: 18),
+              Icon(icon, color: sel ? _C.or : _C.ivoire.withOpacity(0.54), size: 18),
               const SizedBox(height: 2),
               Text(label,
                   style: TextStyle(
-                      color: sel ? _C.or : Colors.white54,
+                      color: sel ? _C.or : _C.ivoire.withOpacity(0.54),
                       fontSize: 9,
                       fontWeight: FontWeight.w700),
                   overflow: TextOverflow.ellipsis,
@@ -225,8 +225,8 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
             ),
             child: Text(
               '${_formation['code'] ?? ''}',
-              style: const TextStyle(
-                  color: Colors.white,
+              style: TextStyle(
+                  color: _C.ivoire,
                   fontSize: 10,
                   fontWeight: FontWeight.w900),
             ),
@@ -291,11 +291,11 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
       decoration: BoxDecoration(
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Text(text,
-          style: const TextStyle(
-              color: Colors.white70, fontSize: 13, height: 1.6)),
+          style: TextStyle(
+              color: _C.ivoire.withOpacity(0.70), fontSize: 13, height: 1.6)),
     );
   }
 
@@ -325,7 +325,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
               Expanded(
                 child: Text(
                   '${_formation['certification_titre']}',
-                  style: _serif(16, color: Colors.white),
+                  style: _serif(16, color: _C.ivoire),
                 ),
               ),
             ],
@@ -369,16 +369,16 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
                   children: [
                     Text(
                       '${_formation['coach_ia_nom']}',
-                      style: const TextStyle(
-                          color: Colors.white,
+                      style: TextStyle(
+                          color: _C.ivoire,
                           fontSize: 15,
                           fontWeight: FontWeight.w700),
                     ),
                     if (_formation['coach_ia_personnalite'] != null)
                       Text(
                         '${_formation['coach_ia_personnalite']}',
-                        style: const TextStyle(
-                            color: Colors.white54, fontSize: 11),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.54), fontSize: 11),
                       ),
                   ],
                 ),
@@ -386,10 +386,10 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          const Text(
+          Text(
             'Ton coach IA t\'accompagne à chaque étape du parcours : explications, exercices, corrections et évaluations adaptées à ton rythme.',
             style: TextStyle(
-                color: Colors.white70, fontSize: 12, height: 1.5),
+                color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
           ),
         ],
       ),
@@ -404,13 +404,13 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
           SizedBox(
             width: 90,
             child: Text('$label :',
-                style: const TextStyle(
-                    color: Colors.white54, fontSize: 11)),
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
           ),
           Expanded(
             child: Text(value,
-                style: const TextStyle(
-                    color: Colors.white70, fontSize: 11)),
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70), fontSize: 11)),
           ),
         ],
       ),
@@ -422,9 +422,9 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
   // ===========================================================================
   Widget _tabProgramme() {
     if (_modules.isEmpty) {
-      return const Center(
+      return Center(
         child: Text('Programme à venir',
-            style: TextStyle(color: Colors.white54, fontSize: 13)),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13)),
       );
     }
 
@@ -483,14 +483,14 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
                             letterSpacing: 1.5,
                             fontWeight: FontWeight.w900)),
                     Text(titre,
-                        style: const TextStyle(
-                            color: Colors.white,
+                        style: TextStyle(
+                            color: _C.ivoire,
                             fontSize: 14,
                             fontWeight: FontWeight.w700)),
                     if (sousTitre.isNotEmpty)
                       Text(sousTitre,
-                          style: const TextStyle(
-                              color: Colors.white54, fontSize: 11)),
+                          style: TextStyle(
+                              color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                   ],
                 ),
               ),
@@ -504,8 +504,8 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
           if (description.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(description,
-                style: const TextStyle(
-                    color: Colors.white70, fontSize: 12, height: 1.5),
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis),
           ],
@@ -519,9 +519,9 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
   // ===========================================================================
   Widget _tabSessions() {
     if (_sessions.isEmpty) {
-      return const Center(
+      return Center(
         child: Text('Aucune session planifiée',
-            style: TextStyle(color: Colors.white54, fontSize: 13)),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13)),
       );
     }
 
@@ -573,8 +573,8 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
             children: [
               Expanded(
                 child: Text('${s['nom_cohorte']}',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 15,
                         fontWeight: FontWeight.w700)),
               ),
@@ -596,22 +596,22 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
           const SizedBox(height: 8),
           Row(
             children: [
-              const Icon(Icons.calendar_today,
-                  color: Colors.white38, size: 12),
+              Icon(Icons.calendar_today,
+                  color: _C.ivoire.withOpacity(0.38), size: 12),
               const SizedBox(width: 4),
               Text('$dateDebut → $dateFin',
-                  style: const TextStyle(
-                      color: Colors.white54, fontSize: 11)),
+                  style: TextStyle(
+                      color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
             ],
           ),
           const SizedBox(height: 4),
           Row(
             children: [
-              const Icon(Icons.people, color: Colors.white38, size: 12),
+              Icon(Icons.people, color: _C.ivoire.withOpacity(0.38), size: 12),
               const SizedBox(width: 4),
               Text('$placesRest / $placesMax places · $rythme',
-                  style: const TextStyle(
-                      color: Colors.white54, fontSize: 11)),
+                  style: TextStyle(
+                      color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
             ],
           ),
           if (statut == 'ouvert') ...[
@@ -622,7 +622,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
                 onPressed: () => _inscrireSession(s),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _C.vert,
-                  foregroundColor: Colors.white,
+                  foregroundColor: _C.ivoire,
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
@@ -643,9 +643,9 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
   // ===========================================================================
   Widget _tabConditions() {
     if (_conditions.isEmpty) {
-      return const Center(
+      return Center(
         child: Text('Aucune condition particulière',
-            style: TextStyle(color: Colors.white54, fontSize: 13)),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13)),
       );
     }
 
@@ -670,14 +670,14 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
         border: Border.all(
           color: obligatoire
               ? _C.vert.withOpacity(0.3)
-              : Colors.white12,
+              : _C.ivoire.withOpacity(0.12),
         ),
       ),
       child: Row(
         children: [
           Icon(
             obligatoire ? Icons.check_circle : Icons.info_outline,
-            color: obligatoire ? _C.vert : Colors.white54,
+            color: obligatoire ? _C.vert : _C.ivoire.withOpacity(0.54),
             size: 20,
           ),
           const SizedBox(width: 12),
@@ -686,14 +686,14 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('${c['titre']}',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 13,
                         fontWeight: FontWeight.w700)),
                 if (c['description'] != null)
                   Text('${c['description']}',
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 11)),
+                      style: TextStyle(
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
               ],
             ),
           ),
@@ -737,17 +737,17 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
       builder: (ctx) => AlertDialog(
         backgroundColor: _C.nuit2,
         title: Text('S\'inscrire à ${s['nom_cohorte']}',
-            style: _serif(16, color: Colors.white)),
-        content: const Text(
+            style: _serif(16, color: _C.ivoire)),
+        content: Text(
           'Pour confirmer ton inscription, tu seras redirigé vers le paiement. Le tarif solidaire est disponible pour les personnes à faibles revenus.',
           style: TextStyle(
-              color: Colors.white70, fontSize: 13, height: 1.5),
+              color: _C.ivoire.withOpacity(0.70), fontSize: 13, height: 1.5),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Annuler',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () {
@@ -775,7 +775,7 @@ class _FormationDetailUserScreenState extends State<FormationDetailUserScreen> {
       backgroundColor: rouge ? _C.rouge : _C.nuit2,
       content: Text(msg,
           style: TextStyle(
-              color: rouge ? Colors.white : _C.or, fontSize: 12)),
+              color: rouge ? _C.ivoire : _C.or, fontSize: 12)),
       duration: const Duration(seconds: 2),
     ));
   }

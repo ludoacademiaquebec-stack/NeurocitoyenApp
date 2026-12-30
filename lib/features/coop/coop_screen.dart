@@ -16,12 +16,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -156,7 +156,7 @@ class _CoopScreenState extends State<CoopScreen> {
               const SizedBox(height: 16),
               _condTile(
                 icone: neuro ? Icons.check_circle : Icons.radio_button_unchecked,
-                couleur: neuro ? _C.vert : Colors.white38,
+                couleur: neuro ? _C.vert : _C.ivoire.withOpacity(0.38),
                 titre: 'Neurocitoyen certifié',
                 sousTitre: neuro
                     ? '3 étapes validées'
@@ -184,12 +184,12 @@ class _CoopScreenState extends State<CoopScreen> {
           decoration: BoxDecoration(
             color: _C.nuit3,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Colors.white12),
+            border: Border.all(color: _C.ivoire.withOpacity(0.12)),
           ),
-          child: const Text(
+          child: Text(
             'Ces 2 conditions garantissent que tu es prêt à fonder et gérer '
             'une coopérative viable, dans le respect des valeurs neurocitoyennes.',
-            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
           ),
         ),
       ],
@@ -222,8 +222,8 @@ class _CoopScreenState extends State<CoopScreen> {
                 Text(titre, style: _serif(13, color: _C.orClair)),
                 const SizedBox(height: 2),
                 Text(sousTitre,
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 11)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.70), fontSize: 11)),
               ],
             ),
           ),
@@ -249,10 +249,10 @@ class _CoopScreenState extends State<CoopScreen> {
         Text('Initier une coopérative',
             style: _serif(18, color: _C.orClair)),
         const SizedBox(height: 6),
-        const Text(
+        Text(
           'Tu es certifié. Tu peux lancer un projet de coopérative de quartier '
           'et inviter 4 autres Neurocitoyens à te rejoindre. Tu as 30 jours.',
-          style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
         ),
         const SizedBox(height: 12),
         FilledButton.icon(
@@ -291,14 +291,14 @@ class _CoopScreenState extends State<CoopScreen> {
             decoration: BoxDecoration(
               color: _C.nuit3,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.white12),
+              border: Border.all(color: _C.ivoire.withOpacity(0.12)),
             ),
             child: Column(
               children: [
-                Icon(Icons.search_off, color: Colors.white38, size: 40),
+                Icon(Icons.search_off, color: _C.ivoire.withOpacity(0.38), size: 40),
                 SizedBox(height: 10),
                 Text('Aucun projet dans ton quartier pour l\'instant.',
-                    style: TextStyle(color: Colors.white70, fontSize: 12),
+                    style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12),
                     textAlign: TextAlign.center),
                 SizedBox(height: 6),
                 Text('Sois le premier à en initier un !',
@@ -353,11 +353,11 @@ class _CoopScreenState extends State<CoopScreen> {
           ),
           const SizedBox(height: 8),
           Text('$nb / 5 membres fondateurs',
-              style: const TextStyle(color: Colors.white70, fontSize: 12)),
+              style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12)),
           const SizedBox(height: 8),
           LinearProgressIndicator(
             value: (nb / 5).clamp(0.0, 1.0),
-            backgroundColor: Colors.white12,
+            backgroundColor: _C.ivoire.withOpacity(0.12),
             valueColor: AlwaysStoppedAnimation(_C.or),
           ),
           const SizedBox(height: 12),
@@ -485,14 +485,14 @@ class _CoopScreenState extends State<CoopScreen> {
                 const SizedBox(height: 8),
                 LinearProgressIndicator(
                   value: (nb / 5).clamp(0.0, 1.0),
-                  backgroundColor: Colors.white12,
+                  backgroundColor: _C.ivoire.withOpacity(0.12),
                   valueColor: AlwaysStoppedAnimation(_C.or),
                   minHeight: 8,
                 ),
                 const SizedBox(height: 6),
                 Text('$nb / 5 — encore ${5 - nb} à recruter',
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 11)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.70), fontSize: 11)),
               ],
             ),
           ),
@@ -500,17 +500,17 @@ class _CoopScreenState extends State<CoopScreen> {
         Text('Membres fondateurs', style: _serif(16, color: _C.orClair)),
         const SizedBox(height: 10),
         if (_membres.isEmpty)
-          const Text('Chargement...',
-              style: TextStyle(color: Colors.white38, fontSize: 12))
+          Text('Chargement...',
+              style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 12))
         else
           ..._membres.map(_membreTile),
         const SizedBox(height: 24),
         Text('Outils pré-commerce', style: _serif(16, color: _C.orClair)),
         const SizedBox(height: 6),
-        const Text(
+        Text(
           'Avant le démarrage commercial, la coopérative peut déjà travailler : '
           'marketing, inscription des clients, annonces.',
-          style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+          style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
         ),
         const SizedBox(height: 12),
         _outilTile(
@@ -545,16 +545,16 @@ class _CoopScreenState extends State<CoopScreen> {
             decoration: BoxDecoration(
               color: _C.nuit3,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.white12),
+              border: Border.all(color: _C.ivoire.withOpacity(0.12)),
             ),
-            child: const Row(
+            child: Row(
               children: [
-                Icon(Icons.lock_outline, color: Colors.white38, size: 20),
+                Icon(Icons.lock_outline, color: _C.ivoire.withOpacity(0.38), size: 20),
                 SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     'Le démarrage commercial est verrouillé tant que les 5 membres ne sont pas réunis.',
-                    style: TextStyle(color: Colors.white54, fontSize: 11, height: 1.4),
+                    style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11, height: 1.4),
                   ),
                 ),
               ],
@@ -573,10 +573,10 @@ class _CoopScreenState extends State<CoopScreen> {
                     content: Text('Démarrage commercial à venir (Sprint 2)')),
               );
             },
-            icon: const Icon(Icons.rocket_launch, color: Colors.white),
-            label: const Text('Démarrer l\'activité commerciale',
+            icon: Icon(Icons.rocket_launch, color: _C.ivoire),
+            label: Text('Démarrer l\'activité commerciale',
                 style: TextStyle(
-                    color: Colors.white, fontWeight: FontWeight.bold)),
+                    color: _C.ivoire, fontWeight: FontWeight.bold)),
           ),
         const SizedBox(height: 12),
         TextButton(
@@ -585,21 +585,21 @@ class _CoopScreenState extends State<CoopScreen> {
               context: context,
               builder: (ctx) => AlertDialog(
                 backgroundColor: _C.nuit2,
-                title: const Text('Quitter la coopérative ?',
-                    style: TextStyle(color: Colors.white)),
-                content: const Text(
+                title: Text('Quitter la coopérative ?',
+                    style: TextStyle(color: _C.ivoire)),
+                content: Text(
                     'Si tu quittes, tu ne pourras revenir qu\'en étant réinvité.',
-                    style: TextStyle(color: Colors.white70)),
+                    style: TextStyle(color: _C.ivoire.withOpacity(0.70))),
                 actions: [
                   TextButton(
                       onPressed: () => Navigator.pop(ctx, false),
-                      child: const Text('Annuler',
-                          style: TextStyle(color: Colors.white70))),
+                      child: Text('Annuler',
+                          style: TextStyle(color: _C.ivoire.withOpacity(0.70)))),
                   FilledButton(
                       style: FilledButton.styleFrom(backgroundColor: _C.rouge),
                       onPressed: () => Navigator.pop(ctx, true),
-                      child: const Text('Quitter',
-                          style: TextStyle(color: Colors.white))),
+                      child: Text('Quitter',
+                          style: TextStyle(color: _C.ivoire))),
                 ],
               ),
             );
@@ -617,8 +617,8 @@ class _CoopScreenState extends State<CoopScreen> {
               }
             }
           },
-          child: const Text('Quitter la coopérative',
-              style: TextStyle(color: Colors.white38, fontSize: 11)),
+          child: Text('Quitter la coopérative',
+              style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 11)),
         ),
       ],
     );
@@ -636,7 +636,7 @@ class _CoopScreenState extends State<CoopScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Row(
         children: [
@@ -657,15 +657,15 @@ class _CoopScreenState extends State<CoopScreen> {
                 Text(pseudo, style: _serif(14, color: _C.orClair)),
                 if (prenoms.isNotEmpty)
                   Text(prenoms,
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 11)),
+                      style: TextStyle(
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
               ],
             ),
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: role.startsWith('fondateur') ? _C.or : Colors.white24,
+              color: role.startsWith('fondateur') ? _C.or : _C.ivoire.withOpacity(0.24),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -694,14 +694,14 @@ class _CoopScreenState extends State<CoopScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: ListTile(
         leading: Icon(icon, color: _C.or, size: 22),
         title: Text(titre,
-            style: const TextStyle(color: Colors.white, fontSize: 13)),
+            style: TextStyle(color: _C.ivoire, fontSize: 13)),
         subtitle: Text(sousTitre,
-            style: const TextStyle(color: Colors.white54, fontSize: 11)),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
         trailing: Icon(Icons.chevron_right, color: _C.or, size: 20),
         onTap: onTap,
       ),
@@ -752,7 +752,7 @@ class _CoopScreenState extends State<CoopScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Column(
         children: [
@@ -762,8 +762,8 @@ class _CoopScreenState extends State<CoopScreen> {
           const SizedBox(height: 8),
           Text(message,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                  color: Colors.white70, fontSize: 12, height: 1.5)),
+              style: TextStyle(
+                  color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5)),
           const SizedBox(height: 16),
           bouton,
         ],

@@ -71,8 +71,8 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
       backgroundColor: _C.nuit,
       appBar: AppBar(
         backgroundColor: _C.nuit,
-        title: const Text('Connexion',
-            style: TextStyle(color: Colors.white, fontSize: 14)),
+        title: Text('Connexion',
+            style: TextStyle(color: _C.ivoire, fontSize: 14)),
         iconTheme: IconThemeData(color: _C.or),
       ),
       body: Center(
@@ -93,15 +93,15 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
                   child: Icon(Icons.person, color: _C.or, size: 40),
                 ),
                 const SizedBox(height: 20),
-                const Text('Bienvenue Neurocitoyen',
+                Text('Bienvenue Neurocitoyen',
                     style: TextStyle(
-                        color: Colors.white,
+                        color: _C.ivoire,
                         fontSize: 22,
                         fontFamily: 'Georgia',
                         fontWeight: FontWeight.bold)),
                 const SizedBox(height: 6),
-                const Text('Connecte-toi pour accéder à ton espace',
-                    style: TextStyle(color: Colors.white54, fontSize: 12)),
+                Text('Connecte-toi pour accéder à ton espace',
+                    style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 12)),
                 const SizedBox(height: 32),
 
                 if (_error != null)
@@ -131,21 +131,21 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
                   controller: _emailCtrl,
                   enabled: !_loading,
                   keyboardType: TextInputType.emailAddress,
-                  style: const TextStyle(color: Colors.white),
+                  style: TextStyle(color: _C.ivoire),
                   decoration: InputDecoration(
                     labelText: 'Email',
-                    labelStyle: const TextStyle(color: Colors.white54),
+                    labelStyle: TextStyle(color: _C.ivoire.withOpacity(0.54)),
                     prefixIcon: Icon(Icons.email_outlined,
                         color: _C.or, size: 20),
                     filled: true,
                     fillColor: _C.nuit3,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Colors.white12),
+                      borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Colors.white12),
+                      borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -160,16 +160,16 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
                   enabled: !_loading,
                   obscureText: _obscure,
                   onSubmitted: (_) => _login(),
-                  style: const TextStyle(color: Colors.white),
+                  style: TextStyle(color: _C.ivoire),
                   decoration: InputDecoration(
                     labelText: 'Mot de passe',
-                    labelStyle: const TextStyle(color: Colors.white54),
+                    labelStyle: TextStyle(color: _C.ivoire.withOpacity(0.54)),
                     prefixIcon: Icon(Icons.lock_outline,
                         color: _C.or, size: 20),
                     suffixIcon: IconButton(
                       icon: Icon(
                           _obscure ? Icons.visibility_off : Icons.visibility,
-                          color: Colors.white54,
+                          color: _C.ivoire.withOpacity(0.54),
                           size: 20),
                       onPressed: () =>
                           setState(() => _obscure = !_obscure),
@@ -178,11 +178,11 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
                     fillColor: _C.nuit3,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Colors.white12),
+                      borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: Colors.white12),
+                      borderSide: BorderSide(color: _C.ivoire.withOpacity(0.12)),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -227,9 +227,9 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
                 const SizedBox(height: 8),
                 TextButton(
                   onPressed: () => context.go('/'),
-                  child: const Text(
+                  child: Text(
                     '← Retour à l\'accueil',
-                    style: TextStyle(color: Colors.white54, fontSize: 12),
+                    style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 12),
                   ),
                 ),
               ],

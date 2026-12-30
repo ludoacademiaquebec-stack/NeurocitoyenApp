@@ -111,7 +111,7 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       backgroundColor: rouge ? _C.rouge : _C.vert,
-      content: Text(msg, style: const TextStyle(color: Colors.white)),
+      content: Text(msg, style: TextStyle(color: _C.ivoire)),
       duration: const Duration(seconds: 3),
     ));
   }
@@ -120,14 +120,14 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(color: Colors.white54, fontSize: 11)),
+        Text(label, style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
         const SizedBox(height: 6),
         TextField(
           controller: ctrl,
-          style: const TextStyle(color: Colors.white, fontSize: 13),
+          style: TextStyle(color: _C.ivoire, fontSize: 13),
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: const TextStyle(color: Colors.white30, fontSize: 12),
+            hintStyle: TextStyle(color: _C.ivoire.withOpacity(0.30), fontSize: 12),
             filled: true,
             fillColor: _C.nuit3,
             border: OutlineInputBorder(
@@ -154,9 +154,9 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
             style: TextStyle(
                 color: _C.orClair, fontSize: 20, fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
-        const Text(
+        Text(
             'Un lien peut être créé et envoyé bien avant la date. Rien à activer le jour J. Le code aléatoire rend la salle impossible à deviner.',
-            style: TextStyle(color: Colors.white54, fontSize: 12, height: 1.5)),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 12, height: 1.5)),
         const SizedBox(height: 16),
         _champ('Titre de la session', _titreCtrl,
             'Ex : Atelier Ludopédagogie — 15 mars 2027'),
@@ -170,7 +170,7 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
               style: TextStyle(fontWeight: FontWeight.w900)),
           style: ElevatedButton.styleFrom(
             backgroundColor: _C.teal,
-            foregroundColor: Colors.white,
+            foregroundColor: _C.ivoire,
             padding: const EdgeInsets.symmetric(vertical: 14),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -178,8 +178,8 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
         ),
         const SizedBox(height: 20),
         if (_salles.isEmpty)
-          const Text('Aucun lien créé pour l\'instant.',
-              style: TextStyle(color: Colors.white54, fontSize: 13)),
+          Text('Aucun lien créé pour l\'instant.',
+              style: TextStyle(color: _C.ivoire.withOpacity(0.54), fontSize: 13)),
         ..._salles.map((s) {
           final lien = lienParticipant('${s['room']}', '${s['titre']}');
           return Container(
@@ -188,21 +188,21 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
             decoration: BoxDecoration(
               color: _C.nuit2,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Colors.white12),
+              border: Border.all(color: _C.ivoire.withOpacity(0.12)),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                     '${s['titre']}${s['date_prevue'] != null ? ' — ${s['date_prevue']}' : ''}',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 14,
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
                 SelectableText(lien,
-                    style: const TextStyle(
-                        color: Colors.white54, fontSize: 11)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                 const SizedBox(height: 10),
                 Wrap(spacing: 8, runSpacing: 8, children: [
                   ElevatedButton.icon(
@@ -214,7 +214,7 @@ class _AdminSalleTabState extends State<AdminSalleTab> {
                     label: const Text('Copier lien participant',
                         style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                     style: ElevatedButton.styleFrom(
-                        backgroundColor: _C.teal, foregroundColor: Colors.white),
+                        backgroundColor: _C.teal, foregroundColor: _C.ivoire),
                   ),
                   ElevatedButton.icon(
                     onPressed: () async {

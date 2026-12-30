@@ -14,12 +14,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700}) {
+    {Color? color, FontWeight weight = FontWeight.w700}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
   );
 }
@@ -180,8 +180,8 @@ class _AdminPrixTabState extends State<AdminPrixTab> {
               Expanded(
                 child: Text(
                   cle,
-                  style: const TextStyle(
-                    color: Colors.white54,
+                  style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.54),
                     fontSize: 11,
                     fontFamily: 'monospace',
                   ),
@@ -198,14 +198,14 @@ class _AdminPrixTabState extends State<AdminPrixTab> {
           const SizedBox(height: 6),
           Text(
             _formatValeur(valeur, type),
-            style: _serif(22, color: Colors.white, weight: FontWeight.w900),
+            style: _serif(22, color: _C.ivoire, weight: FontWeight.w900),
           ),
           if (description.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text(
               description,
-              style: const TextStyle(
-                color: Colors.white54,
+              style: TextStyle(
+                color: _C.ivoire.withOpacity(0.54),
                 fontSize: 11,
                 height: 1.3,
               ),
@@ -242,7 +242,7 @@ class _AdminPrixTabState extends State<AdminPrixTab> {
       decoration: BoxDecoration(
         color: _C.nuit2,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Row(
         children: [
@@ -261,14 +261,14 @@ class _AdminPrixTabState extends State<AdminPrixTab> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(nom,
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 13,
                         fontWeight: FontWeight.w700)),
                 if (description.isNotEmpty)
                   Text(description,
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 11)),
+                      style: TextStyle(
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
               ],
             ),
           ),
@@ -293,7 +293,7 @@ class _AdminPrixTabState extends State<AdminPrixTab> {
       builder: (ctx) => AlertDialog(
         backgroundColor: _C.nuit2,
         title: Text('Modifier : ${c['cle']}',
-            style: _serif(16, color: Colors.white)),
+            style: _serif(16, color: _C.ivoire)),
         content: SizedBox(
           width: 400,
           child: Column(
@@ -304,17 +304,17 @@ class _AdminPrixTabState extends State<AdminPrixTab> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Text('${c['description']}',
-                      style: const TextStyle(
-                          color: Colors.white54, fontSize: 12)),
+                      style: TextStyle(
+                          color: _C.ivoire.withOpacity(0.54), fontSize: 12)),
                 ),
               TextField(
                 controller: ctrl,
-                style: const TextStyle(color: Colors.white, fontSize: 16),
+                style: TextStyle(color: _C.ivoire, fontSize: 16),
                 decoration: InputDecoration(
                   filled: true,
                   fillColor: _C.nuit3,
                   hintText: 'Valeur',
-                  hintStyle: const TextStyle(color: Colors.white38),
+                  hintStyle: TextStyle(color: _C.ivoire.withOpacity(0.38)),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                     borderSide: BorderSide.none,
@@ -328,8 +328,8 @@ class _AdminPrixTabState extends State<AdminPrixTab> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Annuler',
-                style: TextStyle(color: Colors.white54)),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -395,7 +395,7 @@ class _AdminPrixTabState extends State<AdminPrixTab> {
       backgroundColor: rouge ? _C.rouge : _C.nuit2,
       content: Text(msg,
           style: TextStyle(
-              color: rouge ? Colors.white : _C.or, fontSize: 12)),
+              color: rouge ? _C.ivoire : _C.or, fontSize: 12)),
       duration: const Duration(seconds: 2),
     ));
   }

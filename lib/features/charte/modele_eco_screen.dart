@@ -17,12 +17,12 @@ class _C {
 }
 
 TextStyle _serif(double size,
-    {Color color = Colors.white, FontWeight weight = FontWeight.w700, double? height}) {
+    {Color? color, FontWeight weight = FontWeight.w700, double? height}) {
   return TextStyle(
     fontFamily: 'Georgia',
     fontFamilyFallback: const ['Times New Roman', 'serif'],
     fontSize: size,
-    color: color,
+    color: color ?? _C.ivoire,
     fontWeight: weight,
     height: height,
   );
@@ -110,10 +110,10 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'DOCUMENT STRATÉGIQUE · VERSION 1.0 · OCTOBRE 2026',
             style: TextStyle(
-              color: Colors.white70,
+              color: _C.ivoire.withOpacity(0.70),
               fontSize: 10,
               letterSpacing: 2,
               fontWeight: FontWeight.bold,
@@ -121,10 +121,10 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
           ),
           const SizedBox(height: 10),
           Text('Modèle économique',
-              style: _serif(28, color: Colors.white, weight: FontWeight.w900)),
+              style: _serif(28, color: _C.ivoire, weight: FontWeight.w900)),
           const SizedBox(height: 4),
-          const Text('Du réseau à la valeur : un modèle fondé sur le service rendu',
-              style: TextStyle(color: Colors.white70, fontSize: 13, height: 1.4)),
+          Text('Du réseau à la valeur : un modèle fondé sur le service rendu',
+              style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 13, height: 1.4)),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -132,10 +132,10 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
               color: Colors.black.withOpacity(0.25),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: const Text(
+            child: Text(
               '7 sources · 3 fonds · 3 ans de projection',
               style: TextStyle(
-                  color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
+                  color: _C.ivoire, fontSize: 11, fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -186,8 +186,8 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
             const SizedBox(width: 8),
             Flexible(
               child: Text(label,
-                  style: const TextStyle(
-                      color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                      color: _C.ivoire, fontSize: 11, fontWeight: FontWeight.w600),
                   overflow: TextOverflow.ellipsis),
             ),
           ],
@@ -231,8 +231,8 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(titre,
-                          style: const TextStyle(
-                              color: Colors.white70, fontSize: 12)),
+                          style: TextStyle(
+                              color: _C.ivoire.withOpacity(0.70), fontSize: 12)),
                     ),
                   ],
                 ),
@@ -261,7 +261,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: estOuvert ? _C.vert.withOpacity(0.6) : Colors.white12,
+          color: estOuvert ? _C.vert.withOpacity(0.6) : _C.ivoire.withOpacity(0.12),
           width: estOuvert ? 1.5 : 1,
         ),
       ),
@@ -284,7 +284,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                     ),
                     child: Icon(
                       _iconeForCode(code),
-                      color: estOuvert ? Colors.white : _C.vert,
+                      color: estOuvert ? _C.ivoire : _C.vert,
                       size: 20,
                     ),
                   ),
@@ -297,8 +297,8 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                             style: _serif(15, height: 1.3)),
                         if (sousTitre.isNotEmpty)
                           Text(sousTitre,
-                              style: const TextStyle(
-                                  color: Colors.white54, fontSize: 11)),
+                              style: TextStyle(
+                                  color: _C.ivoire.withOpacity(0.54), fontSize: 11)),
                       ],
                     ),
                   ),
@@ -311,7 +311,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
             ),
           ),
           if (estOuvert) ...[
-            const Divider(color: Colors.white12, height: 1),
+            Divider(color: _C.ivoire.withOpacity(0.12), height: 1),
             Padding(
               padding: const EdgeInsets.all(16),
               child: _buildContenu(code, contenu, type),
@@ -330,8 +330,8 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
         children: [
           if (contenu.isNotEmpty)
             Text(contenu,
-                style: const TextStyle(
-                    color: Colors.white70, fontSize: 12.5, height: 1.6)),
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70), fontSize: 12.5, height: 1.6)),
           const SizedBox(height: 12),
           _tableauSources(),
         ],
@@ -345,8 +345,8 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
         children: [
           if (contenu.isNotEmpty)
             Text(contenu,
-                style: const TextStyle(
-                    color: Colors.white70, fontSize: 12.5, height: 1.6)),
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70), fontSize: 12.5, height: 1.6)),
           const SizedBox(height: 12),
           _tableauFlux(),
         ],
@@ -374,7 +374,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
     }
 
     return Text(contenu,
-        style: const TextStyle(color: Colors.white70, fontSize: 12.5, height: 1.6));
+        style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12.5, height: 1.6));
   }
 
   // ===========================================================================
@@ -411,8 +411,8 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text('${s['produit']}',
-                          style: const TextStyle(
-                              color: Colors.white,
+                          style: TextStyle(
+                              color: _C.ivoire,
                               fontSize: 13,
                               fontWeight: FontWeight.w700)),
                     ),
@@ -453,8 +453,8 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text('$pct %',
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: _C.ivoire,
                         fontSize: 14,
                         fontWeight: FontWeight.w900)),
               ),
@@ -464,14 +464,14 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(nom,
-                        style: const TextStyle(
-                            color: Colors.white,
+                        style: TextStyle(
+                            color: _C.ivoire,
                             fontSize: 13,
                             fontWeight: FontWeight.w700)),
                     const SizedBox(height: 4),
                     Text(usage,
-                        style: const TextStyle(
-                            color: Colors.white70, fontSize: 11, height: 1.4)),
+                        style: TextStyle(
+                            color: _C.ivoire.withOpacity(0.70), fontSize: 11, height: 1.4)),
                   ],
                 ),
               ),
@@ -493,13 +493,13 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
             color: _C.vert,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
           ),
-          child: const Row(
+          child: Row(
             children: [
               Expanded(
                   flex: 3,
                   child: Text('Poste (M FCFA)',
                       style: TextStyle(
-                          color: Colors.white,
+                          color: _C.ivoire,
                           fontSize: 10,
                           fontWeight: FontWeight.bold))),
               Expanded(
@@ -507,7 +507,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                   child: Text('An 1',
                       textAlign: TextAlign.right,
                       style: TextStyle(
-                          color: Colors.white,
+                          color: _C.ivoire,
                           fontSize: 10,
                           fontWeight: FontWeight.bold))),
               Expanded(
@@ -515,7 +515,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                   child: Text('An 2',
                       textAlign: TextAlign.right,
                       style: TextStyle(
-                          color: Colors.white,
+                          color: _C.ivoire,
                           fontSize: 10,
                           fontWeight: FontWeight.bold))),
               Expanded(
@@ -523,7 +523,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                   child: Text('An 3',
                       textAlign: TextAlign.right,
                       style: TextStyle(
-                          color: Colors.white,
+                          color: _C.ivoire,
                           fontSize: 10,
                           fontWeight: FontWeight.bold))),
             ],
@@ -542,8 +542,8 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
               color: isTotal
                   ? _C.or.withOpacity(0.15)
                   : _C.nuit2.withOpacity(0.5),
-              border: const Border(
-                  bottom: BorderSide(color: Colors.white10, width: 0.5)),
+              border: Border(
+                  bottom: BorderSide(color: _C.ivoire.withOpacity(0.10), width: 0.5)),
             ),
             child: Row(
               children: [
@@ -554,7 +554,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                     style: TextStyle(
                       color: isTotal
                           ? _C.or
-                          : (isCharge ? Colors.white60 : Colors.white),
+                          : (isCharge ? _C.ivoire.withOpacity(0.60) : _C.ivoire),
                       fontSize: 11,
                       fontWeight: isTotal ? FontWeight.w900 : FontWeight.w500,
                     ),
@@ -613,11 +613,11 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
   }
 
   Color _colorNum(dynamic v) {
-    if (v == null) return Colors.white54;
+    if (v == null) return _C.ivoire.withOpacity(0.54);
     final n = (v as num).toDouble();
     if (n < 0) return _C.rouge;
     if (n > 0) return _C.vert;
-    return Colors.white70;
+    return _C.ivoire.withOpacity(0.70);
   }
 
   Widget _tableauRisques(String contenu) {
@@ -644,8 +644,8 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                         fontWeight: FontWeight.w900)),
                 const SizedBox(height: 4),
                 Text(parts.sublist(1).join(' → '),
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 11.5, height: 1.5)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.70), fontSize: 11.5, height: 1.5)),
               ],
             ),
           );
@@ -679,8 +679,8 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
                         fontWeight: FontWeight.w900)),
                 const SizedBox(height: 4),
                 Text(parts.sublist(1).join(' : '),
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 11.5, height: 1.5)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.70), fontSize: 11.5, height: 1.5)),
               ],
             ),
           );
@@ -705,8 +705,8 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(l,
-                    style: const TextStyle(
-                        color: Colors.white70, fontSize: 12, height: 1.5)),
+                    style: TextStyle(
+                        color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5)),
               ),
             ],
           ),
@@ -725,15 +725,15 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
           SizedBox(
             width: 110,
             child: Text('$label :',
-                style: const TextStyle(
-                    color: Colors.white54,
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.54),
                     fontSize: 11,
                     fontWeight: FontWeight.w600)),
           ),
           Expanded(
             child: Text(valeur,
-                style: const TextStyle(
-                    color: Colors.white70, fontSize: 11, height: 1.4)),
+                style: TextStyle(
+                    color: _C.ivoire.withOpacity(0.70), fontSize: 11, height: 1.4)),
           ),
         ],
       ),
@@ -782,7 +782,7 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
       decoration: BoxDecoration(
         color: _C.nuit3,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white12),
+        border: Border.all(color: _C.ivoire.withOpacity(0.12)),
       ),
       child: Column(
         children: [
@@ -791,15 +791,15 @@ class _ModeleEcoScreenState extends State<ModeleEcoScreen> {
           Text('Adoption',
               style: _serif(14, color: _C.orClair)),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Modèle économique adopté par le Forum Panafricain constituant.\nLe Mansa · Le Tamias · Le Président de séance',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 12, height: 1.5),
           ),
           const SizedBox(height: 12),
           Text(
             'Version 1.0 · Octobre 2026',
-            style: const TextStyle(color: Colors.white38, fontSize: 10),
+            style: TextStyle(color: _C.ivoire.withOpacity(0.38), fontSize: 10),
           ),
         ],
       ),
