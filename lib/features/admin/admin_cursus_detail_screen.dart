@@ -1091,6 +1091,14 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
         TextEditingController(text: isNew ? '' : '${m['contenu_texte'] ?? ''}');
     final dureeCtrl =
         TextEditingController(text: isNew ? '20' : '${m['duree_heures'] ?? 20}');
+    final iaRefCtrl = TextEditingController(
+        text: isNew ? '' : '${m['ia_contenu_reference'] ?? ''}');
+    final iaPromptCtrl = TextEditingController(
+        text: isNew ? '' : '${m['ia_prompt_systeme'] ?? ''}');
+    final iaNbCtrl = TextEditingController(
+        text: isNew ? '5' : '${m['ia_nb_questions'] ?? 5}');
+    final iaSeuilCtrl = TextEditingController(
+        text: isNew ? '70' : '${m['ia_seuil'] ?? 70}');
 
     _showFormDialog(
       title: isNew ? 'Nouveau module' : 'Éditer le module',
@@ -1099,7 +1107,14 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
         _formField('Titre', titreCtrl),
         _formField('Sous-titre', sousTitreCtrl),
         _formField('Description', descCtrl, maxLines: 3),
-        _formField('Contenu du cours', contenuCtrl, maxLines: 8),
+        _formField('Contenu du cours (court, affiché)', contenuCtrl, maxLines: 8),
+        _formField('Contenu de référence du prof IA', iaRefCtrl, maxLines: 10),
+        _formField('Prompt système du prof IA (contenu volumineux)',
+            iaPromptCtrl, maxLines: 16),
+        _formField('Questions IA (nombre)', iaNbCtrl,
+            keyboardType: TextInputType.number),
+        _formField('Seuil de validation IA (%)', iaSeuilCtrl,
+            keyboardType: TextInputType.number),
         _formField('Durée (heures)', dureeCtrl,
             keyboardType: TextInputType.number),
       ],
@@ -1111,6 +1126,10 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
           'sous_titre': sousTitreCtrl.text.trim(),
           'description': descCtrl.text.trim(),
           'contenu_texte': contenuCtrl.text.trim(),
+          'ia_contenu_reference': iaRefCtrl.text.trim(),
+          'ia_prompt_systeme': iaPromptCtrl.text.trim(),
+          'ia_nb_questions': int.tryParse(iaNbCtrl.text) ?? 5,
+          'ia_seuil': int.tryParse(iaSeuilCtrl.text) ?? 70,
           'duree_heures': double.tryParse(dureeCtrl.text) ?? 20,
           'ordre': int.tryParse(numCtrl.text) ?? 1,
           'actif': true,
