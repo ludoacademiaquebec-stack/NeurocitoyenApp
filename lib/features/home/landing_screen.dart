@@ -32,7 +32,7 @@ class _C {
   static Color get orClair => AppThemeService.instance.orClair;
   static Color get emeraude => AppThemeService.instance.vert;
   static Color get emeraude2 => AppThemeService.instance.teal;
-  static const bleuLigue = Color(0xFF0B1B3D); // bleu fonce de la Ligue
+  static Color get bleuLigue => AppThemeService.instance.bleu; // bleu fonce de la Ligue, modifiable dans Apparence
 }
 
 TextStyle _serif(double size,

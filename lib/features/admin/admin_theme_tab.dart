@@ -97,14 +97,14 @@ class _AdminThemeTabState extends State<AdminThemeTab> {
     'nuit': '#FBF7EE', 'nuit2': '#FFFFFF', 'nuit3': '#EFE7D6',
     'ivoire': '#14201C', 'encre': '#06332E', 'texte': '#3E4A45',
     'or': '#A87B1F', 'orClair': '#8A6417', 'vert': '#0A5C4B',
-    'teal': '#0F766E', 'violet': '#7A4E8C', 'rouge': '#B4473A',
+    'teal': '#0F766E', 'violet': '#7A4E8C', 'rouge': '#B4473A', 'bleu': '#0B1B3D',
   };
 
   static const _presetSombre = {
     'nuit': '#0B2B2F', 'nuit2': '#0E3A3D', 'nuit3': '#071D20',
     'ivoire': '#F2F6F4', 'encre': '#10201F', 'texte': '#4A5A57',
     'or': '#E0A82E', 'orClair': '#F0BD4A', 'vert': '#1D7A52',
-    'teal': '#2F7D6D', 'violet': '#7A4E8C', 'rouge': '#B4473A',
+    'teal': '#2F7D6D', 'violet': '#7A4E8C', 'rouge': '#B4473A', 'bleu': '#0B1B3D',
   };
 
   Color? _hexToColor(String hex) {
