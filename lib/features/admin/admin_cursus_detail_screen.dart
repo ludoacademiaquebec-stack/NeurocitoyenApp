@@ -1,7 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class _C {
@@ -1731,11 +1730,24 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
                     rouge: true);
                 return;
               }
-              final uri = Uri.parse('mailto:?bcc=${emails.join(',')}'
-                  '&subject=${Uri.encodeComponent(titre)}'
-                  '&body=${Uri.encodeComponent(texte)}');
-              await launchUrl(uri);
-              _toast('Votre messagerie s\'ouvre avec ${emails.length} destinataire(s) en copie cachée');
+              _toast('Envoi depuis info@africa-neuro-educ.org...');
+              try {
+                final res = await _db.functions.invoke('send-invitation',
+                    body: {
+                      'destinataires': emails,
+                      'sujet': titre,
+                      'texte': texte,
+                    });
+                final data = res.data;
+                if (data is Map && data['ok'] == true) {
+                  _toast('Email envoyé depuis info@africa-neuro-educ.org à ${data['envoyes']} destinataire(s) en copie cachée ✅');
+                } else {
+                  _toast('Erreur envoi : ${data is Map ? data['error'] : data}',
+                      rouge: true);
+                }
+              } catch (e) {
+                _toast('Erreur envoi : $e', rouge: true);
+              }
             },
           ),
           ElevatedButton.icon(
