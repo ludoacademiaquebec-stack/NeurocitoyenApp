@@ -1633,7 +1633,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
       _toast('Générez d\'abord les séances de cette cohorte', rouge: true);
       return;
     }
-    final cursus = '${_cursus['titre'] ?? 'Le Mur Invisible'}';
+    final cursus = '${_cursus['nom'] ?? _cursus['titre'] ?? 'Le Mur Invisible'}';
     final lignes = seances.map((x) {
       final mod = _modules.firstWhere((m) => m['id'] == x['module_id'],
           orElse: () => <String, dynamic>{});
@@ -1644,8 +1644,9 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
         'Vous êtes invité(e) à rejoindre la ${s['nom_cohorte']} du cursus $cursus, en ligne, un module par semaine :\n\n'
         '$lignes\n\n'
         'Chaque séance se tient dans notre salle virtuelle IANEL. Le lien de votre salle vous sera rappelé avant chaque module.\n\n'
-        'Pour vous inscrire : $lien\n'
-        'Connectez-vous, ouvrez le cursus $cursus et cliquez sur « S\'inscrire » à la ${s['nom_cohorte']}.\n\n'
+        'Pour participer, deux étapes :\n\n'
+        '1) Si vous n\'avez pas encore de compte : ouvrez https://neurocitoyenapp.africa-neuro-educ.org , allez sur la CARTE DE L\'AFRIQUE et choisissez votre pays, puis inscrivez-vous. IMPORTANT : choisissez bien votre pays sur la carte, même si vous faites partie de la diaspora et vivez hors d\'Afrique, c\'est votre pays d\'appartenance qui compte.\n\n'
+        '2) Une fois votre compte créé (ou si vous en avez déjà un, connectez-vous) : $lien , ouvrez le cursus $cursus et cliquez sur « S\'inscrire » à la ${s['nom_cohorte']}.\n\n'
         'Places limitées à ${s['places_max'] ?? 40}.\n\n'
         'Ligue Panafricaine des Neurocitoyens — IANEL';
     _dialogueEnvoi('Inviter · ${s['nom_cohorte']}', texte, {
