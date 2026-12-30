@@ -999,7 +999,7 @@ class _AdminCursusDetailScreenState extends State<AdminCursusDetailScreen>
   void _toast(String msg, {bool rouge = false}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      backgroundColor: rouge ? _C.rouge : _C.encre,
+      backgroundColor: rouge ? _C.rouge : _C.ivoire,
       content: Text(msg,
           style: TextStyle(
               color: _C.nuit, fontSize: 13, fontWeight: FontWeight.w600)),
