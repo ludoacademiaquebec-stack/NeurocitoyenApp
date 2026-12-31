@@ -12,6 +12,7 @@ class Db {
     required String nom,
     required String prenoms,
     required String email,
+    required String authUserId,
     required String paysId,
     required String codeCooptation,
     String? codeParrain,
@@ -40,6 +41,7 @@ class Db {
     final res = await client
         .from('users')
         .insert({
+          'id': authUserId,
           'pseudo': pseudo,
           'nom': nom,
           'prenoms': prenoms,

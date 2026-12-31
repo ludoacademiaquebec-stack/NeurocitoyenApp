@@ -3,6 +3,7 @@ import '../../core/app_theme_service.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/db.dart';
 import '../../core/ligue_data.dart';
@@ -27,6 +28,8 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
   String nom = '';
   String prenoms = '';
   String email = '';
+  String password = '';
+  String password2 = '';
 
   // Step 1 : Territoire
   String departement = '';
@@ -151,6 +154,14 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
         setState(() => _error = 'Email invalide');
         return;
       }
+      if (password.length < 6) {
+        setState(() => _error = 'Mot de passe : 6 caractères minimum');
+        return;
+      }
+      if (password != password2) {
+        setState(() => _error = 'Les deux mots de passe ne correspondent pas');
+        return;
+      }
       setState(() => step++);
       return;
     }
@@ -181,7 +192,18 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
     setState(() => _loading = true);
     try {
       final codeCooptation = _genererCodeCooptation(cite.id);
+      // 1. Creer le compte Auth avec mot de passe
+      final authRes = await Supabase.instance.client.auth.signUp(
+        email: email.trim().toLowerCase(),
+        password: password,
+      );
+      final authUserId = authRes.user?.id;
+      if (authUserId == null) {
+        throw Exception('Échec de la création du compte. Réessayez.');
+      }
+      // 2. Creer le profil lie au compte Auth
       final user = await Db.createUser(
+        authUserId: authUserId,
         pseudo: pseudo.trim(),
         nom: nom.trim(),
         prenoms: prenoms.trim(),
@@ -205,7 +227,21 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
       await prefs.setString('code_parrain', codeCooptation);
       await prefs.setString('pays_id', cite.id);
 
+      if (authRes.session == null) {
+        setState(() {
+          _loading = false;
+          _error = 'Compte créé. Vérifiez votre e-mail pour confirmer votre compte, puis connectez-vous avec votre mot de passe.';
+        });
+        return;
+      }
       if (mounted) { var dest = widget.redirect ?? '/dashboard'; if (dest.contains('//')) dest = dest.replaceAll('//', '/'); context.go(dest); }
+    } on AuthException catch (e) {
+      setState(() {
+        _loading = false;
+        _error = e.message.toLowerCase().contains('already')
+            ? 'Un compte existe déjà avec cet e-mail. Connectez-vous.'
+            : e.message;
+      });
     } catch (e) {
       setState(() {
         _loading = false;
@@ -251,6 +287,8 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
           _f('Prénoms', (v) => prenoms = v),
           _f('Nom', (v) => nom = v),
           _f('Email', (v) => email = v),
+          _f('Mot de passe (6 caractères minimum)', (v) => password = v, obscure: true),
+          _f('Confirmer le mot de passe', (v) => password2 = v, obscure: true),
         ],
       );
     }
@@ -366,11 +404,12 @@ class _InscriptionScreenState extends State<InscriptionScreen> {
     );
   }
 
-  Widget _f(String label, Function(String) onChanged) {
+  Widget _f(String label, Function(String) onChanged, {bool obscure = false}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: TextField(
         onChanged: onChanged,
+        obscureText: obscure,
         style: TextStyle(color: AppThemeService.instance.ivoire, fontSize: 12),
         decoration: InputDecoration(
           labelText: label,
