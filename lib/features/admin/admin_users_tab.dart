@@ -391,24 +391,23 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
             ],
           ),
           const SizedBox(height: 12),
-          Row(
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
             children: [
               _actionBtn(Icons.edit, 'Éditer', _C.or, () => _editUser(u)),
-              const SizedBox(width: 8),
               _actionBtn(
                 Icons.military_tech,
                 'Grade',
                 _C.vert,
                 () => _editGrade(u),
               ),
-              const SizedBox(width: 8),
               _actionBtn(
                 Icons.attach_money,
                 'ND',
                 _C.violet,
                 () => _editNd(u),
               ),
-              const Spacer(),
               if (estBanni)
                 _actionBtn(
                   Icons.lock_open,
@@ -423,6 +422,12 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                   _C.rouge,
                   () => _confirmDelete(u),
                 ),
+              _actionBtn(
+                Icons.delete_forever,
+                'Supprimer',
+                _C.rouge,
+                () => _confirmSupprimer(u),
+              ),
             ],
           ),
         ],
@@ -742,6 +747,82 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
       _toast('Utilisateur réactivé');
     } catch (e) {
       _toast('Erreur réactivation : $e', rouge: true);
+    }
+  }
+
+  void _confirmSupprimer(Map<String, dynamic> u) {
+    final ctrl = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _C.nuit2,
+        title: Text('Supprimer définitivement ${u['pseudo']} ?',
+            style: _serif(16, color: _C.ivoire)),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Profil, progression, certificats et compte de connexion seront supprimés. Ses filleuls seront détachés (parrain_id à NULL). Irréversible.\n\nTapez le pseudo pour confirmer :',
+              style: TextStyle(color: _C.ivoire.withOpacity(0.70), fontSize: 13),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: ctrl,
+              style: TextStyle(color: _C.ivoire, fontSize: 13),
+              decoration: InputDecoration(
+                hintText: '${u['pseudo']}',
+                hintStyle: TextStyle(color: _C.ivoire.withOpacity(0.38)),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text('Annuler',
+                style: TextStyle(color: _C.ivoire.withOpacity(0.54))),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              if (ctrl.text.trim() != '${u['pseudo']}') {
+                _toast('Pseudo incorrect, suppression annulée', rouge: true);
+                return;
+              }
+              Navigator.pop(ctx);
+              await _supprimerUser(u);
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _C.rouge,
+              foregroundColor: _C.ivoire,
+            ),
+            child: const Text('Supprimer'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _supprimerUser(Map<String, dynamic> u) async {
+    try {
+      final res = await _db.functions.invoke(
+        'admin-delete-user',
+        body: {'user_id': '${u['id']}'},
+      );
+      final data = res.data;
+      if (data is Map && data['ok'] == true) {
+        await _load();
+        _toast('Utilisateur supprimé définitivement');
+      } else {
+        final msg = data is Map ? '${data['error'] ?? data}' : '$data';
+        _toast('Erreur suppression : $msg', rouge: true);
+      }
+    } on FunctionException catch (e) {
+      final d = e.details;
+      final msg = d is Map ? '${d['error'] ?? d}' : '${e.reasonPhrase ?? e}';
+      _toast('Erreur suppression : $msg', rouge: true);
+    } catch (e) {
+      _toast('Erreur suppression : $e', rouge: true);
     }
   }
 
