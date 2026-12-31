@@ -258,6 +258,7 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
 
   Widget _userCard(Map<String, dynamic> u) {
     final isAdmin = u['role_systeme'] == 'super_admin';
+    final estBanni = u['statut'] == 'banni';
     final pseudo = u['pseudo'] ?? '—';
     final nomComplet = '${u['prenoms'] ?? ''} ${u['nom'] ?? ''}'.trim();
     final email = u['email'] ?? '—';
@@ -337,6 +338,25 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                             ),
                           ),
                         ],
+                        if (estBanni) ...[
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: _C.rouge,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: const Text(
+                              'BANNI',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 8,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                     if (nomComplet.isNotEmpty)
@@ -389,12 +409,20 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
                 () => _editNd(u),
               ),
               const Spacer(),
-              _actionBtn(
-                Icons.delete_forever,
-                'Bannir',
-                _C.rouge,
-                () => _confirmDelete(u),
-              ),
+              if (estBanni)
+                _actionBtn(
+                  Icons.lock_open,
+                  'Réactiver',
+                  _C.vert,
+                  () => _reactiverUser(u['id']),
+                )
+              else
+                _actionBtn(
+                  Icons.block,
+                  'Bannir',
+                  _C.rouge,
+                  () => _confirmDelete(u),
+                ),
             ],
           ),
         ],
@@ -700,8 +728,20 @@ class _AdminUsersTabState extends State<AdminUsersTab> {
       await _load();
       _toast('Utilisateur banni');
     } catch (e) {
-      // Fallback : si la colonne statut n'existe pas, on ne fait rien de destructif
-      _toast('Fonctionnalité bannissement bientôt disponible', rouge: true);
+      _toast('Erreur bannissement : $e', rouge: true);
+    }
+  }
+
+  Future<void> _reactiverUser(dynamic id) async {
+    try {
+      await _db.from('users').update({
+        'statut': 'actif',
+      }).eq('id', id);
+      await _logEdit('users', id, 'reactiver', {});
+      await _load();
+      _toast('Utilisateur réactivé');
+    } catch (e) {
+      _toast('Erreur réactivation : $e', rouge: true);
     }
   }
 

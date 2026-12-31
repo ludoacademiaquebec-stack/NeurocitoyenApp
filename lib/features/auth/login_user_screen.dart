@@ -57,10 +57,17 @@ class _LoginUserScreenState extends State<LoginUserScreen> {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('user_email', email);
       if (uid.isNotEmpty) await prefs.setString('user_id', uid);
-      try {
-        final u = await Supabase.instance.client.from('users').select('id, mon_code_cooptation').eq('email', email).maybeSingle();
-        if (u != null) { await prefs.setString('user_id', u['id'].toString()); if (u['mon_code_cooptation'] != null) await prefs.setString('code_parrain', u['mon_code_cooptation'].toString()); }
-      } catch (_) {}
+      final u = await Supabase.instance.client.from('users').select('id, mon_code_cooptation, statut').eq('email', email).maybeSingle();
+      if (u != null && u['statut'] == 'banni') {
+        await Supabase.instance.client.auth.signOut();
+        await prefs.remove('user_id');
+        await prefs.remove('user_email');
+        await prefs.remove('code_parrain');
+        if (mounted == false) return;
+        setState(() { _error = 'Compte suspendu. Contactez l\'administration.'; _loading = false; });
+        return;
+      }
+      if (u != null) { await prefs.setString('user_id', u['id'].toString()); if (u['mon_code_cooptation'] != null) await prefs.setString('code_parrain', u['mon_code_cooptation'].toString()); }
     } catch (e) { if (mounted == false) return; setState(() { _error = 'Connexion echouee: ' + e.toString(); _loading = false; }); return; }
     if (mounted == false) return;
     context.go('/dashboard');
